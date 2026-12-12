@@ -567,7 +567,7 @@ function hurt(a,b,mul,dotV){if(b.dead||b.inv>0)return;const my=a===ME&&CFG&&dotV
   if(a===ME||b===ME||b.elite||(a.kind==='b'&&b.kind==='b'))feed(a.n,b.n);
   if(b===SEL)SEL=null;if(b===FOCUS){FOCUS=null;toast('集火目標已斬')}}}
 const KR={1:[4],4:[2],2:[3],3:[0],0:[5],5:[1]},elOf=u=>u.cls>=0?u.cls%6:(u.band!=null?u.band%6:-1);function kz(a,b){const x=elOf(a),y=elOf(b);return x>=0&&y>=0&&KR[x].includes(y)?1.15:1}
-function emb(a,b){if(!EMB||!CFG)return;if(a===ME)post({t:'kill',k:b.kind==='m'?'m':'b',el:!!b.elite,b:b.band|0,n:b.n,low:b.kind==='b'&&b.rl<me.r-1?1:0});else if(a.side===0&&b.side===1)SA++;if(b.side===0&&b!==ME&&a.side===1)SB++;if(b===ME&&a.side===1)SB++;if(CFG.war)post({t:'score',a:SA,b:SB});if(b===ME&&!CFG.war&&!OVER){OVER=true;setTimeout(()=>post({t:'dead',by:a.kind==='b'?a.n:null,hi:a.rl>me.r?1:0}),1500)}}
+function emb(a,b){if(!EMB||!CFG)return;if(a===ME)post({t:'kill',k:b.kind==='m'?'m':'b',el:!!b.elite,bo:b.lv==='首領'||b===HM.boss?1:0,b:b.band|0,n:b.n,low:b.kind==='b'&&b.rl<me.r-1?1:0});else if(a.side===0&&b.side===1)SA++;if(b.side===0&&b!==ME&&a.side===1)SB++;if(b===ME&&a.side===1)SB++;if(CFG.war)post({t:'score',a:SA,b:SB});if(b===ME&&!CFG.war&&!OVER){OVER=true;setTimeout(()=>post({t:'dead',by:a.kind==='b'?a.n:null,hi:a.rl>me.r?1:0}),1500)}}
 function pose(u,p,t){u.pose=p;u.pt=t;if(u.cv)cvAct(u,u._sk==null?-1:u._sk);u._sk=null}
 
 /* ===== 8 方向 3D 角色（cv 圖集：列0 飛行、列1 攻擊、列2 施法、列3 招式動作；每列 8 格）=====
