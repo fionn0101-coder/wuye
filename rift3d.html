@@ -384,7 +384,7 @@ function bigWorld(){
    vec3 o=C*w1*vec3(.85,.95,.85)+B*w2*vec3(2.7,2.6,3.0)+B*w3*vec3(2.3,1.0,1.25);
    float m=1.-smoothstep(480.,640.,r);vec3 col=mix(o,A*vec3(.86,.84,.95),m);
    float d=length(wp-cameraPosition);float f=1.-exp(-fd*fd*d*d);col=mix(col,fc,clamp(f,0.,1.));gl_FragColor=vec4(col,1.);}`})}
- else gm=new THREE.MeshBasicMaterial({color:0x4a3d6a});
+ else{const tw2=CFG&&CFG.hunt&&/塔/.test(CFG.hunt.title||'');let t=null;if(tw2&&TEX.e_ground){t=TEX.e_ground.clone();t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(WR/18,WR/18);t.anisotropy=4;t.needsUpdate=true}else{t=meadowTex();t.repeat.set(WR/45,WR/45)}gm=new THREE.MeshBasicMaterial({map:t,color:tw2?0xc4d0ea:0xffffff,fog:true})}
  const gr=new THREE.Mesh(new THREE.CircleGeometry(WR+8,128),gm);gr.rotation.x=-PI/2;gr.position.y=-.6;scene.add(gr);
  const un=new THREE.Mesh(new THREE.ConeGeometry(WR+8,700,32),new THREE.MeshBasicMaterial({color:0x2d2342}));un.rotation.x=PI;un.position.y=-352;scene.add(un);
  // 建築（稀疏、分區）
@@ -426,17 +426,56 @@ function groundInit(){if(GDN)return;GDN=1;if(!ME||(CFG&&(CFG.trib||CFG.cine)))re
  if(TEX.e_gdet){const n=fb?22:14;for(let i=0;i<n;i++){const idx=fb?[0,1,2,5][i%4]:ti?[3,2,5][i%3]:[0,1,2,4,5][i%5];const t=TEX.e_gdet.clone();t.needsUpdate=true;t.repeat.set(1/3,1/2);t.offset.set((idx%3)/3,1-(Math.floor(idx/3)+1)/2);
   const w=idx===3?34:20+R()*14,m=new THREE.Mesh(new THREE.PlaneGeometry(w,w*.8),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.25,depthWrite:false,fog:true}));m.rotation.x=-PI/2;m.rotation.z=R()*6.28;const a=R()*PI*2,d=14+Math.sqrt(R())*(AR-30);m.position.set(Math.cos(a)*d,.12,Math.sin(a)*d);ENVG.add(m)}}
  // 天材地寶
- if(TEX.e_treas)for(let i=0;i<(BIG?60:VB?40:10);i++)treasure(i);
+ if(TEX.e_treas&&!(CFG&&CFG.hunt&&CFG.hunt.duel))for(let i=0;i<(BIG?60:VB?40:10);i++)treasure(i);
  // 鎮妖塔：石柱與樓閣；禁地：岩壁
- if(ti||fb){const wall=tfTex(ti?'tf_stone_block':'tf_rock_cliff',1.5,3),pw=tfTex('tf_pavilion_wall',2,1),rf=tfTex('tf_roof_tile',3,3);
+ if(ti&&VB){towerScene()}else if(ti||fb){const wall=tfTex(ti?'tf_stone_block':'tf_rock_cliff',1.5,3),pw=tfTex('tf_pavilion_wall',2,1),rf=tfTex('tf_roof_tile',3,3);
   for(let i=0;i<8;i++){const a=i/8*PI*2+.2,d=AR-14;const col=new THREE.Mesh(new THREE.CylinderGeometry(4.2,4.8,ti?46:34,10),new THREE.MeshBasicMaterial({map:wall,color:ti?0xa9b6dd:0xb59a8a,fog:true}));col.position.set(Math.cos(a)*d,(ti?23:17),Math.sin(a)*d);ENVG.add(col);
    if(ti&&i%2===0){const bx=new THREE.Mesh(new THREE.BoxGeometry(14,9,14),new THREE.MeshBasicMaterial({map:pw,fog:true}));bx.position.set(Math.cos(a+.2)*(d+14),4.5,Math.sin(a+.2)*(d+14));ENVG.add(bx);
     const rof=new THREE.Mesh(new THREE.ConeGeometry(12,7,4),new THREE.MeshBasicMaterial({map:rf,color:0x8fa0d8,fog:true}));rof.position.set(bx.position.x,12.5,bx.position.z);rof.rotation.y=PI/4;ENVG.add(rof)}}}
 }
+/* ---------- V1.42 鎮妖塔 3D 場景（藍天、石磚地、中央鎮妖塔、封印石柱、鎖鏈、場邊遺跡） ---------- */
+function meadowTex(){const t=cvs(512,512,(g,w)=>{g.fillStyle='#86c46c';g.fillRect(0,0,w,w);let sd=7;const sr=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+  for(let i=0;i<70;i++){g.fillStyle=['#78b85e','#93cf77','#6fae58','#9fd884'][i%4];g.globalAlpha=.55;g.beginPath();g.ellipse(sr()*w,sr()*w,20+sr()*60,10+sr()*30,sr()*3,0,7);g.fill()}
+  g.globalAlpha=1;g.strokeStyle='#5d9a48';g.lineWidth=2;for(let i=0;i<260;i++){const x=sr()*w,y=sr()*w;g.beginPath();g.moveTo(x,y);g.lineTo(x+(sr()-.5)*6,y-6-sr()*6);g.stroke()}
+  for(let i=0;i<40;i++){g.fillStyle=['#fff6d0','#ffd6e6','#d6ecff'][i%3];g.beginPath();g.arc(sr()*w,sr()*w,2+sr()*2,0,7);g.fill()}});t.wrapS=t.wrapT=THREE.MirroredRepeatWrapping;t.anisotropy=4;return t}
+function runeTex(){return cvs(1024,1024,(g,w)=>{const c=w/2;g.translate(c,c);g.strokeStyle='rgba(170,220,255,.95)';g.shadowColor='#7fd0ff';g.shadowBlur=24;
+  for(const[r,lw]of[[480,10],[440,4],[300,8],[270,3],[150,6]]){g.lineWidth=lw;g.beginPath();g.arc(0,0,r,0,7);g.stroke()}
+  g.lineWidth=5;for(let k=0;k<2;k++){g.beginPath();for(let i=0;i<=8;i++){const a=i/8*PI*2+k*PI/8;g[i?'lineTo':'moveTo'](Math.cos(a)*440,Math.sin(a)*440)}g.stroke()}
+  g.font='bold 54px serif';g.fillStyle='rgba(200,235,255,.95)';g.textAlign='center';g.textBaseline='middle';const W2='鎮封伏魔天罡北斗玄武';for(let i=0;i<10;i++){const a=i/10*PI*2;g.save();g.rotate(a);g.fillText(W2[i],0,-370);g.restore()}
+  g.font='bold 150px serif';g.fillText('鎮',0,0)})}
+function towerScene(){const G=new THREE.Group();ENVG.add(G);
+ const st=toon(0x6f7c9c),st2=toon(0x434e68),rf=toon(0x1f4a78),gold=toon(0xe8c062),red=toon(0xa8323c),dark=toon(0x22242c);
+ // 中央鎮妖塔（七層八角）
+ const TZ=-560;let y=0;const tiers=[[70,46],[62,40],[55,36],[48,32],[41,30],[34,28],[27,26]];
+ const base=solid(new THREE.CylinderGeometry(96,110,22,8),st2);base.position.set(0,11,TZ);G.add(base);y=22;
+ const stp=solid(new THREE.BoxGeometry(60,10,60),st2);stp.position.set(0,5,TZ+100);G.add(stp);
+ tiers.forEach(([r,h],i)=>{const body=solid(new THREE.CylinderGeometry(r*.82,r*.88,h,8),st);body.position.set(0,y+h/2,TZ);G.add(body);
+  for(let k=0;k<8;k++){const a=k/8*PI*2+PI/8,win=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color:i%2?0xb07cff:0x8fd4ff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:true}));win.scale.set(r*.32,h*.5,1);win.position.set(Math.cos(a)*r*.86,y+h*.5,TZ+Math.sin(a)*r*.86);G.add(win)}
+  y+=h;const roof=solid(new THREE.CylinderGeometry(r*.55,r*1.28,h*.42,8),rf);roof.position.set(0,y+h*.21,TZ);G.add(roof);
+  const rim=new THREE.Mesh(new THREE.CylinderGeometry(r*1.3,r*1.3,2.4,8,1,true),gold);rim.position.set(0,y+.6,TZ);G.add(rim);
+  for(let k=0;k<8;k++){const a=k/8*PI*2,tip=solid(new THREE.ConeGeometry(2.6,10,5),gold);tip.position.set(Math.cos(a)*r*1.3,y+4,TZ+Math.sin(a)*r*1.3);tip.rotation.z=-Math.cos(a)*.9;tip.rotation.x=Math.sin(a)*.9;G.add(tip)}
+  y+=h*.42});
+ const sp=solid(new THREE.ConeGeometry(10,70,8),gold);sp.position.set(0,y+35,TZ);G.add(sp);const orb=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color:0xffe9a0,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));orb.scale.set(60,60,1);orb.position.set(0,y+74,TZ);G.add(orb);
+ // 妖氣
+ for(let i=0;i<14;i++){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:SOFT,color:i%3?0x7a3cc8:0x3a1a70,transparent:true,opacity:.35,depthWrite:false,fog:true}));const a=R()*PI*2,d=80+R()*90;m.scale.set(120+R()*80,70+R()*40,1);m.position.set(Math.cos(a)*d,20+R()*40,TZ+Math.sin(a)*d);G.add(m);TWM.push({m,ph:R()*7,y:m.position.y})}
+ // 四條巨鎖：塔身連到地面錨座
+ const chain=(x0,y0,z0,x1,y1,z1)=>{const n=18;for(let i=0;i<n;i++){const t=(i+.5)/n,x=x0+(x1-x0)*t,yy=y0+(y1-y0)*t-Math.sin(t*PI)*30,z=z0+(z1-z0)*t,l=new THREE.Mesh(new THREE.TorusGeometry(3.4,1,6,10),dark);l.position.set(x,yy,z);l.lookAt(x1,y1,z1);if(i%2)l.rotateZ(PI/2);G.add(l)}};
+ for(const[ax,az]of[[-260,-380],[260,-380],[-300,-720],[300,-720]]){const an=solid(new THREE.CylinderGeometry(10,14,24,6),st2);an.position.set(ax,12,az);G.add(an);chain(0,150,TZ,ax,22,az)}
+ // 封印石柱環（中央空地）
+ const ring=new THREE.Mesh(new THREE.CircleGeometry(150,64),new THREE.MeshBasicMaterial({map:runeTex(),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.75,fog:true}));ring.rotation.x=-PI/2;ring.position.y=.4;G.add(ring);TWR=ring;
+ for(let i=0;i<10;i++){const a=i/10*PI*2+PI/10,d=210,x=Math.cos(a)*d,z=Math.sin(a)*d,c=solid(new THREE.CylinderGeometry(6,7.5,58,8),st);c.position.set(x,29,z);G.add(c);
+  const cap=solid(new THREE.CylinderGeometry(9,7,6,8),gold);cap.position.set(x,61,z);G.add(cap);const band=new THREE.Mesh(new THREE.CylinderGeometry(7.7,7.7,7,8,1,true),red);band.position.set(x,38,z);G.add(band);
+  const fl=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color:0x7fd0ff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:true}));fl.scale.set(18,26,1);fl.position.set(x,72,z);G.add(fl);TWF.push({s:fl,ph:R()*7})}
+ // 場邊遺跡與幡旗
+ let sd=41;const sr=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+ for(let i=0;i<46;i++){const a=sr()*PI*2,d=260+sr()*900,x=Math.cos(a)*d,z=Math.sin(a)*d;if(Math.hypot(x,z-TZ)<170)continue;const idx=[0,2,3,0,2,6,7,5][i%8],s=cellSpr('e_props',4,2,idx,idx===3?60:idx>=6?40:46,1.33);if(!s)continue;s.center.set(.5,.05);s.position.set(x,0,z);G.add(s)}
+ scene.fog.color.setHex(0xa8c4e8)}
+let TWR=null;const TWF=[],TWM=[];
+function towerTick(){if(TWR)TWR.material.opacity=.55+.25*Math.sin(T*1.6);for(const f of TWF)f.s.material.opacity=.7+.3*Math.sin(T*5+f.ph);for(const o of TWM)o.m.position.y=o.y+Math.sin(T*.6+o.ph)*6}
 function treasure(i){const s=cellSpr('e_treas',4,2,i%8,11,1.33);if(!s)return;s.center.set(.5,.05);const a=R()*PI*2,d=18+Math.sqrt(R())*((VB?WR-80:SPD)-40);s.position.set(Math.cos(a)*d,0,Math.sin(a)*d);ENVG.add(s);
  let b=null;if(TEX.e_fx){b=cellSpr('e_fx',4,2,0,9,2.6,{transparent:true,depthWrite:false});if(b){b.center.set(.5,0);b.position.set(s.position.x,0,s.position.z);b.material.opacity=.7;ENVG.add(b)}}
  TRS.push({s,b,x:s.position.x,z:s.position.z,ph:R()*7,i,cd:0})}
-function ground3(dt){if(!GDN)groundInit();if(!ME||ME.dead)return;for(const o of TRS){if(o.cd>0){o.cd-=dt;if(o.cd<=0){o.s.visible=true;if(o.b)o.b.visible=true}continue}
+function ground3(dt){if(!GDN)groundInit();towerTick();if(!ME||ME.dead)return;for(const o of TRS){if(o.cd>0){o.cd-=dt;if(o.cd<=0){o.s.visible=true;if(o.b)o.b.visible=true}continue}
   o.s.position.y=Math.sin(T*2+o.ph)*.8+.6;const dx=ME.pos.x-o.x,dz=ME.pos.z-o.z;
   {const d2=dx*dx+dz*dz;if(d2<70*70&&ME.by>6&&!(ME.tgt&&!ME.tgt.dead)){byTo=4;flyHold=T+3}}
   if(dx*dx+dz*dz<240&&ME.pos.y<30){o.cd=40;o.s.visible=false;if(o.b)o.b.visible=false;ME.hp=Math.min(ME.mhp,ME.hp+ME.mhp*.18);ME.hit=0;sfxP('kill',.5);toast('拾得天材地寶 · 氣血回復');say(ME,'天材地寶！',1)}}}
@@ -1338,7 +1377,7 @@ const CDS=[3,4.5,6,8,10,12,24],cdL=[0,0,0,0,0,0,0];let BF={crit:0,atk:1,t:0},CUR
 function useSkill(i){if(i===5||!ME||ME.dead||OVER||cdL[i]>0)return false;if(!ME.tgt||ME.tgt.dead)pickAuto(true);if(skill(ME,i)){cdL[i]=CDS[i];return true}toast('沒有目標');return false}
 for(let i=0;i<7;i++)$('#k'+i).addEventListener('pointerdown',e=>{e.preventDefault();useSkill(i)});
 function pickAuto(force){let b=null,bd=force?90:(BIG&&AUTO?150:62);for(const o of U)if(hostile(ME,o)){let d=d2(ME,o);if(o.kind==='m')d+=14;if(d<bd){bd=d;b=o}}ME.tgt=b;return b}
-function think(u){if(u===ME){if(SEL&&!SEL.dead)u.tgt=SEL;else if(AUTO&&(!u.tgt||u.tgt.dead||d2(u,u.tgt)>(BIG?200:80)))pickAuto();else if(u.tgt&&u.tgt.dead)u.tgt=null;return}
+function think(u){if(u===ME){if(SEL&&!SEL.dead&&d2(u,SEL)>(BIG?160:90)){if(u.tgt===SEL)u.tgt=null;SEL=null;toast('目標太遠，已取消鎖定')}if(SEL&&!SEL.dead)u.tgt=SEL;else if(AUTO&&(!u.tgt||u.tgt.dead||d2(u,u.tgt)>(BIG?200:80)))pickAuto();else if(u.tgt&&u.tgt.dead)u.tgt=null;return}
  if(u.side===0&&FOCUS&&!FOCUS.dead){u.tgt=FOCUS;return}
  if(u.tgt&&(u.tgt.dead||d2(u,u.tgt)>u.ag*1.6))u.tgt=null;
  if(!u.tgt){let b=null,bd=u.ag;for(const o of U)if(hostile(u,o)){if(u.side===0&&d2(o,ME)>75)continue;const d=d2(u,o)+(u.kind==='b'&&o.kind==='m'?12:0);if(d<bd){bd=d;b=o}}u.tgt=b}}
@@ -1443,7 +1482,7 @@ function loop(now){requestAnimationFrame(loop);let dt=Math.min(.05,(now-last)/10
   u.sp.position.copy(u.pos);if(u.bob)u.sp.position.y+=u.bob;if(u.cv&&u.ofs)u.sp.position.add(u.ofs);if(u.bk||u.cv&&u.ftex){if(!u.fc){u.fc=new THREE.Sprite(new THREE.SpriteMaterial({map:SOFT,color:new THREE.Color(WSC[((u.cls|0)%6+6)%6]),transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));u.gh=new THREE.Sprite(new THREE.SpriteMaterial({map:u.tex,transparent:true,opacity:0,depthWrite:false,fog:false,color:new THREE.Color(WSC[((u.cls|0)%6+6)%6])}));scene.add(u.fc);scene.add(u.gh)}const F=u.fl||0;u.fc.material.opacity=0;u.fc.scale.set(u.size*(.9+.15*Math.sin(T*5)),u.size*.5,1);u.fc.position.set(u.pos.x,u.pos.y+u.size*.02,u.pos.z);u.gh.material.map=u.mat.map;u.gh.material.opacity=0;u.gh.scale.copy(u.sp.scale);u.gh.position.set(u.sp.position.x-CF.x*u.size*.4,u.sp.position.y-u.size*.03,u.sp.position.z-CF.z*u.size*.4)}
 u.sh.position.set(u.pos.x,.15,u.pos.z);u.sh.scale.setScalar(u.size*.28*(1-Math.min(.6,u.pos.y/90)));{const S=u.st;u.mat.color.setScalar(u.hit>0?2.2:1);if(S&&u.hit<=0&&!u.dead){if(T<S.stun)u.mat.color.setRGB(1.2,1.1,.5);else if(T<S.burn)u.mat.color.setRGB(1.25,.75,.55);else if(T<S.bleed)u.mat.color.setRGB(1.2,.6,.65);else if(T<S.slow)u.mat.color.setRGB(.6,.85,1.25);else if(T<S.weak)u.mat.color.setRGB(.8,.65,1.2)}}u.mat.opacity=(u.inv>0?.55+.3*Math.sin(T*20):1)*(u.cv&&u.cvo!=null?u.cvo:1)}
  // 場景動態
- if(VB&&ME){const cx=cam.position.x,cz=cam.position.z;if(SKYM)SKYM.position.set(cx,0,cz);for(const o of BANDS){o.position.x=cx;o.position.z=cz}for(const o of BLD){const dx=o.x-cx,dz=o.z-cz;o.s.visible=dx*dx+dz*dz<2000*2000}{const rg=regAt(cx,cz),PL=rg>=3?SKP[2]:rg===2?SKP[1]:SKP[0];skyU.ch.value.lerp(PL[0],.02);skyU.ct.value.lerp(PL[1],.02);scene.fog.color.lerp(PL[2],.02)}if(GB){GB.uniforms.fc.value.copy(scene.fog.color);GB.uniforms.fd.value=scene.fog.density}}
+ if(VB&&ME){const cx=cam.position.x,cz=cam.position.z;if(SKYM)SKYM.position.set(cx,0,cz);for(const o of BANDS){o.position.x=cx;o.position.z=cz}for(const o of BLD){const dx=o.x-cx,dz=o.z-cz;o.s.visible=dx*dx+dz*dz<2000*2000}{const rg=TWR?0:regAt(cx,cz),PL=rg>=3?SKP[2]:rg===2?SKP[1]:SKP[0];skyU.ch.value.lerp(PL[0],.02);skyU.ct.value.lerp(PL[1],.02);scene.fog.color.lerp(PL[2],.02)}if(GB){GB.uniforms.fc.value.copy(scene.fog.color);GB.uniforms.fd.value=scene.fog.density}}
  for(const o of ISL)o.g.position.y=o.y+Math.sin(T*.35+o.ph)*2.2;
  for(const c of CLD){c.a+=c.v*dt;c.s.position.x=Math.cos(c.a)*c.d;c.s.position.z=Math.sin(c.a)*c.d}
  ORB.forEach((o,i)=>o.scale.setScalar(12+Math.sin(T*2+i)*2.5));
@@ -1468,7 +1507,7 @@ function mapDraw(dt){if(!mapOn)return;mapT-=dt;if(mapT>0)return;mapT=.2;const cv
  if(GOTO){const[gx,gy]=P(GOTO.x,GOTO.z);g.strokeStyle='#7dff9a';g.lineWidth=2;g.beginPath();g.arc(gx,gy,6+((T*10)%6),0,7);g.stroke();g.beginPath();g.moveTo(gx-5,gy);g.lineTo(gx+5,gy);g.moveTo(gx,gy-5);g.lineTo(gx,gy+5);g.stroke()}
  if(ME){const[mx,my]=P(ME.pos.x,ME.pos.z);g.fillStyle='#5fe3ff';g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.arc(mx,my,5,0,7);g.fill();g.stroke()}
  $('#mpB').textContent=nb;$('#mpM').textContent=nm}
-$('#rad').onclick=()=>mapShow(1);let TPT=-99;let TPM=0;$('#mapW').onclick=e=>{if(e.target.id==='mpTp'){e.stopPropagation();const cd=60-(T-TPT);if(cd>0){toast(`傳送冷卻中，還要 ${Math.ceil(cd)} 秒`);return}TPM=TPM?0:1;$('#mpTp').classList.toggle('on',!!TPM);toast(TPM?'點地圖選擇傳送地點':'取消傳送');return}if(e.target.closest&&e.target.closest('#mpR'))return;if(e.target.id!=='mapC'){mapShow(0);return}if(!ME||ME.dead||OVER)return;const cv=$('#mapC'),r=cv.getBoundingClientRect(),S=420,c=S/2,X=((e.clientX-r.left)/r.width*S-c),Y=((e.clientY-r.top)/r.height*S-c);if(Math.hypot(X,Y)>c-6)return;const Rw=(WR||125)*1.06,sc=(c-6)/Rw,a=-yaw,ca=Math.cos(a),sa=Math.sin(a),xx=X/sc,yy=Y/sc;let wx=xx*ca+yy*sa,wz=-xx*sa+yy*ca;const lim=(WR||125)-12,d=Math.hypot(wx,wz);if(d>lim){wx*=lim/d;wz*=lim/d}if(!TPM){GOTO={x:wx,z:wz};toast('自動飛往目標點');mapShow(0);return}TPM=0;$('#mpTp').classList.remove('on');GOTO=null;TPT=T;ME.pos.x=wx;ME.pos.z=wz;ME.wp&&ME.wp.set(wx,ME.pos.y,wz);ME.tgt=null;try{sfxP('up',.8)}catch(_){}toast('已傳送');mapShow(0)};
+$('#rad').onclick=()=>mapShow(1);let TPT=-99;let TPM=0;$('#mapW').onclick=e=>{if(e.target.id==='mpTp'){e.stopPropagation();const cd=60-(T-TPT);if(cd>0){toast(`傳送冷卻中，還要 ${Math.ceil(cd)} 秒`);return}TPM=TPM?0:1;$('#mpTp').classList.toggle('on',!!TPM);toast(TPM?'點地圖選擇傳送地點':'取消傳送');return}if(e.target.closest&&e.target.closest('#mpR'))return;if(e.target.id!=='mapC'){mapShow(0);return}if(!ME||ME.dead||OVER)return;const cv=$('#mapC'),r=cv.getBoundingClientRect(),S=420,c=S/2,X=((e.clientX-r.left)/r.width*S-c),Y=((e.clientY-r.top)/r.height*S-c);if(Math.hypot(X,Y)>c-6)return;const Rw=(WR||125)*1.06,sc=(c-6)/Rw,a=-yaw,ca=Math.cos(a),sa=Math.sin(a),xx=X/sc,yy=Y/sc;let wx=xx*ca+yy*sa,wz=-xx*sa+yy*ca;const lim=(WR||125)-12,d=Math.hypot(wx,wz);if(d>lim){wx*=lim/d;wz*=lim/d}if(!TPM){GOTO={x:wx,z:wz};toast('自動飛往目標點');mapShow(0);return}TPM=0;$('#mpTp').classList.remove('on');GOTO=null;TPT=T;ME.pos.x=wx;ME.pos.z=wz;ME.wp&&ME.wp.set(wx,ME.pos.y,wz);ME.tgt=null;SEL=null;try{sfxP('up',.8)}catch(_){}toast('已傳送');mapShow(0)};
 setInterval(()=>{const e=$('#mpT');if(!e||!mapOn)return;const cd=60-(T-TPT);e.textContent=TPM?'點地圖選擇傳送地點':'點地圖，角色自動飛過去・點外面關閉';const b=$('#mpTp');if(b){b.textContent=cd>0?`傳送 ${Math.ceil(cd)}`:'傳送';b.disabled=cd>0}},500);
 function npDraw(g,n,x,y,k){const t=[n.t,n.w].filter(Boolean).join(' · ');if(!t)return;g.save();g.font=`700 ${Math.round(9.5*k)}px ${SF}`;const w=g.measureText(t).width,E=uim('xa_bd'),ew=E?12*k:0,W2=w+ew+10*k,h=13*k;g.fillStyle='rgba(20,14,4,.72)';g.strokeStyle=n.q||'#e8c375';g.lineWidth=1;g.beginPath();g.roundRect(x-W2/2,y-h/2,W2,h,3*k);g.fill();g.stroke();if(E){const i=n.e|0,cw=E.width/4,ch=E.height/4;g.drawImage(E,(i%4)*cw,Math.floor(i/4)*ch,cw,ch,x-W2/2+3*k,y-ew/2,ew,ew)}g.fillStyle='#ffe9b0';g.lineWidth=2.5;g.strokeStyle='rgba(0,0,0,.7)';g.strokeText(t,x+ew/2,y+.5);g.fillText(t,x+ew/2,y+.5);g.restore()}
 function draw(dt){radar(dt);try{qArrow(dt)}catch(_){}mapDraw(dt);ground3(dt);const g=og;g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
@@ -1499,7 +1538,7 @@ let hT=0,lastTg=null;
 /* ---------- 獵妖模式：秘境、鎮妖塔、禁地、世界王 ---------- */
 const MOBX=10,ELN=20;const HM={on:0,k:0,boss:null,sp:0,tl:0,bd:0};
 function huntCap(){const H=CFG.hunt;return (H.wild?96:H.need>0?Math.min(96,H.need*3):0)*MOBX}
-function huntInit(){const H=CFG.hunt;HM.on=1;HM.tl=H.time||0;HM.q=[];ME.rs=1e9;if(H.duel){const D=H.duel,s=Math.max(0,Math.min(5,D.s|0)),u=mk('b',1,{n:D.n,lv:D.lv||'',rl:D.rl|0,cls:s,key:'ap'+s+(D.g?1:0),hp:D.hp,atk:D.atk,ag:999,by:7,spd:22,range:36,boss:1,rs:1e9});u.pos.set(0,u.by,-60);u.wp.copy(u.pos);u.home=u.pos.clone();HM.duel=u;toast('諸仙之戰：'+D.n);return}const cp=huntCap(),n0=Math.min(cp,150);for(let i=0;i<n0;i++)huntMob(0);for(let i=n0;i<cp;i++)HM.q.push(T+.5+(i-n0)*.03);for(let j=0;j<ELN;j++)huntMob(0,1);if(!H.wild&&!(H.need>0))huntMob(1)}
+function huntInit(){const H=CFG.hunt;HM.on=1;HM.tl=H.time||0;HM.q=[];ME.rs=1e9;if(H.duel){const D=H.duel,s=Math.max(0,Math.min(5,D.s|0)),u=mk('b',1,{n:D.n,lv:D.lv||'',rl:D.rl|0,cls:s,key:'ap'+s+(D.g?1:0),hp:D.hp,atk:D.atk,ag:999,by:7,spd:22,range:36,boss:1,rs:1e9});u.pos.set(0,u.by,-60);u.wp.copy(u.pos);u.home=u.pos.clone();HM.duel=u;toast(/切磋/.test(H.title||'')?'切磋開始：'+D.n:'諸仙之戰：'+D.n);return}const cp=huntCap(),n0=Math.min(cp,150);for(let i=0;i<n0;i++)huntMob(0);for(let i=n0;i<cp;i++)HM.q.push(T+.5+(i-n0)*.03);for(let j=0;j<ELN;j++)huntMob(0,1);if(!H.wild&&!(H.need>0))huntMob(1)}
 function huntMob(boss,eli){const H=CFG.hunt,i=H.i,k=boss?3:Math.floor(R()*3),n=boss?(H.bn||H.nm[3]):H.nm[k];
  const u=mk('m',2,eli?{n,band:i,lv:'菁英',cls:-1,key:'ma'+i+k,hp:H.nhp*8,atk:H.nat*2*(H.ak||.6),size:(6+i*.5)*1.9,range:18,spd:10,ag:34,by:5+R()*5,elite:1}:{n,band:i,lv:boss?'首領':'',cls:-1,key:'ma'+i+k,hp:boss?H.bhp:H.nhp,atk:(boss?H.bat:H.nat)*(H.ak||.6),size:boss?15:6+i*.5,range:boss?24:14,spd:boss?8:11,ag:boss?40:26,by:boss?9:4+R()*5,elite:boss?1:0});
  const a=R()*PI*2;if(H.time>0&&ME){const d=boss?40+R()*40:25+R()*60;u.pos.set(ME.pos.x+Math.cos(a)*d,u.by,ME.pos.z+Math.sin(a)*d);const r=Math.hypot(u.pos.x,u.pos.z),lim=(WR||125)-15;if(r>lim){u.pos.x*=lim/r;u.pos.z*=lim/r}}else{const d=boss?200+R()*600:70+Math.sqrt(R())*(WR-150);u.pos.set(Math.cos(a)*d,u.by,Math.sin(a)*d)}u.wp.copy(u.pos);u.home=u.pos.clone();u.rs=1e9;if(boss){HM.boss=u;HM.bw=0;toast('首領現身：'+n)}return u}
