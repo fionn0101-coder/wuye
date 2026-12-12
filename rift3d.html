@@ -1377,7 +1377,7 @@ const CDS=[3,4.5,6,8,10,12,24],cdL=[0,0,0,0,0,0,0];let BF={crit:0,atk:1,t:0},CUR
 function useSkill(i){if(i===5||!ME||ME.dead||OVER||cdL[i]>0)return false;if(!ME.tgt||ME.tgt.dead)pickAuto(true);if(skill(ME,i)){cdL[i]=CDS[i];return true}toast('沒有目標');return false}
 for(let i=0;i<7;i++)$('#k'+i).addEventListener('pointerdown',e=>{e.preventDefault();useSkill(i)});
 function pickAuto(force){let b=null,bd=force?90:(BIG&&AUTO?150:62);for(const o of U)if(hostile(ME,o)){let d=d2(ME,o);if(o.kind==='m')d+=14;if(d<bd){bd=d;b=o}}ME.tgt=b;return b}
-function think(u){if(u===ME){if(SEL&&!SEL.dead&&d2(u,SEL)>(BIG?160:90)){if(u.tgt===SEL)u.tgt=null;SEL=null;toast('目標太遠，已取消鎖定')}if(SEL&&!SEL.dead)u.tgt=SEL;else if(AUTO&&(!u.tgt||u.tgt.dead||d2(u,u.tgt)>(BIG?200:80)))pickAuto();else if(u.tgt&&u.tgt.dead)u.tgt=null;return}
+function think(u){if(u===ME){if(SEL&&!SEL.dead)u.tgt=SEL;else if(AUTO&&(!u.tgt||u.tgt.dead||d2(u,u.tgt)>(BIG?200:80)))pickAuto();else if(u.tgt&&u.tgt.dead)u.tgt=null;return}
  if(u.side===0&&FOCUS&&!FOCUS.dead){u.tgt=FOCUS;return}
  if(u.tgt&&(u.tgt.dead||d2(u,u.tgt)>u.ag*1.6))u.tgt=null;
  if(!u.tgt){let b=null,bd=u.ag;for(const o of U)if(hostile(u,o)){if(u.side===0&&d2(o,ME)>75)continue;const d=d2(u,o)+(u.kind==='b'&&o.kind==='m'?12:0);if(d<bd){bd=d;b=o}}u.tgt=b}}
@@ -1405,7 +1405,7 @@ const V=new THREE.Vector3();
 function scr(p,dy=0){V.set(p.x,p.y+dy,p.z).project(cam);return V.z<1&&V.z>-1?[(V.x*.5+.5)*W,(-V.y*.5+.5)*H]:null}
 function pxh(u){return u.size/(2*cam.position.distanceTo(u.pos)*TF)*H}
 function tap(x,y){let b=null,bd=1e9;for(const o of U){if(o.dead||o.side===0)continue;const s=scr(o.pos,o.size*.5);if(!s)continue;const r=Math.max(26,pxh(o)*.55),d=Math.hypot(s[0]-x,s[1]-y);if(d<r&&d<bd){bd=d;b=o}}
- if(b){SEL=b;ME.tgt=b;toast('鎖定：'+b.n);sfxP('lock',.7)}}
+ if(b){SEL=b;ME.tgt=b;manT=0;FG=0;toast('鎖定：'+b.n+'，飛往目標');sfxP('lock',.7)}}
 /* ---------- 集火名單 ---------- */
 let tab=1,pOpen=false,pT=0;
 $('#bFocus').onclick=()=>{pOpen=true;$('#panel').classList.add('on');list()};
@@ -1413,14 +1413,14 @@ $('#pClose').onclick=()=>{pOpen=false;$('#panel').classList.remove('on')};
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=+b.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));list()};
 function list(){const L=$('#list'),rk=o=>o.lv==='首領'?0:o.elite?1:2,a=U.filter(o=>!o.dead&&o.side===tab).sort((x,y)=>rk(x)-rk(y)||d2(ME,x)-d2(ME,y));L.innerHTML='';
  for(const o of a){const r=document.createElement('div');r.className='row'+(o===FOCUS?' sel':'');r.innerHTML=`<div class="n${o.lv==='首領'?' bossN':o.elite?' eliN':''}">${o.lv==='首領'?'<i class="bd"></i>':''}${o.n}${o===FOCUS?' 〔集火中〕':''}<small>${o.cls>=0?CLS[o.cls].t+' · ':''}${o.lv||'妖獸'}</small></div><div class="h"><div class="bar"><i style="transform:scaleX(${o.hp/o.mhp})"></i></div></div><div class="d">${Math.round(d2(ME,o))}丈</div>`;
-  r.onclick=()=>{if(focusCd>0&&o!==FOCUS){toast('集火冷卻中 '+Math.ceil(focusCd)+' 秒');return}FOCUS=SEL=o;ME.tgt=o;focusCd=5;toast('全宗集火：'+o.n);sfxP('focus',.8);pOpen=false;$('#panel').classList.remove('on')};L.appendChild(r)}
+  r.onclick=()=>{SEL=o;ME.tgt=o;manT=0;FG=0;if(focusCd>0&&o!==FOCUS){toast('鎖定：'+o.n+'，飛往目標（全宗集火冷卻 '+Math.ceil(focusCd)+' 秒）');sfxP('lock',.7)}else{FOCUS=o;focusCd=5;toast('全宗集火：'+o.n+'，飛往目標');sfxP('focus',.8)}pOpen=false;$('#panel').classList.remove('on')};L.appendChild(r)}
  if(!a.length)L.innerHTML='<div class="row"><div class="n">附近沒有目標</div></div>'}
 /* ---------- 飛行操作：修士一直往前飛；搖桿前推上升、後拉下降、左右轉彎；到邊界自動轉彎巡迴 ---------- */
 const FLY=()=>!!(VB&&ME&&!(CFG&&(CFG.trib||CFG.cine))&&!DM);
 const wrapA=a=>Math.atan2(Math.sin(a),Math.cos(a));
 function steerTo(u,des,rate,dt){const df=wrapA(des-u.hd),m=rate*dt;u.hd+=Math.max(-m,Math.min(m,df))}
 function flyU(u,dt,kx,ky,t){if(u.hd==null){u.hd=u===ME?yaw:(u.ph||R()*PI*2);if(u===ME)setTimeout(()=>{try{toast('飛行中：搖桿前推上升、後拉下降、左右轉彎')}catch(e){}},1200)}
- if(u===ME){if(Math.abs(kx)>.12)u.hd-=kx*1.9*dt;else if(AUTO&&t&&T>manT)steerTo(u,Math.atan2(t.pos.x-u.pos.x,t.pos.z-u.pos.z),1.3,dt);
+ if(u===ME){if(Math.abs(kx)>.12)u.hd-=kx*1.9*dt;else if(t&&(AUTO||t===SEL)&&T>manT)steerTo(u,Math.atan2(t.pos.x-u.pos.x,t.pos.z-u.pos.z),t===SEL?2.6:1.3,dt);
   if(Math.abs(ky)>.12){u.by=cl(u.by-ky*15*dt,3,70);flyHold=T+6;byTo=null}}
  else{let tp=null;if(t)tp=t.pos;else if(u.wp)tp=u.wp;if(tp){const dx=tp.x-u.pos.x,dz=tp.z-u.pos.z;if(dx*dx+dz*dz>9)steerTo(u,Math.atan2(dx,dz),1.2,dt)}else u.hd+=Math.sin(T*.3+u.ph)*.3*dt}
  // 場地邊界：逐漸轉回場內，沿著邊緣巡迴
@@ -1433,7 +1433,7 @@ function fgHit(u){if(u===ME&&FLY()){if(!FG)FG=1;FGq=T}}
 {const _s=skill;skill=function(u,i){const ok=_s(u,i);if(ok)fgHit(u);return ok}}
 {const _b=basic;basic=function(u){const r=_b(u);fgHit(u);return r}}
 function fgNear(u){let b=null,bd=1e9;const rg=(u.range||30)*1.05;for(const o of U){if(o===u||o.dead||!hostile(u,o))continue;const d=d3(u,o);if(d<=rg&&d<bd){bd=d;b=o}}return b}
-function fgOn(u,man,dt){if(!FG)return false;if(man){FG=0;return false}
+function fgOn(u,man,dt){if(!FG)return false;if(man){FG=0;return false}if(u===ME&&SEL&&!SEL.dead&&d3(u,SEL)>(u.range||30)*1.05){FG=0;return false}
  const n=fgNear(u);if(n){FGq=T;if(!u.tgt||u.tgt.dead||d3(u,u.tgt)>(u.range||30)*1.05)u.tgt=n}else if(T-FGq>.5){FG=0;return false}
  const t=u.tgt&&!u.tgt.dead?u.tgt:n;if(t){if(u.hd==null)u.hd=yaw;steerTo(u,Math.atan2(t.pos.x-u.pos.x,t.pos.z-u.pos.z),4,dt);u.hd=wrapA(u.hd)}return true}
 
@@ -1466,7 +1466,7 @@ function loop(now){requestAnimationFrame(loop);let dt=Math.min(.05,(now-last)/10
   if(u===ME&&vy){fvy+=(cl(vy,-1,1)-fvy)*Math.min(1,dt*4);u.by=cl(u.by+fvy*13*BM*dt,3,70);byTo=null;flyHold=T+6}else if(u===ME)fvy*=Math.max(0,1-dt*6);if(u===ME&&!vy&&Math.abs(fvy)>.02)u.by=cl(u.by+fvy*13*BM*dt,3,70);if(u===ME&&byTo!=null){const d=byTo-u.by;if(Math.abs(d)<.3)byTo=null;else u.by+=Math.sign(d)*Math.min(Math.abs(d),14*dt)}
   if(man){mx=CR.x*kx-CF.x*ky;mz=CR.z*kx-CF.z*ky;mv=true}
   if(t){const h=d2(u,t)||1,d=d3(u,t),dx=t.pos.x-u.pos.x,dz=t.pos.z-u.pos.z;
-   if(!man){if(d>u.range*.82&&(u!==ME||AUTO&&T>manT)){mx=dx/h;mz=dz/h;mv=h>3}else if(u!==ME&&d<u.range*.35){mx=-dx/h*.5;mz=-dz/h*.5;mv=true}}
+   if(!man){if(d>u.range*.82&&(u!==ME||(AUTO||t===SEL)&&T>manT)){mx=dx/h;mz=dz/h;mv=h>3}else if(u!==ME&&d<u.range*.35){mx=-dx/h*.5;mz=-dz/h*.5;mv=true}}
    if(u.kind!=='m'&&(u!==ME||AUTO&&!vy&&!man&&byTo==null&&T>flyHold)){const dy=t.by-u.by;if(Math.abs(dy)>3)u.by+=Math.sign(dy)*Math.min(Math.abs(dy),9*dt)}
    const side=dx*CR.x+dz*CR.z;if(Math.abs(side)>.5)u.face=side>0?-1:1;
    if(d<=u.range&&u.pt<=0){
@@ -1475,7 +1475,7 @@ function loop(now){requestAnimationFrame(loop);let dt=Math.min(.05,(now-last)/10
   else if(u!==ME){if(u.side===0){u.wp.set(ME.pos.x+Math.cos(u.ph)*14,0,ME.pos.z+Math.sin(u.ph)*14);const dy=ME.by-u.by;if(Math.abs(dy)>4)u.by+=Math.sign(dy)*9*dt}else if(R()<.004){if((BIG||VB&&u.kind==='m')&&u.home)u.wp.set(u.home.x+(R()-.5)*180,0,u.home.z+(R()-.5)*180);else{const a=R()*PI*2,d=20+R()*((BIG?WR:SPD)-35);u.wp.set(Math.cos(a)*d,0,Math.sin(a)*d)}}
    const dx=u.wp.x-u.pos.x,dz=u.wp.z-u.pos.z,d=Math.hypot(dx,dz);if(d>4){mx=dx/d*.7;mz=dz/d*.7;mv=true}}
   if(u.kind!=='m'&&FLY()&&!(u.st&&T<u.st.stun)){if(u===ME&&fgOn(u,man,dt))mv=false;else{flyU(u,dt,kx,ky,t);mx=Math.sin(u.hd);mz=Math.cos(u.hd);mv=true}}
-  if(mv){const l=Math.hypot(mx,mz)||1,s=u.spd*(u===ME?BM:1)*Math.min(1,l)*(u.st?(T<u.st.stun?0:T<u.st.slow?.6:1):1);u.pos.x+=mx/l*s*dt;u.pos.z+=mz/l*s*dt;if(!t||man){const side=mx*CR.x+mz*CR.z;if(Math.abs(side)>.25)u.face=side>0?-1:1}
+  if(mv){const l=Math.hypot(mx,mz)||1,s=u.spd*(u===ME?BM*(t&&t===SEL&&!man&&d2(u,t)>60?2:1):1)*Math.min(1,l)*(u.st?(T<u.st.stun?0:T<u.st.slow?.6:1):1);u.pos.x+=mx/l*s*dt;u.pos.z+=mz/l*s*dt;if(!t||man){const side=mx*CR.x+mz*CR.z;if(Math.abs(side)>.25)u.face=side>0?-1:1}
    const r=Math.hypot(u.pos.x,u.pos.z);if(r>ARD-4){u.pos.x*=(ARD-4)/r;u.pos.z*=(ARD-4)/r}}
   u.pos.y=u.by+Math.sin(T*1.6+u.ph)*.5;if(u===ME&&BM>1&&(mv||vy)&&(boT-=dt)<=0){boT=.055;}
   if(!u.fx)fxMake(u);fxUpdate(u);if(u.cv)cvU(u,dt,mv,mx,mz,t);else if(u.bk){const f4=u.pt>0?3:mv?(Math.floor(T*4.5)%2?2:1):0;u.tex.repeat.x=1/4;u.tex.offset.x=f4/4;if(u.ftex){const FL=u.fl||0;if(FL>.5&&!(u.pt>0)){const lc=u.lean||0;u.ftex.offset.x=(FL>.9?(lc<-.35?2:lc>.35?3:1):0)/4;u.mat.map=u.ftex}else u.mat.map=u.tex}{const sd=mv?(mx*CR.x+mz*CR.z)/(Math.hypot(mx,mz)||1):0,L=u.lean||0;u.lean=L+(sd-L)*Math.min(1,dt*9);const fwd=mv?Math.max(0,(mx*CF.x+mz*CF.z)/(Math.hypot(mx,mz)||1)):0;u.fl=(u.fl||0)+((fwd>.45?1:0)-(u.fl||0))*Math.min(1,dt*5);if(u.fl>.5&&(u.wt=(u.wt||0)-dt)<=0){u.wt=.035;wispSpawn(u,1);wispSpawn(u,1)}const wk=mv&&u.fl<.5?Math.abs(Math.sin(T*9)):0;u.bob=u.fl>.02?u.fl*u.size*.16+Math.sin(T*3.2)*u.size*.03:mv?wk*u.size*.04:Math.sin(T*1.6)*u.size*.008;u.mat.rotation=-u.lean*.2+(mv?Math.sin(T*9)*.035:Math.sin(T*1.3)*.012)+(u.pt>0?-.05:0);u.sp.scale.set(u.size*.75*(1-.025*wk+(u.pt>0?.04:0)+.05*(u.fl||0)),u.size*(1+.035*wk-.06*(u.fl||0)),1)}}else{const fr=u.pt>0?u.pose:mv?1:0;u.tex.repeat.x=u.face/8;u.tex.offset.x=(u.face>0?fr:fr+1)/8}
