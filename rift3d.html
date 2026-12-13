@@ -1969,5 +1969,36 @@ function qbUI(H){const p=$('#qP');if(!p)return;let b=$('#qB');if(!qbOk(H)){if(b)
  arm(b.querySelector('.sw'),'任務掃蕩',()=>post({t:'sweep'}));
  arm(b.querySelector('.afk'),'離線掛機',()=>post({t:'afk',tl:Math.ceil(HM.tl||0)}))}
 {const _qp=qPanel;qPanel=function(H){_qp(H);try{qbUI(H)}catch(e){}}}
+
+/* V1.83 宗門戰船（友宗援戰）：與世界王一樣巨大，浮在我方上空，主炮、齊射、護罩 */
+let SHIP=null,SHIPT={a:0,b:0,s:0,sh:0};
+function shipTex(){const W=320,H=180,c=document.createElement('canvas');c.width=W*8;c.height=H;const g=c.getContext('2d');
+ for(let f=0;f<8;f++){g.save();g.translate(f*W,0);const bob=Math.sin(f/8*Math.PI*2)*3;g.translate(0,bob);
+  const gl=g.createRadialGradient(W*.5,H*.82,10,W*.5,H*.82,W*.5);gl.addColorStop(0,'rgba(120,220,255,.55)');gl.addColorStop(1,'rgba(120,220,255,0)');g.fillStyle=gl;g.fillRect(0,H*.55,W,H*.45);
+  g.beginPath();g.moveTo(W*.04,H*.58);g.quadraticCurveTo(W*.5,H*.98,W*.96,H*.5);g.lineTo(W*.86,H*.62);g.quadraticCurveTo(W*.5,H*.8,W*.12,H*.66);g.closePath();const hb=g.createLinearGradient(0,H*.55,0,H*.9);hb.addColorStop(0,'#2b6f6a');hb.addColorStop(1,'#123536');g.fillStyle=hb;g.fill();g.lineWidth=4;g.strokeStyle='#e8c375';g.stroke();
+  g.fillStyle='#e8c375';for(let i=0;i<7;i++){g.beginPath();g.arc(W*(.2+i*.1),H*(.69+Math.sin(i)*.01),4,0,7);g.fill()}
+  g.fillStyle='#173f42';g.fillRect(W*.3,H*.47,W*.4,H*.14);g.strokeStyle='#e8c375';g.lineWidth=3;g.strokeRect(W*.3,H*.47,W*.4,H*.14);
+  g.beginPath();g.moveTo(W*.36,H*.47);g.lineTo(W*.5,H*.38);g.lineTo(W*.64,H*.47);g.closePath();g.fillStyle='#9a3a2a';g.fill();g.stroke();
+  for(const[x,h]of[[.42,.62],[.6,.5]]){g.strokeStyle='#5a3a1a';g.lineWidth=5;g.beginPath();g.moveTo(W*x,H*.47);g.lineTo(W*x,H*(.47-h*.55));g.stroke();
+   g.beginPath();g.moveTo(W*x,H*(.47-h*.52));g.quadraticCurveTo(W*(x+.12),H*(.47-h*.3),W*x,H*.44);g.closePath();const sg=g.createLinearGradient(W*x,0,W*(x+.12),0);sg.addColorStop(0,'#f6ecd0');sg.addColorStop(1,'#cfe8f2');g.fillStyle=sg;g.fill();g.strokeStyle='#e8c375';g.lineWidth=2;g.stroke()}
+  g.beginPath();g.moveTo(W*.94,H*.5);g.lineTo(W*1.0,H*.44);g.lineTo(W*.95,H*.56);g.closePath();g.fillStyle='#e8c375';g.fill();
+  g.fillStyle='rgba(160,240,255,'+(.35+.25*Math.sin(f/8*Math.PI*2))+')';g.beginPath();g.ellipse(W*.1,H*.64,10,6,0,0,7);g.fill();g.restore()}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace||t.colorSpace;return t}
+function shipInit(){const S=CFG&&CFG.war&&CFG.war.ship;if(!S||SHIP||!ME)return;try{TEX.shipX=shipTex();const PH=ME.size*1.14,H=PH*20,k=S.k||1;
+ SHIP=mk('b',0,{n:S.n+'・'+(S.gn||'本宗'),lv:'戰船 '+S.lv+' 級',rl:6,cls:me.s,key:'shipX',hp:ME.mhp*14*k,atk:ME.atk*1.1*k,size:H,spd:0,range:0,ag:0,by:H*.1});
+ SHIP.ship=1;SHIP.shipK=1-(S.red||30)/100;SHIP.rx=H*.35;SHIP.sp.scale.set(H*1.9,H*1.07,1);SHIP.sp.center.set(.5,.12);SHIP.sh.visible=false;SHIP.inv=1e9;setTimeout(()=>{if(SHIP)SHIP.inv=0},1500);
+ SHIPT={a:T+3,b:T+6,s:0,sh:0};banner(S.n+' 馳援','本宗戰船');}catch(e){console.warn('ship',e)}}
+{const _h=hurt;hurt=function(a,b,mul,dv){if(b&&b.ship&&mul!=null)mul*=b.shipK*(SHIPT.sh>T?.5:1);return _h(a,b,mul,dv)}}
+function shipFoe(r){let L=[];for(const o of U)if(!o.dead&&hostile(SHIP,o)&&d2(SHIP,o)<r)L.push(o);return L}
+function shipLoop(){requestAnimationFrame(shipLoop);if(!ME||!CFG||!CFG.war||!CFG.war.ship)return;if(!SHIP){shipInit();return}const u=SHIP;
+ if(u.dead){u.rs=1e9;if(!u._dn){u._dn=1;banner('本宗戰船墜毀','戰船');}return}
+ const _cv=new THREE.Vector3();cam.getWorldDirection(_cv);const cx=_cv.x,cz=_cv.z,cl0=Math.hypot(cx,cz)||1,tx=ME.pos.x+cx/cl0*u.size*2.1-cz/cl0*u.size*.5,tz=ME.pos.z+cz/cl0*u.size*2.1+cx/cl0*u.size*.5;if(!u._pl){u._pl=1;u.pos.x=tx;u.pos.z=tz}u.pos.x+=(tx-u.pos.x)*.015;u.pos.z+=(tz-u.pos.z)*.015;u.pos.y=u.by+Math.sin(T*.8)*u.size*.02;u.cd=99;u.tgt=null;u.face=1;
+ if(T>SHIPT.a){SHIPT.a=T+7;const L=shipFoe(900);if(L.length){let best=L[0],bn=0;for(const o of L){let n=0;for(const q of L)if(Math.hypot(q.pos.x-o.pos.x,q.pos.z-o.pos.z)<u.size*.3)n++;if(n>bn){bn=n;best=o}}const p=best.pos.clone(),r=u.size*.32,c=0x7fe0ff;
+   tele(p,r,1,()=>{if(u.dead)return;try{beam(V3(u.pos.x+u.size*.6,u.pos.y,u.pos.z),V3(p.x,1,p.z),c,u.size*.06,.5)}catch(e){}boomAt(u,p,r,2.5,.45,c);pillarAt(p,c,r)},0x55c8ff);say(u,'破陣神光！')}}
+ if(T>SHIPT.b){SHIPT.b=T+11;const L=shipFoe(800).sort(()=>R()-.5).slice(0,6);L.forEach((o,i)=>setTimeout(()=>{if(u.dead||o.dead)return;shot(u,o,0xbfe6ff,u.size*.06,()=>{if(o.dead)return;hurt(u,o,1.2);flash(mid(o),0xbfe6ff,o.size*1.5,.3)})},i*110));if(L.length)say(u,'靈雷齊射！')}
+ if(!SHIPT.s&&u.hp<u.mhp*.5){SHIPT.s=1;SHIPT.sh=T+8;for(const o of U)if(!o.dead&&o.side===0){o.hp=Math.min(o.mhp,o.hp+o.mhp*.2);flash(mid(o),0xffe39a,o.size*1.4,.5)}ringFx(V3(ME.pos.x,.6,ME.pos.z),0xffe39a,u.size*1.2,.9);banner('護宗靈罩','戰船')}}
+requestAnimationFrame(shipLoop);
+window.shipDbg=()=>SHIP?JSON.stringify({hp:Math.round(SHIP.hp),mhp:Math.round(SHIP.mhp),size:Math.round(SHIP.size),x:Math.round(SHIP.pos.x),y:Math.round(SHIP.pos.y),z:Math.round(SHIP.pos.z),dead:SHIP.dead}):'none';
+window.shipDbg2=()=>{if(!SHIP)return'none';const v=new THREE.Vector3();cam.getWorldDirection(v);return JSON.stringify({me:[ME.pos.x|0,ME.pos.y|0,ME.pos.z|0],cam:[cam.position.x|0,cam.position.y|0,cam.position.z|0],dir:[+v.x.toFixed(2),+v.y.toFixed(2),+v.z.toFixed(2)],sp:[SHIP.sp.position.x|0,SHIP.sp.position.y|0,SHIP.sp.position.z|0],sc:[SHIP.sp.scale.x|0,SHIP.sp.scale.y|0],vis:SHIP.sp.visible,op:SHIP.mat.opacity,img:!!(SHIP.tex&&SHIP.tex.image)})};
 </script>
 </body></html>

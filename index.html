@@ -142,7 +142,7 @@ body:has(#pg.on) .xjH,body:has(#sp.on) .xjH,body:has(#gp.on) .xjH,body:has(#dp.o
 .chHd .xaTt,.chHd .xaCw{font-size:10px;padding:0 4px;margin-right:3px;max-width:6em}.chHd .xaBd{margin-right:3px}
 .chHd b.xaNp{padding:0 6px;border-radius:8px;border:1px solid var(--q);background:rgba(10,16,30,.85)!important;text-shadow:0 1px 2px #000}
 </style>
-<script src="web.js?v=182"></script>
+<script src="web.js?v=183"></script>
 <script>
 /* V1.30：秘境、御劍獵妖、世界王卡片一打開就停在自己能打的最高那張 */
 setInterval(()=>{try{const L=[];const pg=document.getElementById('pg'),dp=document.getElementById('dp');
@@ -3095,7 +3095,7 @@ function batStart2D(cfg){if(trib||HU)return;const i=cfg.i;closePg();if(curReg!==
 function ldPar(f){const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:901;background:#0b0716 url(art/ld'+(1+Math.floor(Math.random()*4))+'.webp) center top/cover no-repeat;transition:opacity .6s';o.innerHTML='<div style="position:absolute;inset:0;background:linear-gradient(transparent 66%,rgba(5,3,14,.88))"></div><div style="position:absolute;left:0;right:0;bottom:calc(max(36px,env(safe-area-inset-bottom)) + 52px);text-align:center;font:700 30px \'Ma Shan Zheng\',\'LXGW WenKai TC\',\'Noto Serif TC\',serif;letter-spacing:.3em;color:#ffe9b0;text-shadow:0 2px 10px #000,0 0 14px rgba(255,200,90,.6)">進入戰場中</div><div style="position:absolute;left:12%;right:12%;bottom:calc(max(36px,env(safe-area-inset-bottom)) + 24px);height:8px;border-radius:6px;background:rgba(0,0,0,.55);border:1px solid rgba(232,195,117,.7);overflow:hidden"><i style="display:block;height:100%;width:4%;background:linear-gradient(90deg,#b8791a,#ffd36b,#fff3c4);transition:width .25s"></i></div>';document.body.append(o);const bar=o.querySelector('i');let gone=0;const off=()=>{if(gone)return;gone=1;removeEventListener('message',h);clearInterval(iv);o.style.opacity=0;setTimeout(()=>o.remove(),650)};const h=e=>{const m=e.data;if(!m||e.source!==f.contentWindow)return;if(m.t==='ldP')bar.style.width=Math.max(4,Math.round(m.f*100))+'%';else if(m.t==='ldDone')off()};addEventListener('message',h);const iv=setInterval(()=>{if(!f.isConnected)off()},500);setTimeout(off,25000)}
 function batStart(cfg){if(trib||HU||RF||RF3)return;const i=cfg.i;closePg();if(curReg!=='city')teleport('city');const st=stats();
  HU={cfg,i,t:0,kills:0,need:cfg.need!=null?cfg.need:20,tl:cfg.time||0,boss:0,done:0,hp:st.hp,ult:Math.min(100,ult),fts:[],vs:[],loot:{xp:0,st:0},rec:cfg.rec||basePow(SLV[i]+1)*.9,msg:'',mt:0,three:1};
- const f=document.createElement('iframe');f.src='rift3d.html?v=182';f.id='rf3';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:900;background:#0b0716';document.body.append(f);ldPar(f);
+ const f=document.createElement('iframe');f.src='rift3d.html?v=183';f.id='rf3';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:900;background:#0b0716';document.body.append(f);ldPar(f);
  RF3={f,sw:null,opt:{hunt:1},hunt:HU,ok:false,to:setTimeout(()=>{if(RF3&&!RF3.ok)rift3dFail()},12000)};smpPre();setMusic('tower')}
 function huntCfg(H){const C=H.cfg,i=H.i,lv=C.lv!=null?C.lv:Math.min(MAXR,SLV[i]),blv=C.blv!=null?C.blv:lv,k=RMK;
  return{i,need:H.need,time:H.tl,wild:C.wild?1:0,duel:C.duel||null,fw:C.fw||null,tw:C.tw?1:0,qt:C.main?(()=>{try{return '主線：'+qText()}catch(e){return ''}})():'',title:C.name||HST[i][0],nm:C.nm||HST[i][2],bn:C.bn||(C.nm?C.nm[3]:HST[i][2][3]),nhp:Math.round(MHP*Math.pow(1.35,lv)*k(lv)*1.1),nat:MATK*Math.pow(1.3,lv)*k(lv),bhp:Math.round(MHP*Math.pow(1.35,blv)*k(blv)*(C.bhp||5)),bat:MATK*Math.pow(1.3,blv)*k(blv)*(C.batk||1.5),ak:.6,lv}}
@@ -3804,7 +3804,7 @@ function ultText(g,msg,x,y,Hh,k,col,a){const cs=[...msg],n=cs.length,fs=Math.min
 /* ---------- 渡劫場景 ---------- */
 const TBS={on:0,bolts:[],rings:[],flash:0,shake:0,t:0,last:0,bg:null,rain:[]};{const im=new Image();im.onload=()=>{TBS.bg=im};im.src='art/t_peak.webp'}
 const tbCol=()=>trib&&trib.big?['#cfe8ff','#cfe8ff','#c9a8ff','#c9a8ff','#ffe08a','#ffe08a','#ff7a7a'][Math.min(6,Math.floor(P.r/4))]:'#ff9ac0';
-function tb3Open(){if(TBS.f)return;TBS.three=0;const f=document.createElement('iframe');f.src='rift3d.html?v=182';f.id='rf3t';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:14;pointer-events:none;background:#04050c';document.body.append(f);TBS.f=f;TBS.to=setTimeout(()=>{if(!TBS.three)tb3Close()},12000)}
+function tb3Open(){if(TBS.f)return;TBS.three=0;const f=document.createElement('iframe');f.src='rift3d.html?v=183';f.id='rf3t';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:14;pointer-events:none;background:#04050c';document.body.append(f);TBS.f=f;TBS.to=setTimeout(()=>{if(!TBS.three)tb3Close()},12000)}
 function tb3Close(){clearTimeout(TBS.to);if(TBS.f){TBS.f.remove();TBS.f=null}TBS.three=0;$('tbPg').style.background=''}
 function tb3Res(ok){if(TBS.three&&TBS.f)TBS.f.contentWindow.postMessage({t:'res',ok:ok?1:0},'*')}
 addEventListener('message',e=>{const m=e.data;if(!TBS.f||!m||e.source!==TBS.f.contentWindow)return;if(m.t==='ready'){const st=stats();TBS.f.contentWindow.postMessage({t:'init',cfg:{trib:1,s:me.s,g:me.g,r:Math.min(6,Math.floor(P.r/4)),name:'你',hp:st.hp,atk:1,crit:0,cm:150,dt:0,ty:[0,0,0,0],tu:0,rl:null,sm:0,war:null}},'*');setTimeout(()=>{if(TBS.f){TBS.three=1;$('tbPg').style.background='transparent'}},1200)}else if(m.t==='nogl')tb3Close()});
@@ -3958,13 +3958,13 @@ function ycUI(p,E){const Y=ycNorm(),big=Math.floor(P.r/4),done=()=>{dirty=true;u
 
 /* ---------- 天道裂痕 3D（內嵌頁 rift3d.html，以訊息往來） ---------- */
 let RF3=null;const riftStart0=sw=>{riftStart.old=1;try{riftStart(sw)}finally{riftStart.old=0}};
-function rift3d(sw,opt){const st=stats(),f=document.createElement('iframe');f.src='rift3d.html?v=182';f.id='rf3';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:900;background:#0b0716';document.body.append(f);ldPar(f);
+function rift3d(sw,opt){const st=stats(),f=document.createElement('iframe');f.src='rift3d.html?v=183';f.id='rf3';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:900;background:#0b0716';document.body.append(f);ldPar(f);
  RF={three:1,t:0,x:0,z:0,y:60,yaw:0,hp:st.hp,ult:Math.min(100,ult),atk:0,cd:[1,2.5,4,6,8],mobs:[],bots:[],gems:[],fx:[],fts:[],zap:[],carry:{},kills:0,pk:0,xp:0,st:0,pose:0,pt:0,shake:0,idol:0,jx:0,jy:0,dir:1,resp:[],msg:'',mt:0,big:0,warn:0,pals:[],sw:sw||null};
  RF3={f,sw:sw||null,opt:opt||null,ok:false,to:setTimeout(()=>{if(RF3&&!RF3.ok)rift3dFail()},12000)};if(sw)RF3.cw=setInterval(()=>smp('sfx_w_crowd',.22),2100);smpPre();setMusic(sw?'sw':'rift')}
 function rift3dClose(){if(RF3){clearTimeout(RF3.to);clearInterval(RF3.cw);RF3.f.remove();RF3=null}}
 function rift3dFail(){const sw=RF3.sw,hu=RF3.hunt;rift3dClose();RF=null;toast('此裝置不支援立體戰場，改用平面版');if(hu){HU=null;batStart2D(hu.cfg);return}riftStart0(sw)}
 addEventListener('message',e=>{const m=e.data;if(!RF3||!m||e.source!==RF3.f.contentWindow)return;const R=RF,st=stats();
- if(m.t==='ready'){RF3.ok=true;const sw=RF3.sw,hu=RF3.hunt,pf=hu?Math.max(.5,Math.min(1.6,st.pow/hu.rec)):1;RF3.f.contentWindow.postMessage({t:'init',cfg:{sn:SKN[me.s].map(x=>x.n[skTier()]),sk:curSK().a.map(a=>({t:a[4]||0,c:a[3],f:a[6]||null})),sf:sfP(),ul:curSK().u[4]||null,hunt:hu?huntCfg(hu):null,playerName:hu&&hu.cfg.duel&&hu.cfg.duel.spar?me.n:undefined,s:me.s,g:me.g,r:Math.min(6,Math.floor(P.r/4)),name:'你',np:window.xjNP?window.xjNP():null,hp:st.hp*supK(),atk:st.atk*supK()*pf,crit:st.crit,cmr:st.cmr||0,skdb:st.skdb||0,cm:st.cm,dt:dtOn(),ty:ycNorm().ty.slice(0,4),tu:TYU[ycNorm().ty[5]|0]||0,rl:RF3.opt&&RF3.opt.rl!=null?RF3.opt.rl:null,sm:RF3.opt&&RF3.opt.sm?1:0,war:sw?{nn:sw.nn,T:sw.T,buff:sw.buff|0,me:sw.me,en:sw.en}:null}},'*');return}
+ if(m.t==='ready'){RF3.ok=true;const sw=RF3.sw,hu=RF3.hunt,pf=hu?Math.max(.5,Math.min(1.6,st.pow/hu.rec)):1;RF3.f.contentWindow.postMessage({t:'init',cfg:{sn:SKN[me.s].map(x=>x.n[skTier()]),sk:curSK().a.map(a=>({t:a[4]||0,c:a[3],f:a[6]||null})),sf:sfP(),ul:curSK().u[4]||null,hunt:hu?huntCfg(hu):null,playerName:hu&&hu.cfg.duel&&hu.cfg.duel.spar?me.n:undefined,s:me.s,g:me.g,r:Math.min(6,Math.floor(P.r/4)),name:'你',np:window.xjNP?window.xjNP():null,hp:st.hp*supK(),atk:st.atk*supK()*pf,crit:st.crit,cmr:st.cmr||0,skdb:st.skdb||0,cm:st.cm,dt:dtOn(),ty:ycNorm().ty.slice(0,4),tu:TYU[ycNorm().ty[5]|0]||0,rl:RF3.opt&&RF3.opt.rl!=null?RF3.opt.rl:null,sm:RF3.opt&&RF3.opt.sm?1:0,war:sw?{nn:sw.nn,T:sw.T,buff:sw.buff|0,me:sw.me,en:sw.en,ship:sw.ship||null}:null}},'*');return}
  if(m.t==='sparSound'){const name=Object.prototype.hasOwnProperty.call(SPAR_SFX,m.cue)&&SPAR_SFX[m.cue];if(name&&RF3.hunt&&RF3.hunt.cfg.duel&&RF3.hunt.cfg.duel.spar)smp(name,Math.max(0,Math.min(1,Number(m.volume)||0)));return}if(m.t==='sfx'){const nn=m.n||'';if(/^[a-z]+$/.test(nn))smp('sfx_w_'+nn,Math.min(1,+m.v||.7));else if(/^sk_[a-z]+_[a-z]+$/.test(nn))smp('sfx_'+nn.slice(3),Math.min(1,+m.v||.7));return}
  if(m.t==='nogl'){rift3dFail();return}if(RF3.hunt){huntMsg(m,RF3.hunt);return}if(!R)return;
  const rcAdd=(R,ty,n)=>{const d=Math.floor(Date.now()/864e5);if(!P.tbd||P.tbd.d!==d)P.tbd={d,n:0};const room=Math.max(0,TBCAP-P.tbd.n),g=Math.min(room,n);if(g<n&&!rcAdd.w){rcAdd.w=1;toast('今日天材地寶已達上限，明天再來')}P.tbd.n+=g;R.carry[ty]=(R.carry[ty]||0)+g};
@@ -5387,7 +5387,7 @@ const gdYCost=L=>({jw:2+L*2,fund:1000*L});
 /* ---------- 共用 ---------- */
 const gdG=()=>P&&P.gd&&gdDoc?gdDoc:null;const gdMe=()=>{const g=gdG();return g&&g.mem[myId]||{ct:0}};const gdCt=()=>(gdMe().ct|0)-(P.gdU||0);
 const gdRk=()=>{const g=gdG();return g?gdRole(g,myId):['門徒',5]};
-function gdAddCt(n,fund,extra){const b=P.gdTB||{};n=Math.round(n*(1+(b.ct||0)/100));return gdMut(x=>{gdFix(x);const m=x.mem[myId];if(!m)return false;m.ct=(m.ct|0)+n;m.ts=Date.now();m.pw=lastPow|0;m.r=P.r;m.ak=GDK();x.fund=(x.fund|0)+(fund||0);if(extra)return extra(x)})}
+function gdAddCt(n,fund,extra){const b=P.gdTB||{};n=Math.round(n*(1+(b.ct||0)/100));return gdMut(x=>{gdFix(x);const m=x.mem[myId];if(!m)return false;m.ct=(m.ct|0)+n;if(m.wkk!==gdWk()){m.wkk=gdWk();m.wkc=0}m.wkc=(m.wkc|0)+n;m.ts=Date.now();m.pw=lastPow|0;m.r=P.r;m.ak=GDK();x.fund=(x.fund|0)+(fund||0);if(extra)return extra(x)})}
 function gdNorm(){if(!P)return;if(!P.gdT||P.gdT.d!==today())P.gdT={d:today(),L:gdRollT(),rf:0};if(!P.gdW||P.gdW.w!==gdWk())P.gdW={w:gdWk(),b:{}};P.gx=P.gx|0;if(!P.gdJ||P.gdJ.d!==today())P.gdJ={d:today(),n:0};P.gdU=P.gdU|0}
 const GDTK=[['kill','斬妖除魔','擊殺妖獸 {n} 隻',n=>Math.min(n,P.gdK&&P.gdK.d===today()?P.gdK.n:0),[15,25,35,50]],['dm','宗門點卯','完成今日點卯',()=>P.gdS===today()?1:0,[1,1,1,1]],['lu','爐前添薪','宗門丹爐投入靈薪 {n} 根',()=>P.gdLx&&P.gdLx.d===today()?P.gdLx.n:0,[1,2,3,4]],['jd','禁地除妖','挑戰宗門禁地 {n} 次',()=>P.gdJ&&P.gdJ.d===today()?P.gdJ.n:0,[1,1,2,3]],['pay','上繳靈石','繳納 {n} 靈石給宗門',()=>0,[300,600,1000,1600]],['mat','上繳材料','繳納{m} ×{n}',()=>0,[1,2,3,4]]];
 const GDTQ=[['凡',20,'#c9cdd6'],['靈',30,'#7fe0a0'],['仙',45,'#79c6ff'],['天',60,'#ffcf6a']];
@@ -5395,7 +5395,7 @@ function gdRollT(){const L=[];for(let i=0;i<5;i++)L.push(gdRoll1());return L}
 function gdRoll1(){const r=Math.random(),q=r<.45?0:r<.78?1:r<.95?2:3;let k=GDTK[Math.floor(Math.random()*GDTK.length)][0];if(k==='jd'&&![0,2,4].includes(gdTw().getUTCDay()))k='kill';const m=['qm','zf','tg','cx'][Math.floor(Math.random()*4)];return{k,q,m,got:0}}
 function gdTRw(t){const q=GDTQ[t.q],mk=['d1','d2','d3','d4','d5','qm','zf','tg','cx'][Math.floor(((t.q+1)*7+t.k.length*3)%9)];return{ct:q[1],fund:q[1],gx:1,mk,mn:[1,2,3,5][t.q]}}
 /* ---------- 宗門大場景（宗門頁籤） ---------- */
-const GSB=[['gdh','宗門大殿',50,27],['gdb','分堂',24,66],['gdl','宗門丹爐',20,34],['gdt','宗門任務',69,50],['gdk','宗門寶庫',86,77],['gdy','宗門底蘊',89,31],['gdz','宗門宣戰',79,16],['gdj','宗門禁地',52,88]];
+const GSB=[['gdh','宗門大殿',50,27],['gdb','分堂',24,66],['gdl','宗門丹爐',20,34],['gdt','宗門任務',69,50],['gdk','宗門寶庫',86,77],['gdy','宗門底蘊',89,31],['gdz','宗門宣戰',79,16],['gdj','宗門禁地',52,88],['gdm','宗門締約',38,62]];
 const GSR=[['好友','feat1_5',()=>openSp('soc','fr')],['道侶','feat2_8',()=>openSp('soc','dao')],['組隊','feat1_6',()=>openSp('soc','pt')],['交易行','feat2_3',()=>openSp('city','mk')],['排行榜','feat2_5',()=>openSp('city','rk')]];
 let gsSX=null;
 function gdLuSlot(){const d=gdTw(),m=d.getUTCHours()*60+d.getUTCMinutes();for(const[a,b,k]of[[750,770,'a'],[1170,1190,'b']])if(m>=a&&m<b)return{on:1,k:today()+k,left:b-m};const nx=m<750?'12:30':m<1170?'19:30':'明日 12:30';return{on:0,nx}}
@@ -5759,44 +5759,6 @@ huntMsg=(o=>function(m,H){if(m&&(m.t==='sweep'||m.t==='afk')){if(!qaOk(H)||HU!==
  return o.apply(this,arguments)})(huntMsg);
 window.qaDbg=()=>{if(QAF)QAF.end=0;if(P.qafk)P.qafk.end=0;return 'ok'};
 
-/* ---------- V1.81 左上每日／每週活動指引（捲簾） ---------- */
-const AGW={w2:()=>openPg('act'),w3:()=>toDp('boss'),w4:()=>shSet('war'),w5:()=>shSet('war')};
-const AGX={e1:()=>shSet('war'),e2:()=>openPg('rift'),e3:()=>shSet('war'),e4:()=>openPg('xjc','d')};
-function agList(t){if(!P||!P.xe)return[];try{xjRoll()}catch(e){}const E=P.xe,R=[];
- if(t==='d'){const dk=E.d;
-  for(const[id,n,how,ok,rw,go,prog]of XDT()){const done=xjGot(dk,id),can=!done&&ok(E);R.push({n:n.replace(/（.*?）/,''),how,done,can,go,prog:prog?prog(E):'',tab:'d'})}
-  for(const[id,n,how,ok]of XEX){const done=xjGot(dk,id),can=!done&&ok(E);R.push({n,how,done,can,go:AGX[id],prog:id==='e2'?`${Math.min(3,E.D.rift||0)} / 3`:'',tab:'d'})}}
- else{const wk=E.w,tw=twWD(),h=twH();
-  for(const[id,n,how,ok,rw,prog]of XWK()){const done=xjGot(wk,id),can=!done&&ok(E);R.push({n,how,done,can,go:AGW[id]||(()=>openPg('xjc','d')),prog:prog(E),tab:'w'})}
-  for(const[id,n,when,days,h0,h1,how,rw,go]of XWE){const done=xjGot(wk,id),part=!!E.W[id],past=days.every(d=>d<tw)||(days[days.length-1]===tw&&h>=h1);if(past&&!part&&!done)continue;R.push({n,how:when+'・'+how,done,can:!done&&part,go,prog:when,tab:'w'})}}
- return R}
-const agPend=t=>agList(t).some(x=>!x.done);
-let agOpen=null;
-function agBuild(){let w=document.getElementById('agW');if(w)return w;w=document.createElement('div');w.id='agW';
- for(const[t,n]of[['d','每日活動'],['w','每週活動']]){const b=document.createElement('button');b.className='agB';b.dataset.t=t;b.innerHTML=`<span>${n}</span><em class="agA">▾</em><i class="agBd"></i>`;b.onclick=e=>{e.stopPropagation();agToggle(t)};w.append(b)}
- const pn=document.createElement('div');pn.id='agP';pn.onclick=e=>e.stopPropagation();w.append(pn);document.body.append(w);
- document.addEventListener('click',e=>{if(agOpen&&!w.contains(e.target))agToggle(null)},true);return w}
-function agToggle(t){const w=agBuild(),pn=document.getElementById('agP');if(t===null||agOpen===t){agOpen=null;pn.classList.remove('on');w.querySelectorAll('.agB').forEach(b=>b.classList.remove('op'));return}
- agOpen=t;w.querySelectorAll('.agB').forEach(b=>b.classList.toggle('op',b.dataset.t===t));agFill();pn.classList.remove('on');void pn.offsetWidth;pn.classList.add('on');try{sfx('click')}catch(e){}}
-function agFill(){const pn=document.getElementById('agP');if(!pn||!agOpen)return;const L=agList(agOpen);const sc=pn.scrollTop;pn.innerHTML='';
- const ttl=document.createElement('div');ttl.className='agT';ttl.textContent=agOpen==='d'?'每日活動・05:00 重置':'每週活動・週一 05:00 換週';pn.append(ttl);
- const box=document.createElement('div');box.className='agL';pn.append(box);
- L.sort((a,b)=>(a.done-b.done)||(b.can-a.can));
- for(const x of L){const r=document.createElement('button');r.className='agR'+(x.done?' done':x.can?' can':'');
-  r.innerHTML=`<b></b><small></small><span></span>`;r.children[0].textContent=x.n;r.children[1].textContent=x.how;r.children[2].textContent=x.done?'已完成':x.can?'可領取':(x.prog||'前往');
-  r.onclick=e=>{e.stopPropagation();agToggle(null);if(x.done)return;if(x.can||!x.go){openPg('xjc',x.tab);return}
-   try{const g=typeof tgWrap==='function'?tgWrap(x.go):x.go;g()}catch(err){try{x.go()}catch(_){}}};
-  box.append(r)}
- const ft=document.createElement('button');ft.className='agF';ft.textContent='打開天道曆 »';ft.onclick=e=>{e.stopPropagation();agToggle(null);openPg('xjc',agOpen||'d')};pn.append(ft);pn.scrollTop=sc}
-function agTick(){const w=agBuild(),trk=document.getElementById('trk');let show=false;
- try{show=!!(P&&shOn&&trk&&trk.getBoundingClientRect().width>0&&getComputedStyle(trk).display!=='none'&&!document.getElementById('pg').classList.contains('on')&&!HU&&!document.getElementById('rf3'))}catch(e){}
- w.style.display=show?'':'none';if(!show){if(agOpen)agToggle(null);return}
- const r=trk.getBoundingClientRect();w.style.left=r.left+'px';let tp=r.bottom;try{for(const a of document.querySelectorAll('#wqHub .wqAct .wqA')){const q=a.getBoundingClientRect();if(q.width>0&&q.left<r.left+150&&getComputedStyle(a).display!=='none')tp=Math.max(tp,q.bottom)}}catch(e){}w.style.top=(tp+(document.querySelector('#wqHub .xsgCd')&&P&&P.r<12?20:6))+'px';w.style.width=Math.min(Math.max(r.width,136),150)+'px';
- for(const b of w.querySelectorAll('.agB'))b.classList.toggle('dot',agPend(b.dataset.t));}
-setInterval(()=>{try{agTick()}catch(e){}},1000);
-/* 征戰頁天道裂痕：今日「參與 3 次天道裂痕」沒跑完就亮提醒 */
-wrDot=(o=>function(k){if(k==='rift'){try{xjRoll();const E=P.xe;return !xjGot(E.d,'e2')&&(E.D.rift||0)<3}catch(e){return false}}return o.apply(this,arguments)})(wrDot);
-
 /* ---------- V1.82 行事曆改每日歷練卡片版面、道年、新手指引、宗門職務頭像 ---------- */
 /* 1. 行事曆卡片：三欄卡片（同每日歷練） */
 xjCard=function(p,o){let g=p.lastElementChild;if(!g||!g.classList.contains('xjG')){g=EL('div','dcg xjG');p.append(g)}
@@ -5850,6 +5812,162 @@ gdTree=(o=>function(p,g){o(p,g);const T=p.querySelector('.gdTree:last-of-type')|
  const nodes=[...T.querySelectorAll('.gdTn')];nodes.forEach((n,i)=>{const a=n.querySelector('.gdTa');if(!a)return;
   if(i<6){const v=gdAv(g,who[i]);a.replaceWith(v)}
   else{const mt=Object.keys(g.mem).filter(u=>gdRole(g,u)[1]>=4),w=EL('div','gdAvs');if(!mt.length)w.append(gdAv(g,null));else mt.slice(0,4).forEach(u=>w.append(gdAv(g,u,1)));a.replaceWith(w)}})})(gdTree);
+
+/* ---------- V1.83 宗門大殿補強、外交、頭像資訊卡、宗門締約與戰船、升級提醒 ---------- */
+/* ===== 共用 ===== */
+const gdBotOf=u=>{try{return botBuild().find(b=>b.id===u)}catch(e){return null}};
+function gdOn(u,m){if(u===myId)return true;if(m.bot||/^bot/.test(u)){const b=gdBotOf(u);return b?botOnline(b):false}return m.ts&&Date.now()-m.ts<10*6e4}
+function gdLast(u,m){if(gdOn(u,m))return'上線';if(m.bot||/^bot/.test(u)){const b=gdBotOf(u);const h=b?1+((b.i*7+Math.floor(Date.now()/36e5))%9):3;return h+' 小時前'}return m.ts?ago(m.ts).replace('剛剛活躍','剛剛'):'—'}
+function gdWkC(u,m){if(m.wkk===gdWk())return m.wkc|0;if(m.bot||/^bot/.test(u)){const b=gdBotOf(u),d=((gdTw().getUTCDay()+6)%7)+1;return Math.round(((b?b.h:.5)*260+120)*d)}return 0}
+const gdPw=(g,u)=>{const m=g.mem[u]||{};if(u===myId)return lastPow|0;if(m.bot||/^bot/.test(u)){const b=gdBotOf(u);if(b)return botState(b,Date.now()).pw}return m.pw|0};
+const gdTotPw=g=>Object.keys(g.mem||{}).reduce((a,u)=>a+gdPw(g,u),0);
+function gdScore(g){const n=Object.keys(g.mem||{}).length,pw=Math.max(1,gdTotPw(g));let nd=0;try{nd=g.id===(P.gd&&P.gd.id)?gdCityN():0}catch(e){}return Math.round((g.lv|0)*40+n*10+Math.log10(pw)*60+nd*30)}
+const gdFl=sc=>sc<600?1:sc<900?2:sc<1200?3:sc<1500?4:5;
+function gdFlames(sc){const w=EL('span','gdFl');for(let i=0;i<5;i++)w.append(EL('i',i<gdFl(sc)?'on':''));return w}
+function gdSG(g,u){const m=g.mem[u]||{};let s=m.s|0,gg=0;try{if(u===myId){s=me.s;gg=me.g|0}else if(m.bot||/^bot/.test(u)){const b=gdBotOf(u);if(b){s=b.s;gg=b.g|0}}else gg=rkG({u,g:m.g})}catch(e){}return[s,gg]}
+function gdPx(g,u){const m=g.mem[u]||{},[s,gg]=gdSG(g,u);if(u===myId)return pFind(me.n);if(m.bot||/^bot/.test(u)){const b=gdBotOf(u);if(b)return pFind(botNm(b))}return{u,n:m.n,s,g:gg,r:m.r|0,pw:m.pw|0,gd:g.n}}
+function gdAvatar(g,u,cls){const[s,gg]=gdSG(g,u),a=avEl(s,gg,cls||'gdAv');a._pc=()=>gdPx(g,u);return a}
+/* ===== 二、所有大頭貼都能點開道友資訊卡 ===== */
+document.addEventListener('click',e=>{try{const a=e.target.closest&&e.target.closest('.pAv,.gdA,.gm>i,.pAvC');if(!a||a.closest('.pcM'))return;
+ if(a.closest('.rk2P,.rk2R'))return;let x=null;if(a._pc)x=a._pc();else if(a.dataset.pn)x=pFind(a.dataset.pn);else{const row=a.closest('.gdA,.gm');const b=row&&row.querySelector('b');if(b)x=pFind(b.textContent.trim())}
+ if(!x||!x.n)return;e.stopPropagation();e.preventDefault();pCard(x)}catch(_){}},true);
+/* 分堂與舊成員列表的字母頭像改成角色頭像 */
+function gdAvFix(root){const g=gdG();if(!g||!root)return;const byN={};for(const u in g.mem)byN[str(g.mem[u].n,8)]=u,byN[str(g.mem[u].n,6)]=u;
+ root.querySelectorAll('.gdA>i:not(.pAvC),.gm>i:not(.pAvC)').forEach(i=>{const b=i.parentElement.querySelector('b');const u=b&&byN[b.textContent.trim()];if(!u)return;const a=gdAvatar(g,u,'gdAvS');a.classList.add('pAvC');i.replaceWith(a)})}
+/* ===== 一、宗門大殿：大殿／外交／職務 ===== */
+let gdSort={k:'role',d:1};
+function gdTable(p,g,opt){const cols=[['role','職務'],['n','名稱'],['wk','本週建設'],['pw','戰力']],hd=EL('div','gdTh');
+ for(const[k,n]of cols){const b=EL('button',gdSort.k===k?'on':'',n+(gdSort.k===k?(gdSort.d>0?' ▼':' ▲'):''));b.onclick=()=>{if(gdSort.k===k)gdSort.d*=-1;else gdSort={k,d:1};renderPg()};hd.append(b)}p.append(hd);
+ const L=Object.keys(g.mem).map(u=>({u,m:g.mem[u],rl:gdRole(g,u),wk:gdWkC(u,g.mem[u]),pw:gdPw(g,u),on:gdOn(u,g.mem[u])}));const f={role:(a,b)=>a.rl[1]-b.rl[1]||b.pw-a.pw,n:(a,b)=>String(a.m.n).localeCompare(String(b.m.n),'zh-Hant'),wk:(a,b)=>b.wk-a.wk,pw:(a,b)=>b.pw-a.pw}[gdSort.k];L.sort((a,b)=>f(a,b)*gdSort.d);
+ const box=EL('div','gdTb');for(const x of L){const r=EL('div','gdTr2'+(x.u===myId?' me':''));const c1=EL('div','gdC1');c1.append(gdAvatar(g,x.u,'gdAvS'),EL('em','gdRt r'+Math.min(3,x.rl[1]),x.rl[0]));
+  const c2=EL('div','gdC2');c2.append(EL('b',null,str(x.m.n,8)),EL('small',null,realmName(Math.max(0,Math.min(MAXR,(x.u===myId?P.r:x.m.r)|0)))));
+  const c3=EL('div','gdC3',String(x.wk)),c4=EL('div','gdC4');c4.append(EL('b',null,fmtN(x.pw)),EL('span','gdOn'+(x.on?' on':''),x.on?'● 上線':gdLast(x.u,x.m)));r.append(c1,c2,c3,c4);box.append(r)}p.append(box)}
+function gdHallTab(p){const g=gdG(),rk=gdRk(),n=Object.keys(g.mem).length,sc=gdScore(g);gdCur(p);
+ const top=EL('div','gdCard gdH2');const ic=EL('i','gdBig ga-b_gdh');const t=EL('div','gdH2t');
+ t.append(EL('b',null,str(g.n,8)));const r1=EL('div','gdH2r');r1.append(EL('span',null,`👥 ${n}/${GDCAP}`),EL('span',null,`總戰力 ${fmtN(gdTotPw(g))}`));t.append(r1);
+ const r2=EL('div','gdH2r');r2.append(EL('span',null,'宗門評價'),gdFlames(sc),EL('span',null,`評分 ${sc}`));const q=EL('button','gdQ','?');q.onclick=()=>showPop('宗門評分','評分＝宗門等級×40＋成員數×10＋總戰力（取對數）×60＋佔領據點×30。\n評分越高火焰越多（最多 5 團）。\n火焰數會顯示在外交列表，影響其他宗門締約與申請加入的意願。');r2.append(q);t.append(r2);top.append(ic,t);p.append(top);
+ const lv=EL('div','gdCard gdLv');const need=g.lv<40?GDHALL(g.lv):0,fd=g.fund|0;lv.append(EL('em','gdLvN',String(g.lv)));const lm=EL('div','gdLvM');lm.append(EL('b',null,g.lv<40?`宗門等級　建設度 ${fmtN(fd)} / ${fmtN(need)}`:'宗門等級已達最高'));const bar=EL('div','bar'),fi=EL('i');fi.style.width=(g.lv<40?Math.min(100,fd/need*100):100)+'%';bar.append(fi);lm.append(bar);lv.append(lm);
+ if(g.lv<40)lv.append(gdBtn('修葺',()=>gdMut(x=>{gdFix(x);if((x.fund|0)<GDHALL(x.lv)||x.lv>=40)return false;x.fund-=GDHALL(x.lv);x.lv++;sys(`【宗門】宗門大殿升到 ${x.lv} 級！`);try{yuPost(`${str(x.n,8)}宗門大殿升至 ${x.lv} 級，山門氣象一新。`,'gd')}catch(e){}}),rk[1]>1||fd<need,'sm2'));p.append(lv);
+ p.append(EL('div','gdSub','宗門等級提升途徑'));const wy=EL('div','gdWays');
+ const w1=EL('button','gdWay'),w2=EL('button','gdWay');w1.append(EL('i','gIc ga-m_d2'),EL('b',null,'每日點卯'),EL('small',null,P.gdS===today()?'今日已點卯':'貢獻 +50・資金 +50'));if(P.gdS!==today())w1.classList.add('dot');
+ w1.onclick=()=>{if(P.gdS===today()){toast('今日已點卯');return}P.gdS=today();P.st+=100;P.gx+=2;dirty=true;gdAddCt(50,50);sfx('gong');setTimeout(()=>renderPg(),300)};
+ w2.append(EL('i','gIc ga-g_fd'),EL('b',null,'宗門任務'),EL('small',null,(()=>{try{gdNorm();const k=P.gdT.L.filter(t=>!t.got).length;return k?`今日剩 ${k} 張・資金來源`:'今日已完成'}catch(e){return'資金來源'}})()));w2.onclick=()=>openPg('gdt');wy.append(w1,w2);p.append(wy);
+ if(rk[1]<=1){const d=EL('div','gdCard gdRow'),inp=EL('input','pin');inp.maxLength=60;inp.placeholder='修改宗門公告（最多 60 字）';d.append(inp,gdBtn('發布',()=>{const v=inp.value.trim().slice(0,60);if(v)gdMut(x=>{x.nt=v})}));p.append(d)}
+ gdTable(p,g)}
+let gdFind='';
+function gdDipTab(p){const g=gdG();if(!gdList){try{gdLoad(true)}catch(e){}}
+ const sr=EL('div','gdSr'),inp=EL('input','pin');inp.placeholder='輸入宗門名稱搜尋';inp.value=gdFind;inp.oninput=()=>{gdFind=inp.value.trim();const L=p.querySelector('.gdDl');if(L){L.remove();gdDipList(p,g)}};sr.append(inp);p.append(sr);
+ const hd=EL('div','gdTh gdTh5');for(const n of['宗門','等級','人數','評價','操作'])hd.append(EL('button',null,n));p.append(hd);gdDipList(p,g)}
+function gdDipList(p,g){const box=EL('div','gdTb gdDl');let L=(gdList||[]).filter(x=>x&&x.mem);if(g&&!L.some(x=>x.id===g.id))L=[g,...L];if(gdFind)L=L.filter(x=>String(x.n).includes(gdFind));
+ L.sort((a,b)=>(b.lv|0)-(a.lv|0)||Object.keys(b.mem).length-Object.keys(a.mem).length);if(!L.length)box.append(EL('div','sm','找不到符合的宗門'));
+ for(const x of L){const n=Object.keys(x.mem).length,sc=gdScore(x),r=EL('div','gdTr2 gdD'+(g&&x.id===g.id?' me':''));const c1=EL('div','gdC2');c1.append(EL('b',null,str(x.n,8)),EL('small',null,'宗主 '+str(x.ldn||'',6)+(x.bot?'・靈':'')));
+  const al=g&&g.ally&&g.ally.id===x.id;let bt;if(g&&x.id===g.id)bt=EL('span','gdTag','本宗');else if(g){bt=gdBtn(al?'友宗':'查看',()=>gdView(x),false,'sm2')}else bt=gdBtn(n>=GDCAP?'已滿':'申請',()=>gdApplyJoin(x),n>=GDCAP,'sm2');
+  const c5=EL('div','gdC5');c5.append(bt);r.append(c1,EL('div','gdC3',String(x.lv|0)),EL('div','gdC3',`${n}/${GDCAP}`),EL('div','gdC3'),c5);r.children[3].append(gdFlames(sc));box.append(r)}p.append(box)}
+async function gdApplyJoin(x){if(x.bot){const s=gdScore(x);ask('申請加入',`「${str(x.n,8)}」是電腦宗門，評分 ${s}。\n電腦宗門暫不收外人，可以先創立自己的宗門。`,()=>{},'知道了','關閉');return}
+ P.gd={id:x.id,n:str(x.n,8),lv:x.lv|0};await gdMut(y=>{if(Object.keys(y.mem).length>=GDCAP){P.gd=null;return false}y.mem[myId]={n:me.n,s:me.s,r:P.r,ct:0}});if(P.gd){sys(`【宗門】你加入了「${P.gd.n}」。`);save();sendMe(true);gdLoad()}}
+function gdView(x){const o=EL('div','gdSheet'),bx=EL('div','chbox full');const sc=gdScore(x);const h=EL('div','gdCard gdH2');const t=EL('div','gdH2t');t.append(EL('b',null,str(x.n,8)));const r=EL('div','gdH2r');r.append(EL('span',null,`${x.lv|0} 級`),EL('span',null,`👥 ${Object.keys(x.mem).length}/${GDCAP}`),gdFlames(sc));t.append(r);h.append(EL('i','gdBig ga-b_gdh'),t);bx.append(h,EL('div','sm',str(x.nt||'',60)));
+ const av=EL('div','gdVa');Object.keys(x.mem).sort((a,b)=>gdRole(x,a)[1]-gdRole(x,b)[1]).slice(0,10).forEach(u=>{const d=EL('div','gdVi');d.append(gdAvatar(x,u,'gdAvS'),EL('small',null,gdRole(x,u)[0]),EL('b',null,str(x.mem[u].n,6)));av.append(d)});bx.append(av);
+ const c=EL('button','gbtn wide','關閉');c.onclick=()=>o.remove();bx.append(c);o.append(bx);o.onclick=e=>{if(e.target===o)o.remove()};document.body.append(o)}
+function gdPostTab(p){const g=gdG();p.append(EL('h4',null,'宗門職務'));gdTree(p,g);p.append(EL('h4',null,'職位管理'));gdMembers(p,g,g.ld===myId);gdAvFix(p);
+ const q=EL('button','gbtn wide','退出宗門');q.onclick=()=>ask('退出宗門',g.ld===myId?'你是宗主，退出後由貢獻最高的成員接任；若沒有其他成員，宗門將解散。':'確定要退出宗門嗎？',async()=>{try{const ref=db.collection('guilds').doc(P.gd.id),s=await ref.get();if(s.exists){const x=JSON.parse(JSON.stringify(s.data()));delete x.mem[myId];const rest=Object.entries(x.mem);if(!rest.length)await ref.delete();else{if(x.ld===myId){rest.sort((a,b)=>(b[1].ct|0)-(a[1].ct|0));x.ld=rest[0][0];x.ldn=rest[0][1].n}await ref.set(x)}}}catch(e){}P.gd=null;gdDoc=null;P.gdTB=null;dirty=true;save();updRank();sendMe(true);closePg();gdLoad();try{shRender()}catch(e){}},'確定','取消');p.append(q)}
+PG.gdh.tabs=[['h','大殿','殿'],['w','外交','交'],['j','職務','職']];
+PG.gdh.tdot=k=>k==='h'&&P&&P.gdS!==today();
+PG.gdh.r=function(p,t){if(gdNeed(p))return;gdNorm();if(t==='w')gdDipTab(p);else if(t==='j')gdPostTab(p);else gdHallTab(p)};
+PG.gdh.help='宗門大殿分三頁：「大殿」看宗門評價、等級、提升途徑與成員（可依職務、本週建設、戰力排序，並顯示上線狀態）；「外交」是全服宗門列表，可搜尋、查看、申請加入；「職務」是職務技能樹與職位任命。點任何頭像可查看道友資訊、加好友、切磋。';
+{const o=PG.gdb.r;PG.gdb.r=function(p,t){o.call(this,p,t);gdAvFix(p)}}
+/* ===== 三、宗門締約 ===== */
+const ALY_COST=lv=>({fund:1200+300*lv,jw:1});
+const alyLv=g=>Math.max(1,(g.bl&&g.bl.zz)|0);
+function alyShip(g){const lv=alyLv(g),top=Object.keys(g.mem).map(u=>gdPw(g,u)).sort((a,b)=>b-a).slice(0,6).reduce((a,b)=>a+b,0),pw=Math.round(top*(.6+.05*lv));
+ return{lv,pw,hp:pw*8,red:Math.min(60,30+2*lv),cost:ALY_COST(lv),n:'玄霄戰船'}}
+const ALY_SK=[['破陣神光','主炮蓄力 1 秒，轟擊敵群，造成戰船攻擊 250% 範圍傷害（每 7 秒）'],['靈雷齊射','同時射出 6 道靈雷，各打一名敵人 120%（每 11 秒）'],['護宗靈罩','戰船氣血低於一半時展開一次：我方全體回復 20% 氣血，戰船 8 秒內受到傷害再減半']];
+function alyOf(g){if(!g||!g.ally||!g.ally.id)return null;const id=g.ally.id;let x=(gdList||[]).find(y=>y&&y.id===id);if(!x&&/^botg/.test(id))try{x=botGOf(id)}catch(e){}return x||{id,n:g.ally.n,lv:1,mem:{},ldn:'',bot:/^botg/.test(id)}}
+const alyH=(s,k)=>{let h=2166136261;s=String(s)+':'+k;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0)/4294967296};
+function alyEvents(g){const a=g&&g.ally;if(!a)return[];const out=[],now=Date.now();for(const dd of[-1,0]){const d=new Date(now+288e5+dd*864e5),day=d.toISOString().slice(0,10),base=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-288e5;
+  for(let i=0;i<2;i++){const h=12+Math.floor(alyH(a.id+day,i)*10),m=Math.floor(alyH(a.id+day,i+5)*60),S=base+(h*60+m)*6e4;if(S<(a.t||0))continue;const ki=Math.floor(alyH(a.id+day,i+9)*SWS.length),nd=SWNODE[Math.floor(alyH(a.id+day,i+13)*SWNODE.length)];out.push({id:day+'_'+i,S,ki,en:SWS[ki][0],node:nd[1]})}}
+ if(P.alyX&&P.alyX.S>now-864e5)out.push(P.alyX);return out}
+const alyPhase=e=>{const t=Date.now()-e.S;return t<0?0:t<30e3?1:t<630e3?2:3};
+function alySt(id){P.aly=P.aly&&typeof P.aly==='object'?P.aly:{};return P.aly[id]||(P.aly[id]={})}
+function alyCur(){const g=gdG();if(!g||!g.ally)return null;return alyEvents(g).find(e=>alyPhase(e)===1||alyPhase(e)===2)||null}
+function alyLog(t){P.alyL=Array.isArray(P.alyL)?P.alyL:[];P.alyL.unshift(t);P.alyL=P.alyL.slice(0,10);dirty=true}
+function alySettle(){const g=gdG();if(!g||!g.ally)return;for(const e of alyEvents(g)){if(alyPhase(e)!==3)continue;const s=alySt(e.id);if(s.r)continue;const win=Math.random()<.5+(s.sh?.2:0);s.r=win?'w':'l';
+ alyLog(`${win?'✔':'✘'} 友宗「${str(g.ally.n,8)}」${e.node}${win?'守住了':'失守'}（${e.en}進攻${s.sh?'・本宗戰船已馳援':''}）`);if(s.sh&&win){try{gdAddCt(60,0)}catch(_){}}}}
+function alyCanShip(){const r=gdRk();return r[1]<=2}
+async function alyShipGo(e,after){const g=gdG();if(!g)return;const S=alyShip(g),c=S.cost,s=alySt(e.id);if(s.sh){toast('戰船已馳援');return}if(!alyCanShip()){toast('只有宗主、副宗主、長老可以發動戰船');return}
+ if((g.fund|0)<c.fund||(g.jw|0)<c.jw){showPop('資源不足',`發動戰船需要\n宗門資金 ${fmtN(c.fund)}（目前 ${fmtN(g.fund|0)}）\n陣紋玉 ${c.jw}（目前 ${g.jw|0}）`);return}
+ await gdMut(x=>{if((x.fund|0)<c.fund||(x.jw|0)<c.jw)return false;x.fund-=c.fund;x.jw-=c.jw});s.sh=1;dirty=true;sfx('gong');alyLog(`⛵ 發動${S.n}馳援友宗「${str(g.ally.n,8)}」${e.node}（資金 −${fmtN(c.fund)}、陣紋玉 −${c.jw}）`);try{yuPost(`${str(g.n,8)}的${S.n}破雲而出，馳援友宗！`,'gd')}catch(_){}toast('戰船已發動，正飛往友宗戰場');if(after)after();else try{renderPg()}catch(_){}}
+function alyJoin(e){const g=gdG();if(!g||trib||HU||RF){toast('目前無法傳送');return}const s=alySt(e.id);if(s.j){toast('你已參與過這場援戰');return}s.j=1;dirty=true;closePg();try{$('sp').classList.remove('on')}catch(_){}
+ const sh=s.sh?alyShip(g):null,my=Math.max(1,stats().pow||lastPow||1);
+ const sw={id:'ally',nn:`援戰・${str(g.ally.n,8)}・${e.node}`,en:e.en,me:str(g.ally.n,8),k:e.ki,ki:e.ki,ef:swEf(e.ki),T:600,a:0,b:0,def:1,buff:0,af:SWS[e.ki][1],ally:{id:e.id,node:e.node},ship:sh?{n:sh.n,lv:sh.lv,k:Math.max(.6,Math.min(6,sh.pw/my/6)),red:sh.red,gn:str(g.n,8)}:null};
+ toast('傳送陣啟動，進入友宗戰場');setTimeout(()=>riftStart(sw),300)}
+swFinish=(o=>function(R,why){const w=R&&R.sw;if(!w||!w.ally)return o.apply(this,arguments);
+ const A=R.pk+w.a+(R.kills|0),B=w.b,win=why==='time'&&A>B,s=alySt(w.ally.id),g=gdG();smp(win?'sfx_w_win':'sfx_w_lose',.8);$('rift').classList.remove('on');setMusic(SHM[shTab]);addXp(R.xp);P.st+=R.st;ult=R.ult;
+ s.r=win?'w':'l';const ct=win?200:80;try{gdAddCt(ct,0)}catch(_){}alyLog(`${win?'✔':'✘'} 你傳送援戰友宗「${w.me}」${w.ally.node}，${win?'擊退':'未能擊退'} ${w.en}（${A}：${B}）`);
+ let txt=`${w.me} ${A} ： ${B} ${w.en}\n你親手擊敗 ${R.pk} 人\n修為 +${fmtN(R.xp)} · 靈石 +${fmtN(R.st)}\n宗門貢獻 +${ct}`;if(why!=='time')txt='中途撤離，視為戰敗。\n'+txt;if(w.ship)txt+=`\n\n本宗${w.ship.n}全程助戰。`;
+ dirty=true;updRank();if(shOn)shRender();showPop(win?'援戰告捷':'援戰失利',txt);try{SX(win?'sfx_victory':'sfx_defeat',.8,win?'loot':'hurt')}catch(_){}})(swFinish);
+/* 友宗被進攻：對陣結束後提示 */
+function alyAlert(e){const g=gdG();if(!g)return;const s=alySt(e.id);s.al=1;dirty=true;try{sfx('gong')}catch(_){}
+ const o=EL('div','alyM'),d=EL('div','alyD');o.append(d);const left=()=>{const l=Math.max(0,e.S+630e3-Date.now());return`${Math.floor(l/6e4)}:${String(Math.floor(l%6e4/1e3)).padStart(2,'0')}`};
+ d.append(EL('div','alyT','友宗被進攻'),EL('div','alyP',`友宗「${str(g.ally.n,8)}」的${e.node}遭「${e.en}」進攻。\n三十秒對陣已結束，戰場混戰中。`));const cd=EL('div','alyC','混戰剩餘 '+left());d.append(cd);const iv=setInterval(()=>{if(!o.isConnected){clearInterval(iv);return}cd.textContent='混戰剩餘 '+left();if(alyPhase(e)>=3){clearInterval(iv);o.remove()}},1000);
+ const bx=EL('div','alyB'),b1=EL('button','gbtn','傳送戰場');b1.onclick=()=>{o.remove();alyJoin(e)};bx.append(b1);
+ if(alyCanShip()&&!s.sh){const S=alyShip(g),b2=EL('button','gbtn2',`派遣戰船（資金 ${fmtN(S.cost.fund)}・陣紋玉 ${S.cost.jw}）`);b2.onclick=()=>alyShipGo(e,()=>{b2.disabled=true;b2.textContent='戰船已發動'});bx.append(b2)}
+ const b3=EL('button','bbtn','稍後');b3.onclick=()=>o.remove();bx.append(b3);d.append(bx);document.body.append(o)}
+setInterval(()=>{try{if(!P||!gdG())return;alySettle();const e=alyCur();if(e&&alyPhase(e)===2){const s=alySt(e.id);if(!s.al&&!s.j&&!trib&&!HU&&!RF&&!document.querySelector('.alyM'))alyAlert(e)}}catch(_){}},2000);
+window.alyDbg=(ph)=>{const g=gdG();if(!g||!g.ally)return'no ally';P.alyX={id:'dbg'+Date.now(),S:Date.now()-(ph===1?5e3:31e3),ki:3,en:SWS[3][0],node:'寒玉峰'};return'ok'};
+/* 締約／解約 */
+async function alyMake(x){const g=gdG();if(!g)return;if(gdRk()[1]>1){toast('只有宗主、副宗主可以締約');return}if(g.ally&&g.ally.id){toast('一個宗門只能與一個宗門締約');return}if(g.allyCd&&Date.now()<g.allyCd){toast('解約後 24 小時內不能再締約');return}
+ if(x.bot){const my=gdScore(g),th=gdScore(x),ok=alyH(g.id+x.id,Math.floor(Date.now()/864e5))<Math.max(.35,Math.min(.95,.5+(my-th)/800));if(!ok){showPop('締約被婉拒',`「${str(x.n,8)}」的宗主表示：貴宗評分 ${my}，本宗 ${th}，此時締約時機未到。\n明天可以再遞交一次。`);return}
+  await gdMut(y=>{y.ally={id:x.id,n:x.n,t:Date.now(),bot:1}});sys(`【宗門】本宗與「${str(x.n,8)}」締結盟約！`);try{yuPost(`${str(g.n,8)}與${str(x.n,8)}歃血為盟，兩宗共進退。`,'gd')}catch(_){}sfx('gong');renderPg();return}
+ try{const ref=db.collection('guilds').doc(x.id),s=await ref.get();if(!s.exists)return;const y=JSON.parse(JSON.stringify(s.data()));if(y.ally&&y.ally.id){toast('對方已有締約宗門');return}y.areq=y.areq||{};y.areq[g.id]={n:g.n,ts:Date.now()};await ref.set(y);toast(`已向「${str(x.n,8)}」遞交締約書，等待對方宗主同意`)}catch(e){toast('遞交失敗，請再試一次')}}
+async function alyAccept(gid,n){const g=gdG();if(!g||gdRk()[1]>1)return;try{const ref=db.collection('guilds').doc(gid),s=await ref.get();if(!s.exists)return;const y=JSON.parse(JSON.stringify(s.data()));if(y.ally&&y.ally.id){toast('對方已與其他宗門締約');await gdMut(x=>{if(x.areq)delete x.areq[gid]});return}
+ y.ally={id:g.id,n:g.n,t:Date.now()};await ref.set(y);await gdMut(x=>{x.ally={id:gid,n,t:Date.now()};x.areq={}});sys(`【宗門】本宗與「${str(n,8)}」締結盟約！`);sfx('gong');renderPg()}catch(e){toast('操作失敗')}}
+async function alyBreak(){const g=gdG();if(!g||!g.ally)return;if(gdRk()[1]>1){toast('只有宗主、副宗主可以解約');return}ask('解除盟約',`確定要與「${str(g.ally.n,8)}」解除盟約嗎？\n解約後 24 小時內不能再締約。`,async()=>{const id=g.ally.id;await gdMut(x=>{x.ally=null;x.allyCd=Date.now()+864e5});if(!/^botg/.test(id))try{const ref=db.collection('guilds').doc(id),s=await ref.get();if(s.exists){const y=JSON.parse(JSON.stringify(s.data()));if(y.ally&&y.ally.id===g.id){y.ally=null;await ref.set(y)}}}catch(_){}sys('【宗門】盟約已解除。');renderPg()},'解約','取消')}
+PG.gdm={t:'宗門締約',back:null,tabs:[['h','盟約','盟'],['s','戰船','船'],['w','締約','締']],tdot:k=>k==='h'&&!!alyCur()&&!alySt(alyCur().id).j,
+ help:'每個宗門只能和一個宗門締約。友宗被宣戰時，三十秒對陣結束後會跳出「友宗被進攻」，可以「傳送戰場」親自援戰，或由宗主、副宗主、長老「派遣戰船」。戰船要用宗門資金與陣紋玉發動，在 3D 戰場上與世界王一樣巨大，會自動放主炮、齊射與護罩。未來的仙城戰也會用到戰船。',
+ r(p,t){if(gdNeed(p))return;gdNorm();const g=gdG();alySettle();if(t==='s')return alyShipTab(p,g);if(t==='w'||!g.ally)return alyPickTab(p,g,t!=='w');alyMainTab(p,g)}};
+function alyMainTab(p,g){const x=alyOf(g),n=Object.keys(x.mem||{}).length,sc=x.mem?gdScore(x):0,days=Math.max(1,Math.ceil((Date.now()-(g.ally.t||Date.now()))/864e5));gdCur(p);
+ const top=EL('div','gdCard gdH2');const ic=EL('i','gdBig alyIc');const t=EL('div','gdH2t');t.append(EL('b',null,'友宗・'+str(x.n,8)));const r1=EL('div','gdH2r');r1.append(EL('span',null,`${x.lv|0} 級`),EL('span',null,`👥 ${n}/${GDCAP}`),EL('span',null,`總戰力 ${fmtN(x.mem?gdTotPw(x):0)}`));t.append(r1);const r2=EL('div','gdH2r');r2.append(EL('span',null,'宗門評價'),gdFlames(sc),EL('span',null,`締約第 ${days} 天`));t.append(r2);top.append(ic,t);p.append(top);
+ const e=alyCur();const war=EL('div','gdCard alyW'+(e?' on':''));if(e){const ph=alyPhase(e),s=alySt(e.id),l=Math.max(0,e.S+630e3-Date.now());war.append(EL('b',null,ph===1?'⚔ 友宗對陣中':'⚔ 友宗被進攻'),EL('small',null,`${e.node}・${e.en}進攻・${ph===1?'對陣結束後可傳送':'混戰剩 '+Math.ceil(l/6e4)+' 分'}`));const bx=EL('div','alyB');
+  bx.append(gdBtn(s.j?'已參戰':'傳送戰場',()=>alyJoin(e),ph!==2||!!s.j));if(alyCanShip())bx.append(gdBtn(s.sh?'戰船已發動':'派遣戰船',()=>alyShipGo(e),!!s.sh,'gbtn2'));war.append(bx)}
+ else{const nx=alyEvents(g).filter(v=>alyPhase(v)===0).sort((a,b)=>a.S-b.S)[0];war.append(EL('b',null,'友宗目前平安'),EL('small',null,nx?'天機推演：友宗下一次可能被進攻約在 '+new Date(nx.S+288e5).toISOString().slice(11,16):'今日暫無戰事徵兆'))}p.append(war);
+ p.append(EL('div','gdSub','援戰紀錄'));const lg=EL('div','gdCard alyL');const L=Array.isArray(P.alyL)?P.alyL:[];if(!L.length)lg.append(EL('small',null,'尚無紀錄'));L.forEach(v=>lg.append(EL('div',null,v)));p.append(lg);
+ if(x.mem&&Object.keys(x.mem).length){p.append(EL('div','gdSub','友宗成員'));gdTable(p,x)}
+ if(gdRk()[1]<=1){const b=EL('button','gbtn wide alyX','解除盟約');b.onclick=alyBreak;p.append(b)}}
+function alyPickTab(p,g,intro){gdCur(p);if(g.ally&&g.ally.id){p.append(EL('div','gdCard',`已與「${str(g.ally.n,8)}」締約，一個宗門只能締約一個宗門。`));return}
+ const top=EL('div','gdCard gdH2');const t=EL('div','gdH2t');t.append(EL('b',null,'尚未締約'),EL('small',null,'與一個宗門結盟：友宗被宣戰時可以傳送援戰、派遣戰船。宗主、副宗主可以遞交締約書。'));top.append(EL('i','gdBig alyIc'),t);p.append(top);
+ const rq=g.areq&&Object.entries(g.areq);if(rq&&rq.length){p.append(EL('div','gdSub','收到的締約書'));for(const[id,v]of rq){const r=EL('div','gdCard gdRow');r.append(EL('div','gdRowT'));r.firstChild.append(EL('b',null,str(v.n,8)),EL('small',null,'想與本宗締約'));r.append(gdBtn('同意',()=>alyAccept(id,v.n),gdRk()[1]>1),gdBtn('拒絕',()=>gdMut(x=>{if(x.areq)delete x.areq[id]}),gdRk()[1]>1,'bbtn'));p.append(r)}}
+ p.append(EL('div','gdSub','可締約的宗門'));const hd=EL('div','gdTh gdTh5');for(const n of['宗門','等級','人數','評價','操作'])hd.append(EL('button',null,n));p.append(hd);
+ const box=EL('div','gdTb');const L=(gdList||[]).filter(x=>x&&x.mem&&x.id!==g.id);if(!gdList)try{gdLoad(true)}catch(e){}
+ for(const x of L){const n=Object.keys(x.mem).length,r=EL('div','gdTr2 gdD'),c1=EL('div','gdC2');c1.append(EL('b',null,str(x.n,8)),EL('small',null,'宗主 '+str(x.ldn||'',6)));const c5=EL('div','gdC5');c5.append(gdBtn('締約',()=>alyMake(x),gdRk()[1]>1,'sm2'));r.append(c1,EL('div','gdC3',String(x.lv|0)),EL('div','gdC3',`${n}/${GDCAP}`),EL('div','gdC3'),c5);r.children[3].append(gdFlames(gdScore(x)));box.append(r)}p.append(box)}
+function alyShipTab(p,g){const S=alyShip(g);gdCur(p);const c=EL('div','gdCard alyS');c.append(EL('div','alySv'));const t=EL('div','alySt');t.append(EL('b',null,`${S.n}・${S.lv} 級`),EL('small',null,'戰船等級＝宗門戰舟等級（分堂建設可升級）'));c.append(t);p.append(c);
+ const st=EL('div','alyG');for(const[k,v]of[['戰力',fmtN(S.pw)],['氣血',fmtN(S.hp)],['抗擊打',`受傷 −${S.red}%`],['發動消耗',`資金 ${fmtN(S.cost.fund)}・陣紋玉 ${S.cost.jw}`]]){const d=EL('div');d.append(EL('small',null,k),EL('b',null,v));st.append(d)}p.append(st);
+ p.append(EL('div','gdSub','戰船技能'));for(const[n,d]of ALY_SK){const r=EL('div','gdCard gdRow');r.append(EL('div','gdRowT'));r.firstChild.append(EL('b',null,n),EL('small',null,d));p.append(r)}
+ p.append(EL('div','gdSub','說明'));p.append(EL('div','gdCard',`戰力＝宗門戰力前 6 名總和 ×（60%＋每級 5%）。\n氣血＝戰力 ×8；抗擊打 30%＋每級 2%（最高 60%）。\n在 3D 戰場上與世界王一樣巨大，浮在戰場上空協助我方。\n發動權限：宗主、副宗主、長老；每場戰事限派一次。\n之後的仙城戰也會沿用戰船。`))}
+gdSub=(o=>function(k){if(k==='gdm'){const g=gdG();if(!g)return'';const e=alyCur();if(e)return alyPhase(e)===1?'友宗對陣中':'友宗被進攻！';return g.ally?'友宗 '+str(g.ally.n,6):(g.areq&&Object.keys(g.areq).length?'收到締約書':'尚未締約')}return o(k)})(gdSub);
+gdDot=(o=>function(k){if(k==='gdm'){const g=gdG();if(!g)return false;const e=alyCur();if(e&&alyPhase(e)===2&&!alySt(e.id).j)return true;return!!(g.areq&&Object.keys(g.areq).length&&gdRk()[1]<=1)}return o(k)})(gdDot);
+/* 征戰頁天道裂痕提醒（原 V1.81） */
+wrDot=(o=>function(k){if(k==='rift'){try{xjRoll();const E=P.xe;return !xjGot(E.d,'e2')&&(E.D.rift||0)<3}catch(e){return false}}return o.apply(this,arguments)})(wrDot);
+/* ===== 五、能升級就亮提醒 ===== */
+const UPG={};
+function upTp(){try{dtNorm();const T=P.tp,cap=tpCap();if(T.n>=5)return false;for(let i=0;i<5;i++){const lv=T.lv[i];if(lv<cap&&T.c[i]<3&&xjN(TPA[i][4])>=tpDan(lv)&&P.st>=tpSt(lv))return true}}catch(e){}return false}
+function upBm(){try{if(P.r<8)return false;const fb=P.fb,cap=bmCap(),c=Math.round(30*Math.pow(1.22,Math.min(fb.lv,80))*(1+Math.max(0,fb.lv-80)*.1)),need=2*(fb.st+1),sc=2000*(fb.st+1)*(dtBig()+1);return fb.lv<cap&&P.st>=c||fb.st<5&&P.st>=sc&&xjN('fbs')>=need}catch(e){return false}}
+function upEq(i){try{const it=P.eq[i];if(!it)return false;const e=it.enh||0;return e<enhCap()&&P.st>=enhCost(e)}catch(e){return false}}
+function upSk(){try{const big=Math.floor(P.r/4),cap=10*(big+1);for(let i=0;i<5;i++){const l=P.sk[i]|0;if(l<cap&&P.st>=Math.round(20*Math.pow(1.35,l))&&P.xd>=l)return true}const cp=20*(big+1);for(let i=0;i<(P.xf||[]).length;i++){const l=P.xf[i]|0;if(l<cp&&P.st>=Math.round(25*Math.pow(1.3,l)))return true}}catch(e){}return false}
+const UPRX=/^(升級|升星|升階|強化|覺醒|突破|餵 ?1 ?次|修煉此穴|點亮|感悟|連升|升 1 級)|靈石$/;
+function upProbe(k){const G=PG[k];if(!G||lockOf(k))return false;const tabs=(G.tabs||[[undefined]]).map(t=>t[0]);const o=pgTab;let ok=false;
+ for(const t of tabs){const d=document.createElement('div');try{pgTab=t;G.r(d,t)}catch(e){}if([...d.querySelectorAll('button')].some(b=>!b.disabled&&UPRX.test(b.textContent.trim())&&!/重置|仙元|購買|兌換/.test(b.textContent))){ok=true;break}}pgTab=o;return ok}
+const UPK=['fy','pet','yb'];let upI=0;
+function upScan(){if(!P||!shOn)return;try{UPG.tp=upTp();UPG.bm=upBm();UPG.sk=upSk();UPG.eq=[0,1,2,3,4,5].map(upEq);const k=UPK[upI++%UPK.length];if(!$('pg').classList.contains('on')||pgCur!==k)UPG[k]=upProbe(k);UPG.fy2=UPG.fy;UPG.tal=(()=>{try{return talLeft()>0}catch(e){return false}})()}catch(e){}
+ upApply()}
+function upApply(){const nav=$('shNav');const home=['tp','bm','fy','pet','yb','tal'].some(k=>UPG[k])||(()=>{try{return HOME.some(h=>pinDot(h[0]))}catch(e){return false}})(),ch=(UPG.eq||[]).some(Boolean),go=!!UPG.sk;
+ if(nav){const c=nav.children;if(c[0])c[0].classList.toggle('ndot',ch||c[0].classList.contains('ndotX'));if(c[1])c[1].classList.toggle('ndot',go);if(c[3])c[3].classList.toggle('ndot',home)}
+ const bd=$('shBody');if(!bd)return;
+ if(shTab==='home'){const M={'法相':'fy','靈獸':'pet','異寶':'yb','陰神':'fy2','本命法寶':'bm'};bd.querySelectorAll('.dtB').forEach(b=>{const k=M[(b.querySelector('b')||{}).textContent];if(k&&!b.classList.contains('lock'))b.classList.toggle('dot',!!UPG[k])});const f=bd.querySelector('.dtMn');if(f)f.classList.toggle('dot',!!UPG.tp)}
+ if(shTab==='char'){const SL=['武','法','道','護','玉','雲'];bd.querySelectorAll('button').forEach(b=>{const t=b.textContent.trim(),i=SL.indexOf(t[0]);if(i>=0&&/^\S\+\d+/.test(t))b.classList.toggle('dot',!!(UPG.eq||[])[i])})}
+ if(shTab==='gong'){const s=bd.querySelector('.shSk');if(s)s.classList.toggle('dot',go)}}
+setInterval(()=>{try{upScan()}catch(e){}},1500);
+pinDot=(o=>function(k){if(k==='fy'||k==='pet'||k==='yb'){if(UPG[k])return true}return o(k)})(pinDot);
+window.upDbg=()=>JSON.stringify(UPG);
 
 window.dtXfTab=function(p,E){const b=E('button','gbtn wide','五象心法（30 本）›');b.style.margin='6px 0 10px';b.onclick=()=>{$('gp').classList.remove('on');openPg('xjg','book')};p.append(b);lgUI(p,E)};
 
@@ -6376,7 +6494,7 @@ html body .dtN.lz b{position:absolute!important;right:-9px;bottom:-6px;min-width
 @keyframes lzSpin2{from{transform:rotate(180deg) scale(1.04)}to{transform:rotate(-180deg) scale(1.04)}}
 @keyframes lzFlick{0%{opacity:.35;transform:scale(.98)}100%{opacity:.7;transform:scale(1.06)}}
 @keyframes lzBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
-</style><div id="verTag" style="position:fixed;right:6px;top:2px;z-index:99999;font:600 10px/1 sans-serif;color:#e8d9a8;opacity:.75;text-shadow:0 0 3px #000;pointer-events:none">無夜仙城 V1.82</div><style>
+</style><div id="verTag" style="position:fixed;right:6px;top:2px;z-index:99999;font:600 10px/1 sans-serif;color:#e8d9a8;opacity:.75;text-shadow:0 0 3px #000;pointer-events:none">無夜仙城 V1.83</div><style>
 /* ===== V1.14 介面比照問劍長生 ===== */
 @font-face{font-family:"XianBrushW";src:url(font/brush.woff) format("woff");font-display:swap}
 body.wq .hud,body.wq .cur,body.wq .xjH{display:none!important}
@@ -7182,6 +7300,70 @@ button.exHost>.exB,.gbtn>.exB,.gbtn2>.exB,.setSw>.exB{top:-9px;right:-7px}
 .xjG{grid-auto-flow:row dense}
 .agB{padding:0 26px 0 8px;letter-spacing:1px;font-size:14px}
 .wqA .xsgDot{position:absolute;right:2px;top:0;width:1px;height:1px;display:block}
+/* V1.83 宗門大殿補強、外交、締約、戰船 */
+.gdH2{display:flex;gap:12px;align-items:center;padding:12px}
+.gdH2 .gdBig{flex:none;width:64px;height:64px;background-size:contain;background-repeat:no-repeat;background-position:center}
+.gdH2t{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.gdH2t>b{font:900 19px "Noto Serif TC",serif;color:#ffe9b0}
+.gdH2t>small{font-size:12px;color:#cdbf9a;line-height:1.5}
+.gdH2r{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:#d9cba6}
+.gdFl{display:inline-flex;gap:2px}
+.gdFl i{width:14px;height:18px;display:block;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:rgba(255,255,255,.12)}
+.gdFl i.on{background:radial-gradient(circle at 50% 70%,#fff3b0,#ffb22e 45%,#e2461e 80%);box-shadow:0 0 6px rgba(255,140,40,.8)}
+.gdQ{width:20px;height:20px;border-radius:50%;border:1px solid #e8c375;background:rgba(0,0,0,.3);color:#e8c375;font:900 12px sans-serif;padding:0}
+.gdLv{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.gdLvN{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:900 20px "Noto Serif TC",serif;font-style:normal;color:#ffe9b0;background:radial-gradient(circle,#4a3a1a,#1c140a);border:2px solid #e8c375}
+.gdLvM{flex:1;min-width:0}.gdLvM b{display:block;font-size:13px;color:#f2e2b8;margin-bottom:5px}
+.gdLvM .bar{height:8px}
+.gdSub{margin:12px 2px 6px;font:800 13px "Noto Serif TC",serif;color:#e8c375;letter-spacing:2px;display:flex;align-items:center;gap:8px}
+.gdSub::before,.gdSub::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(232,195,117,.6),transparent)}
+.gdWays{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gdWay{position:relative;display:grid;grid-template-columns:38px 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;text-align:left;padding:10px;border-radius:10px;border:1px solid rgba(140,220,230,.55);background:linear-gradient(135deg,rgba(90,190,200,.35),rgba(20,60,80,.55));color:#eafcff}
+.gdWay i{grid-row:1/3;width:36px;height:36px}.gdWay b{font:900 15px "Noto Serif TC",serif}.gdWay small{font-size:11px;color:#bfe6ee}
+.gdTh{display:grid;grid-template-columns:1.25fr 1.35fr .9fr 1.1fr;gap:2px;margin:10px 0 4px;position:sticky;top:0;z-index:2}
+.gdTh5{grid-template-columns:1.5fr .6fr .8fr 1fr .9fr}
+.gdTh button{height:30px;border:0;border-radius:4px;background:rgba(232,195,117,.18);color:#f2e2b8;font:700 12.5px sans-serif;padding:0}
+.gdTh button.on{background:rgba(232,195,117,.45);color:#fff}
+.gdTb{display:flex;flex-direction:column;gap:4px}
+.gdTr2{display:grid;grid-template-columns:1.25fr 1.35fr .9fr 1.1fr;gap:2px;align-items:center;padding:6px 4px;border-radius:8px;background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(232,195,117,.15)}
+.gdTr2.me{border-color:rgba(255,215,110,.7);background:linear-gradient(90deg,rgba(255,210,110,.16),rgba(255,210,110,.04))}
+.gdTr2.gdD{grid-template-columns:1.5fr .6fr .8fr 1fr .9fr}
+.gdC1{display:flex;flex-direction:column;align-items:center;gap:2px}
+.gdC1 .gdAvS,.gdVi .gdAvS{width:42px;height:42px;cursor:pointer}
+.gdRt{font-style:normal;font:700 10.5px sans-serif;padding:1px 6px;border-radius:6px;background:#3a5a6a;color:#fff;white-space:nowrap}
+.gdRt.r0{background:linear-gradient(#e8c06a,#a9772a);color:#2a1702}.gdRt.r1{background:#b35a3a}.gdRt.r2{background:#6a4ab0}
+.gdC2{min-width:0;display:flex;flex-direction:column}.gdC2 b{font-size:13px;color:#f5ead0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gdC2 small{font-size:10.5px;color:#a9b8c4}
+.gdC3{text-align:center;font:700 13px sans-serif;color:#e9dcc0}
+.gdC4{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px}.gdC4 b{font-size:12.5px;color:#ffe9b0}
+.gdOn{font-size:10.5px;color:#9aa6b0;padding:0 6px;border-radius:8px;background:rgba(0,0,0,.25);white-space:nowrap}.gdOn.on{color:#8fffb0}
+.gdC5{display:flex;justify-content:center}.gdC5 .gbtn{height:30px;min-width:56px;font-size:12px;padding:0 8px}
+.gdTag{font-size:11px;color:#ffd98a;border:1px solid rgba(255,217,138,.5);border-radius:8px;padding:2px 8px}
+.gdSr .pin{width:100%;height:40px}
+.gdVa{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}
+.gdVi{display:flex;flex-direction:column;align-items:center;gap:2px}.gdVi small{font-size:10px;color:#e8c375}.gdVi b{font-size:11px;color:#eee;white-space:nowrap;overflow:hidden;max-width:64px;text-overflow:ellipsis}
+.gm>.pAvC,.gdA>.pAvC{width:40px!important;height:40px!important;flex:none;cursor:pointer}
+.gsB.gdP i.ga-b_gdm{background-image:url(art/ui/feat1_3.webp);background-size:contain;background-repeat:no-repeat;background-position:center}
+.alyIc{background-image:url(art/ui/feat1_3.webp)}
+.alyW{padding:12px;display:flex;flex-direction:column;gap:6px}.alyW b{font:900 15px "Noto Serif TC",serif;color:#bfe8d0}.alyW small{font-size:12px;color:#cdd8d0}
+.alyW.on{border-color:#ff7a5a;background:linear-gradient(135deg,rgba(150,30,20,.45),rgba(40,10,10,.5));animation:alyP 1.4s ease-in-out infinite}.alyW.on b{color:#ffb4a0}
+@keyframes alyP{50%{box-shadow:0 0 14px rgba(255,90,60,.65)}}
+.alyB{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.alyB>button{flex:1 1 40%;min-height:38px}
+.alyL{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#d9cba6;padding:10px 12px}
+.alyX{margin-top:12px;background:linear-gradient(#7a2a20,#4a140e)!important;color:#ffd8cc!important}
+.alyM{position:fixed;inset:0;z-index:3000;background:rgba(5,4,10,.62);display:flex;align-items:center;justify-content:center;animation:alyF .25s}
+@keyframes alyF{from{opacity:0}}
+.alyD{width:min(340px,88vw);padding:18px 16px 14px;border-radius:14px;background:linear-gradient(180deg,#2a0e0c,#14080a);border:2px solid #ff7a5a;box-shadow:0 0 30px rgba(255,80,40,.55);text-align:center}
+.alyT{font:900 26px "Noto Serif TC",serif;color:#ffcf9a;letter-spacing:.2em;text-shadow:0 0 12px rgba(255,90,40,.9)}
+.alyP{white-space:pre-line;margin:10px 0 6px;font-size:13.5px;line-height:1.6;color:#f3e2d2}
+.alyC{font:700 13px sans-serif;color:#ff9a7a;margin-bottom:6px}
+.alyD .alyB{flex-direction:column}.alyD .alyB>button{width:100%}
+.alyS{display:flex;gap:12px;align-items:center;padding:10px}
+.alySv{flex:none;width:150px;height:84px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20320%20180%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22h%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232b6f6a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23123536%22/%3E%3C/linearGradient%3E%3CradialGradient%20id%3D%22g%22%20cx%3D%22.5%22%20cy%3D%22.85%22%20r%3D%22.5%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2378dcff%22%20stop-opacity%3D%22.6%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2378dcff%22%20stop-opacity%3D%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cellipse%20cx%3D%22160%22%20cy%3D%22150%22%20rx%3D%22160%22%20ry%3D%2230%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M13%20104%20Q160%20176%20307%2090%20L275%20112%20Q160%20144%2038%20119Z%22%20fill%3D%22url%28%23h%29%22%20stroke%3D%22%23e8c375%22%20stroke-width%3D%224%22/%3E%3Crect%20x%3D%2296%22%20y%3D%2285%22%20width%3D%22128%22%20height%3D%2225%22%20fill%3D%22%23173f42%22%20stroke%3D%22%23e8c375%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M115%2085%20L160%2068%20L205%2085Z%22%20fill%3D%22%239a3a2a%22%20stroke%3D%22%23e8c375%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M134%2085%20V24%22%20stroke%3D%22%235a3a1a%22%20stroke-width%3D%225%22/%3E%3Cpath%20d%3D%22M134%2028%20Q172%2052%20134%2080Z%22%20fill%3D%22%23f6ecd0%22%20stroke%3D%22%23e8c375%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M192%2085%20V40%22%20stroke%3D%22%235a3a1a%22%20stroke-width%3D%225%22/%3E%3Cpath%20d%3D%22M192%2044%20Q228%2062%20192%2080Z%22%20fill%3D%22%23cfe8f2%22%20stroke%3D%22%23e8c375%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M301%2090%20L320%2079%20L304%20101Z%22%20fill%3D%22%23e8c375%22/%3E%3Cg%20fill%3D%22%23e8c375%22%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%22124%22%20r%3D%224%22/%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%22126%22%20r%3D%224%22/%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%22128%22%20r%3D%224%22/%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22128%22%20r%3D%224%22/%3E%3Ccircle%20cx%3D%22192%22%20cy%3D%22127%22%20r%3D%224%22/%3E%3Ccircle%20cx%3D%22224%22%20cy%3D%22124%22%20r%3D%224%22/%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22118%22%20r%3D%224%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.alySt b{display:block;font:900 17px "Noto Serif TC",serif;color:#bfeaff}.alySt small{font-size:11.5px;color:#a9c4d0}
+.alyG{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.alyG>div{padding:8px 10px;border-radius:8px;background:rgba(80,160,200,.12);border:1px solid rgba(140,210,240,.3)}
+.alyG small{display:block;font-size:11px;color:#9fc6d6}.alyG b{font-size:14px;color:#eafaff}
+.dtMn.dot{position:relative}
 </style><style id="v142css">
 html body .wqa-h_daily{background:url(art/w23_b_war.webp) 71.4286% 0%/800% 100% no-repeat!important;border-radius:0!important}
 
