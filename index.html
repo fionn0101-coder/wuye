@@ -142,7 +142,7 @@ body:has(#pg.on) .xjH,body:has(#sp.on) .xjH,body:has(#gp.on) .xjH,body:has(#dp.o
 .chHd .xaTt,.chHd .xaCw{font-size:10px;padding:0 4px;margin-right:3px;max-width:6em}.chHd .xaBd{margin-right:3px}
 .chHd b.xaNp{padding:0 6px;border-radius:8px;border:1px solid var(--q);background:rgba(10,16,30,.85)!important;text-shadow:0 1px 2px #000}
 </style>
-<script src="web.js?v=160"></script>
+<script src="web.js?v=161"></script>
 <script>
 /* V1.30：秘境、御劍獵妖、世界王卡片一打開就停在自己能打的最高那張 */
 setInterval(()=>{try{const L=[];const pg=document.getElementById('pg'),dp=document.getElementById('dp');
@@ -3095,7 +3095,7 @@ function batStart2D(cfg){if(trib||HU)return;const i=cfg.i;closePg();if(curReg!==
 function ldPar(f){const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:901;background:#0b0716 url(art/ld'+(1+Math.floor(Math.random()*4))+'.webp) center top/cover no-repeat;transition:opacity .6s';o.innerHTML='<div style="position:absolute;inset:0;background:linear-gradient(transparent 66%,rgba(5,3,14,.88))"></div><div style="position:absolute;left:0;right:0;bottom:calc(max(36px,env(safe-area-inset-bottom)) + 52px);text-align:center;font:700 30px \'Ma Shan Zheng\',\'LXGW WenKai TC\',\'Noto Serif TC\',serif;letter-spacing:.3em;color:#ffe9b0;text-shadow:0 2px 10px #000,0 0 14px rgba(255,200,90,.6)">進入戰場中</div><div style="position:absolute;left:12%;right:12%;bottom:calc(max(36px,env(safe-area-inset-bottom)) + 24px);height:8px;border-radius:6px;background:rgba(0,0,0,.55);border:1px solid rgba(232,195,117,.7);overflow:hidden"><i style="display:block;height:100%;width:4%;background:linear-gradient(90deg,#b8791a,#ffd36b,#fff3c4);transition:width .25s"></i></div>';document.body.append(o);const bar=o.querySelector('i');let gone=0;const off=()=>{if(gone)return;gone=1;removeEventListener('message',h);clearInterval(iv);o.style.opacity=0;setTimeout(()=>o.remove(),650)};const h=e=>{const m=e.data;if(!m||e.source!==f.contentWindow)return;if(m.t==='ldP')bar.style.width=Math.max(4,Math.round(m.f*100))+'%';else if(m.t==='ldDone')off()};addEventListener('message',h);const iv=setInterval(()=>{if(!f.isConnected)off()},500);setTimeout(off,25000)}
 function batStart(cfg){if(trib||HU||RF||RF3)return;const i=cfg.i;closePg();if(curReg!=='city')teleport('city');const st=stats();
  HU={cfg,i,t:0,kills:0,need:cfg.need!=null?cfg.need:20,tl:cfg.time||0,boss:0,done:0,hp:st.hp,ult:Math.min(100,ult),fts:[],vs:[],loot:{xp:0,st:0},rec:cfg.rec||basePow(SLV[i]+1)*.9,msg:'',mt:0,three:1};
- const f=document.createElement('iframe');f.src='rift3d.html?v=160';f.id='rf3';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:900;background:#0b0716';document.body.append(f);ldPar(f);
+ const f=document.createElement('iframe');f.src='rift3d.html?v=161';f.id='rf3';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:900;background:#0b0716';document.body.append(f);ldPar(f);
  RF3={f,sw:null,opt:{hunt:1},hunt:HU,ok:false,to:setTimeout(()=>{if(RF3&&!RF3.ok)rift3dFail()},12000)};smpPre();setMusic('tower')}
 function huntCfg(H){const C=H.cfg,i=H.i,lv=C.lv!=null?C.lv:Math.min(MAXR,SLV[i]),blv=C.blv!=null?C.blv:lv,k=RMK;
  return{i,need:H.need,time:H.tl,wild:C.wild?1:0,duel:C.duel||null,fw:C.fw||null,tw:C.tw?1:0,qt:C.main?(()=>{try{return '主線：'+qText()}catch(e){return ''}})():'',title:C.name||HST[i][0],nm:C.nm||HST[i][2],bn:C.bn||(C.nm?C.nm[3]:HST[i][2][3]),nhp:Math.round(MHP*Math.pow(1.35,lv)*k(lv)*1.1),nat:MATK*Math.pow(1.3,lv)*k(lv),bhp:Math.round(MHP*Math.pow(1.35,blv)*k(blv)*(C.bhp||5)),bat:MATK*Math.pow(1.3,blv)*k(blv)*(C.batk||1.5),ak:.6,lv}}
@@ -3188,7 +3188,7 @@ const SHP={
 const PINI={"修煉": "feat1_10", "丹爐": "feat2_0", "器鼎": "feat2_2", "飛劍": "items_7", "靈獸": "items_5", "靈田": "feat1_7", "煉魂塔": "feat1_9", "異寶閣": "feat2_10", "鎮妖塔": "feat1_9", "世界王": "feat1_11", "禁地探索": "items_9", "天道裂痕": "feat1_12", "材料秘境": "feat2_1", "每日歷練": "feat2_6", "宗門": "feat2_7", "好友": "feat1_5", "道侶": "feat2_8", "交易行": "feat2_3", "組隊": "feat1_6", "排行榜": "feat2_5", "宗門宣戰": "faction_1", "養成任務": "items_11", "仙坊": "feat2_3", "洞天寶典": "feat1_3", "每日簽到": "feat2_6", "成就": "feat2_5", "郵件": "feat2_4", "資源總覽": "items_10", "靈草幽谷": "feat2_1", "青冥夜林": "feat1_7", "赤焰峽谷": "items_5", "寒玉雪峰": "items_7", "月海仙島": "items_2", "魔淵": "feat1_11"};
 function shPin(x,y,ic,n,sub){const b=EL('button','shpin'),i=EL('i');if(PINI[n]){i.style.backgroundImage=`url(art/ui/${PINI[n]}.webp)`;i.style.backgroundSize='contain';i.style.backgroundPosition='center';i.style.backgroundRepeat='no-repeat'}else i.style.backgroundPosition=`${ic%4*100/3}% ${Math.floor(ic/4)*50}%`;b.style.left=x+'%';b.style.top=y+'%';b.append(i,EL('b',null,n));if(sub)b.append(EL('small',null,sub));return b}
 function shSet(t){shTab=t;shClose();shRender();setMusic(SHM[t])}
-function shRender(){if(!shOn)return;const sh=$('sh'),bd=$('shBody'),idx=SHT.findIndex(x=>x[0]===shTab);const wide=shTab!=='char'&&shTab!=='gong';{const o=bd.querySelector('.shScroll');if(o&&bd.dataset.t)shSX[bd.dataset.t]=o.scrollLeft}bd.dataset.t=shTab;sh.style.backgroundImage=wide?'none':`url(art/bt_${shTab}.webp)`;bd.textContent='';let host=bd;if(shTab==='home'&&window.dtShHome){[...$('shNav').children].forEach((b,i)=>b.classList.toggle('on',i===idx));sh.style.backgroundImage='url(art/bt_home.webp)';dtShHome(bd);return}if(shTab==='sect'&&window.gdShScene){[...$('shNav').children].forEach((b,i)=>b.classList.toggle('on',i===idx));sh.style.backgroundImage='none';gdShScene(bd);return}
+function shRender(){if(!shOn)return;const sh=$('sh'),bd=$('shBody'),idx=SHT.findIndex(x=>x[0]===shTab);const wide=shTab!=='char'&&shTab!=='gong';{const o=bd.querySelector('.shScroll');if(o&&bd.dataset.t)shSX[bd.dataset.t]=o.scrollLeft}bd.dataset.t=shTab;sh.style.backgroundImage=wide?'none':`url(art/bt_${shTab}.webp)`;bd.textContent='';let host=bd;if(shTab==='home'&&window.dtShHome){[...$('shNav').children].forEach((b,i)=>b.classList.toggle('on',i===idx));sh.style.backgroundImage='url(art/bt_home.webp)';dtShHome(bd);return}if(shTab==='sect'&&window.gdShScene){[...$('shNav').children].forEach((b,i)=>b.classList.toggle('on',i===idx));sh.style.backgroundImage='none';gdShScene(bd);return}if(shTab==='war'&&window.wrScene){[...$('shNav').children].forEach((b,i)=>b.classList.toggle('on',i===idx));sh.style.backgroundImage='none';wrScene(bd);return}
   if(wide){const sc=EL('div','shScroll'),wd=EL('div','shWide');{let dn=false,x0=0,s0=0,mv=0;sc.addEventListener('mousedown',e=>{if(e.button!==0)return;dn=true;mv=0;x0=e.clientX;s0=sc.scrollLeft});addEventListener('mousemove',e=>{if(!dn||!sc.isConnected)return;const dx=e.clientX-x0;if(Math.abs(dx)>5&&!mv){mv=1;sc.classList.add('drag')}if(mv)sc.scrollLeft=s0-dx});addEventListener('mouseup',()=>{if(!dn)return;dn=false;sc.classList.remove('drag');if(mv){const stop=e=>{e.stopPropagation();e.preventDefault()};sc.addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>sc.removeEventListener('click',stop,true),80)}})}wd.style.backgroundImage=`url(art/bt_${shTab}.webp)`;sc.append(wd);bd.append(sc,EL('div','shShade'));host=wd;const hint=EL('div','shSwipe','‹ 左右滑動 ›');bd.append(hint);requestAnimationFrame(()=>{sc.scrollLeft=shSX[shTab]!=null?shSX[shTab]:(wd.offsetWidth-sc.clientWidth)/2});sc.addEventListener('scroll',()=>hint.classList.add('off'),{once:true,passive:true})}
   [...$('shNav').children].forEach((b,i)=>b.classList.toggle('on',i===idx));
   if(shTab==='char'){const st=stats(),im=shHeroLive();bd.append(im);
@@ -3804,7 +3804,7 @@ function ultText(g,msg,x,y,Hh,k,col,a){const cs=[...msg],n=cs.length,fs=Math.min
 /* ---------- 渡劫場景 ---------- */
 const TBS={on:0,bolts:[],rings:[],flash:0,shake:0,t:0,last:0,bg:null,rain:[]};{const im=new Image();im.onload=()=>{TBS.bg=im};im.src='art/t_peak.webp'}
 const tbCol=()=>trib&&trib.big?['#cfe8ff','#cfe8ff','#c9a8ff','#c9a8ff','#ffe08a','#ffe08a','#ff7a7a'][Math.min(6,Math.floor(P.r/4))]:'#ff9ac0';
-function tb3Open(){if(TBS.f)return;TBS.three=0;const f=document.createElement('iframe');f.src='rift3d.html?v=160';f.id='rf3t';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:14;pointer-events:none;background:#04050c';document.body.append(f);TBS.f=f;TBS.to=setTimeout(()=>{if(!TBS.three)tb3Close()},12000)}
+function tb3Open(){if(TBS.f)return;TBS.three=0;const f=document.createElement('iframe');f.src='rift3d.html?v=161';f.id='rf3t';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:14;pointer-events:none;background:#04050c';document.body.append(f);TBS.f=f;TBS.to=setTimeout(()=>{if(!TBS.three)tb3Close()},12000)}
 function tb3Close(){clearTimeout(TBS.to);if(TBS.f){TBS.f.remove();TBS.f=null}TBS.three=0;$('tbPg').style.background=''}
 function tb3Res(ok){if(TBS.three&&TBS.f)TBS.f.contentWindow.postMessage({t:'res',ok:ok?1:0},'*')}
 addEventListener('message',e=>{const m=e.data;if(!TBS.f||!m||e.source!==TBS.f.contentWindow)return;if(m.t==='ready'){const st=stats();TBS.f.contentWindow.postMessage({t:'init',cfg:{trib:1,s:me.s,g:me.g,r:Math.min(6,Math.floor(P.r/4)),name:'你',hp:st.hp,atk:1,crit:0,cm:150,dt:0,ty:[0,0,0,0],tu:0,rl:null,sm:0,war:null}},'*');setTimeout(()=>{if(TBS.f){TBS.three=1;$('tbPg').style.background='transparent'}},1200)}else if(m.t==='nogl')tb3Close()});
@@ -3958,7 +3958,7 @@ function ycUI(p,E){const Y=ycNorm(),big=Math.floor(P.r/4),done=()=>{dirty=true;u
 
 /* ---------- 天道裂痕 3D（內嵌頁 rift3d.html，以訊息往來） ---------- */
 let RF3=null;const riftStart0=sw=>{riftStart.old=1;try{riftStart(sw)}finally{riftStart.old=0}};
-function rift3d(sw,opt){const st=stats(),f=document.createElement('iframe');f.src='rift3d.html?v=160';f.id='rf3';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:900;background:#0b0716';document.body.append(f);ldPar(f);
+function rift3d(sw,opt){const st=stats(),f=document.createElement('iframe');f.src='rift3d.html?v=161';f.id='rf3';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:900;background:#0b0716';document.body.append(f);ldPar(f);
  RF={three:1,t:0,x:0,z:0,y:60,yaw:0,hp:st.hp,ult:Math.min(100,ult),atk:0,cd:[1,2.5,4,6,8],mobs:[],bots:[],gems:[],fx:[],fts:[],zap:[],carry:{},kills:0,pk:0,xp:0,st:0,pose:0,pt:0,shake:0,idol:0,jx:0,jy:0,dir:1,resp:[],msg:'',mt:0,big:0,warn:0,pals:[],sw:sw||null};
  RF3={f,sw:sw||null,opt:opt||null,ok:false,to:setTimeout(()=>{if(RF3&&!RF3.ok)rift3dFail()},12000)};if(sw)RF3.cw=setInterval(()=>smp('sfx_w_crowd',.22),2100);smpPre();setMusic(sw?'sw':'rift')}
 function rift3dClose(){if(RF3){clearTimeout(RF3.to);clearInterval(RF3.cw);RF3.f.remove();RF3=null}}
@@ -5535,6 +5535,101 @@ window.swRoads=function(Ww,Wh){const S='http://www.w3.org/2000/svg',sv=document.
  const near=(a,L)=>L.reduce((b,x)=>{const d=Math.hypot(P[a][0]-P[x][0],P[a][1]-P[x][1]);return d<b[1]?[x,d]:b},['',9])[0];for(const a of R2)E.push([a,near(a,R1)]);for(const a of R3)E.push([a,near(a,R2)]);
  for(const[w,c,da]of[[9,'rgba(255,255,255,.55)',''],[4,'#d9a23a','14 10']])for(const[a,b]of E){const[x1,y1]=pt(a),[x2,y2]=pt(b),mx=(x1+x2)/2,my=(y1+y2)/2-Math.hypot(x2-x1,y2-y1)*.08,p=document.createElementNS(S,'path');p.setAttribute('d',`M${x1},${y1} Q${mx},${my} ${x2},${y2}`);p.setAttribute('fill','none');p.setAttribute('stroke',c);p.setAttribute('stroke-width',w);p.setAttribute('stroke-linecap','round');if(da)p.setAttribute('stroke-dasharray',da);sv.append(p)}return sv};
 
+/* ---------- V1.61 征戰頁改版：群島大場景、限時活動列、論劍天梯、境界試煉、仙盟官階、名人堂 ---------- */
+const wrTw=()=>new Date(Date.now()+288e5);
+const wrMin=()=>{const d=wrTw();return d.getUTCHours()*60+d.getUTCMinutes()};
+const wrHM=m=>{m=Math.max(0,Math.round(m));return m>=60?`${Math.floor(m/60)} 小時後`:`${m} 分後`};
+/* 限時活動狀態：[名稱, 圖示, 狀態文字, 是否進行中, 點擊] */
+function wrTimed(){const d=wrTw(),wd=d.getUTCDay(),m=wrMin(),L=[];const at=(days,s,e)=>{if(days.includes(wd)&&m>=s&&m<e)return[1,`進行中 · 剩 ${e-m} 分`];for(let k=0;k<8;k++){const dd=(wd+k)%7;if(!days.includes(dd))continue;if(k===0&&m>=s)continue;const left=k*1440+s-m;return[0,left<1440?wrHM(left):['週日','週一','週二','週三','週四','週五','週六'][dd]+' 開']}return[0,'休戰']};
+ {const r=at([1,2,3,4,6],1200,1220);L.push(['陣營戰','faction_1',r[1],r[0],()=>openSp('soc','war')])}
+ {const a=at([0,1,2,3,4,5,6],720,740),b=at([0,1,2,3,4,5,6],1230,1250);const r=a[0]?a:b[0]?b:(m<720?a:b);L.push(['世界王','feat1_11',r[1],r[0],()=>toDp('boss')])}
+ {const r=at([5],1200,1220);L.push(['靈潮獸襲','feat2_1',r[1],r[0],()=>{if(r[0])openSp('soc','war');else toast('靈潮獸襲：每週五 20:00–20:20')}])}
+ {const r=at([0],1200,1220);L.push(['論劍決賽','feat2_5',r[1],r[0],()=>openPg('lj')])}
+ {let t='每 30 分輪替';try{const left=30-(m%30);t=`剩 ${left} 分輪替`}catch(e){}L.push(['天道裂痕','feat1_12',t,1,()=>openPg('rift')])}
+ {const r=at([0,2,4],0,1440);L.push(['宗門禁地','items_9',r[0]?'今日開放':r[1],r[0],()=>{if(P.gd)openPg('gdj');else toast('加入宗門後開放')}])}
+ return L}
+/* 島上的入口 */
+const WRB=[['tower','鎮妖塔',20,24,'feat1_9','act'],['boss','世界王',86,27,'feat1_11','act'],['dun','禁地探索',91,56,'items_9','dun'],['rift','天道裂痕',66,11,'feat1_12',null],['jt','境界試煉',36,33,'feat2_1','act'],['lj','論劍天梯',56,49,'faction_1',null],['gw','仙盟官階',40,72,'feat2_5',null]];
+const WRGO={tower:()=>towerStart(),boss:()=>toDp('boss'),dun:()=>openPg('dun'),rift:()=>openPg('rift'),jt:()=>openPg('jt'),lj:()=>openPg('lj'),gw:()=>openPg('gw'),sx:()=>openPg('zx','sx'),daily:()=>toDp('daily')};
+function wrSub(k){try{if(k==='tower')return`已達 ${P.tw|0} 層`;if(k==='lj'){ljNorm();return ljTier(P.lj.pt).n}if(k==='gw'){gwNorm();return GWR[P.gw.r][0]}if(k==='jt'){const t=jtCount();return`${t[0]}/${t[1]} 已完成`}if(k==='daily')return`活躍 ${actPts()}`;if(k==='boss')return'12:00 · 20:30'}catch(e){}return''}
+function wrDot(k){try{if(k==='lj'){ljNorm();return P.lj.f>0||ljClaimable()}if(k==='gw')return gwCan();if(k==='jt')return jtCan()}catch(e){}return false}
+let wrSX=null;
+window.wrScene=function(bd){const sc=EL('div','gsSc'),wd=EL('div','gsW wrW');sc.append(wd);bd.append(sc);const H=Math.max(860,Math.round((bd.clientHeight||760)*1.15)),W=Math.round(H*1.5);wd.style.cssText=`width:${W}px;height:${H}px`;
+ for(const[k,n,x,y,ic,lk]of WRB){const b=EL('button','gsB'),i=EL('i');i.style.backgroundImage=`url(art/ui/${ic}.webp)`;b.style.left=x+'%';b.style.top=y+'%';b.append(i,EL('b',null,n));const L=lk&&lockOf(lk);if(L){b.classList.add('off');b.append(EL('small',null,L))}else{const s=wrSub(k);if(s)b.append(EL('small',null,s));if(wrDot(k))b.append(EL('em','gsDot'))}b.onclick=()=>{if(lk&&lockMsg(lk))return;WRGO[k]()};wd.append(b)}
+ {let dn=0,x0,y0,sl,st,mv=0;sc.addEventListener('mousedown',e=>{dn=1;mv=0;x0=e.clientX;y0=e.clientY;sl=sc.scrollLeft;st=sc.scrollTop});addEventListener('mousemove',e=>{if(!dn||!sc.isConnected)return;const dx=e.clientX-x0,dy=e.clientY-y0;if(Math.abs(dx)+Math.abs(dy)>6)mv=1;if(mv){sc.scrollLeft=sl-dx;sc.scrollTop=st-dy}});addEventListener('mouseup',()=>{if(!dn)return;dn=0;if(mv){const stop=e=>{e.stopPropagation();e.preventDefault()};sc.addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>sc.removeEventListener('click',stop,true),80)}})}
+ requestAnimationFrame(()=>{if(wrSX){sc.scrollLeft=wrSX[0];sc.scrollTop=wrSX[1]}else{sc.scrollLeft=W*.56-sc.clientWidth*.42;sc.scrollTop=Math.max(0,H*.45-sc.clientHeight*.5)}});sc.addEventListener('scroll',()=>{wrSX=[sc.scrollLeft,sc.scrollTop]},{passive:true});
+ const hint=EL('div','gsHint','上下左右滑動');bd.append(hint);setTimeout(()=>hint.classList.add('off'),2600);
+ const rl=EL('div','wrRail');for(const[n,ic,s,on,f]of wrTimed()){const b=EL('button','wrR'+(on?' on':'')),i=EL('i');i.style.backgroundImage=`url(art/ui/${ic}.webp)`;b.append(i,EL('b',null,n),EL('small',null,s));b.onclick=f;rl.append(b)}bd.append(rl)};
+setInterval(()=>{try{if(shOn&&shTab==='war'&&!$('pg').classList.contains('on')){const r=document.querySelector('.wrRail');if(r){const L=wrTimed();[...r.children].forEach((b,i)=>{if(!L[i])return;b.querySelector('small').textContent=L[i][2];b.classList.toggle('on',!!L[i][3])})}}}catch(e){}},30000);
+/* ---------- 論劍天梯 ---------- */
+const LJT=[['靈玉',1000,'#9fe0c8'],['玄晶',1300,'#8fb8ff'],['紫金',1600,'#c9a0ff'],['天罡',1900,'#ffcf6a'],['至尊',2200,'#ff8a6a'],['論劍仙',2500,'#fff0a8']];
+const LJM=[[5,{y:50,m:[['tg',2]]}],[10,{y:80,m:[['zf',2]]}],[15,{y:100,m:[['cx',2]]}],[20,{y:120,m:[['qm',3]]}],[25,{y:150,m:[['d1',2],['d4',2]]}]];
+const LJS=[[100,10],[200,16],[300,24],[400,32],[600,45],[1000,60]];
+function ljTier(pt){let i=0;for(let k=0;k<LJT.length;k++)if(pt>=LJT[k][1])i=k;const t=LJT[i];if(i===LJT.length-1)return{i,n:t[0]+' · '+pt+' 分',c:t[2],seg:0,p:1};const seg=Math.min(3,Math.floor((pt-t[1])/100)+1),p=((pt-t[1])%100)/100;return{i,n:t[0]+['','一','二','三'][seg]+'段',c:t[2],seg,p}}
+function ljNorm(){if(!P)return;const w=pillWk();if(!P.lj||typeof P.lj!=='object')P.lj={w,pt:1000,n:0,d:'',f:5,b:0,rw:{},win:0};const L=P.lj;
+ if(L.w!==w){if(L.n>0)P.ljR={t:ljTier(L.pt).i,pt:L.pt,w:L.w};L.pt=Math.max(1000,Math.round(1000+(L.pt-1000)*.5));L.n=0;L.rw={};L.win=0;L.w=w}if(L.d!==today()){L.d=today();L.f=5;L.b=0}}
+const ljClaimable=()=>P.lj&&LJM.some(([n])=>P.lj.n>=n&&!P.lj.rw[n])||!!P.ljR;
+function ljBots(){const A=botBuild(),now=Date.now(),wd=wrTw().getUTCDay(),prog=Math.min(1,.35+((wd+6)%7)/6*.65);const pw=A.map(b=>botState(b,now).pw).sort((a,b)=>a-b),N=pw.length||1;
+ return A.map(b=>{const s=botState(b,now),rk=pw.indexOf(s.pw)/N,h=((b.id.charCodeAt(b.id.length-1)*37)%97)/97;return{b,n:botNm(b),s:b.s,g:b.g|0,pw:s.pw,pt:Math.round(1000+1500*Math.pow(rk,1.25)*prog+h*60)}})}
+function ljBoard(){ljNorm();const L=ljBots().map(x=>({n:x.n,s:x.s,g:x.g,pt:x.pt,pw:x.pw}));L.push({n:me.n,s:me.s,g:me.g|0,pt:P.lj.pt,pw:lastPow|0,me:1});return L.sort((a,b)=>b.pt-a.pt)}
+function ljOpp(){const B=ljBots(),pt=P.lj.pt,c=B.filter(x=>Math.abs(x.pt-pt)<160);const o=(c.length?c:B.sort((a,b)=>Math.abs(a.pt-pt)-Math.abs(b.pt-pt)).slice(0,8))[Math.floor(Math.random()*Math.max(1,Math.min(8,c.length||8)))];const my=stats().pow||lastPow||1000;return Object.assign({},o,{pw:Math.round(my*(.82+Math.random()*.32+(o.pt-pt)/1600))})}
+function ljResult(win,o){const L=P.lj,d=Math.max(-8,Math.min(8,Math.round((o.pt-L.pt)/20))),v=win?24+d:-(16-Math.round(d/2));const fl=LJT[ljTier(L.pt).i][1];L.pt=Math.max(win?0:Math.min(L.pt,fl),L.pt+v);L.pt=Math.max(1000,L.pt);L.n++;if(win)L.win++;gwAdd(win?3:1);dirty=true;return v}
+function ljUse(){ljNorm();const L=P.lj;if(L.f>0){L.f--;return true}if(L.b<5&&(P.xjy|0)>=50){xjAdd('y',-50,'論劍天梯加購');L.b++;return true}toast(L.b>=5?'今日挑戰次數已用完':'仙玉不足（加購一次 50 仙玉）');return false}
+function ljFight(){if(trib||HU)return;if(!ljUse())return;const o=ljOpp(),st=stats(),q=o.pw/Math.max(1,st.pow||1);ljVs(o,()=>{closePg();try{$('sp').classList.remove('on')}catch(e){}
+ batStart({i:o.s,need:0,time:120,name:'論劍天梯 · '+o.n,lv:P.r,blv:P.r,lj:1,duel:{n:o.n,s:o.s,g:o.g,rl:Math.min(6,Math.floor(P.r/4)),lv:realmName(P.r),hp:st.hp*q*1.15,atk:st.atk*q*.85,spar:1},rec:Math.max(1,st.pow||1),onEnd(win){const v=ljResult(!!win,o);showPop(win?'論劍勝出':'論劍落敗',`對手 ${o.n}\n論劍分 ${v>0?'+':''}${v}（目前 ${P.lj.pt}）\n威望 +${win?3:1}`);setTimeout(()=>{try{openPg('lj')}catch(e){}},500)}})})}
+function ljFive(){ljNorm();const R=[];const my=stats().pow||1;for(let i=0;i<5;i++){if(!ljUse())break;const o=ljOpp(),p=1/(1+Math.pow(o.pw/my,4)),win=Math.random()<p;R.push(`${win?'勝':'敗'}　${o.n}　${(v=>v>0?'+'+v:v)(ljResult(win,o))}`)}if(R.length){showPop('挑戰五次',R.join('\n')+`\n\n目前論劍分 ${P.lj.pt}`);renderPg()}}
+function ljVs(o,go){const v=EL('div','ljVs');const L=EL('div','ljVa'),R=EL('div','ljVa r');const pt=(s,g)=>{const e=EL('span','pt');e.style.cssText=`background-image:url(art/hp${s|0}.webp);background-size:200% 100%;background-position:${g?'100%':'0%'} 100%`;return e};
+ L.append(pt(me.s,me.g),EL('b',null,me.n),EL('small',null,fmtN(stats().pow)));R.append(pt(o.s,o.g),EL('b',null,o.n),EL('small',null,fmtN(o.pw)));v.append(L,EL('em',null,'對決'),R);document.body.append(v);sfx('gong');setTimeout(()=>{v.classList.add('off');setTimeout(()=>{v.remove();go()},350)},1500)}
+/* 切磋也算進論劍場次 */
+{const o=batStart;batStart=function(c){if(c&&c.duel&&c.duel.spar&&!c.lj&&!c.zx){const e=c.onEnd;c.onEnd=function(win){try{ljNorm();P.lj.n++;if(win){P.lj.pt+=8;P.lj.win++}gwAdd(win?2:1);dirty=true}catch(_){}return e&&e.apply(this,arguments)}}return o.apply(this,arguments)}}
+PG.lj={t:'論劍天梯',help:'論劍天梯：每週一 05:00 開新賽季。和實力相近的道友論劍，勝場加分、敗場扣分，依積分分成靈玉、玄晶、紫金、天罡、至尊（各三段）與論劍仙。每天免費挑戰 5 次，可用仙玉加購 5 次。本季打滿 5、10、15、20、25 場各有獎勵；賽季結束依段位發獎，下一季積分減半重新起跑。切磋也算論劍場次。每週日 20:00 論劍決賽（天驕週賽）。',r(p){ljNorm();const L=P.lj,T=ljTier(L.pt);const box=EL('div','ljBox');p.append(box);
+ const left=Math.max(0,7-((wrTw().getUTCDay()+6)%7)-1);box.append(EL('div','ljTime',left>0?`本季剩餘：${left} 天 · 下週一 05:00 換季`:'本季最後一天 · 明早 05:00 換季'));
+ const side=EL('div','ljSide');for(const[t,ic,f]of[['排行榜','feat2_5',()=>ljSheet('board')],['段位總覽','feat1_3',()=>ljSheet('tiers')],['名人堂','feat2_7',()=>openPg('zx','sx')]]){const b=EL('button'),i=EL('i');i.style.backgroundImage=`url(art/ui/${ic}.webp)`;b.append(i,EL('b',null,t));b.onclick=f;side.append(b)}box.append(side);
+ const em=EL('div','ljEm');em.style.setProperty('--tc',T.c);em.append(EL('i'),EL('b',null,LJT[T.i][0]));box.append(em);
+ const segs=EL('div','ljSeg');for(let k=1;k<=3;k++)segs.append(EL('i',T.i===LJT.length-1||k<=T.seg?'on':''));box.append(segs,EL('div','ljTn',T.n));
+ const bar=EL('div','ljBar'),fl=EL('i');fl.style.width=(T.p*100)+'%';bar.append(fl);const nx=T.i===LJT.length-1?null:LJT[T.i][1]+T.seg*100;box.append(bar,EL('div','ljPt',nx?`${L.pt} / ${nx}`:`${L.pt} 分`));
+ const rw=EL('div','ljRw');rw.append(EL('b',null,'場次獎勵'));const row=EL('div','ljRr');for(const[n,r]of LJM){const it=EL('div','ljRi'+(L.rw[n]?' got':L.n>=n?' can':''));it.append(EL('i','gIc ga-m_'+r.m[0][0]),EL('span',null,String(n)));if(L.n>=n&&!L.rw[n])it.onclick=()=>{L.rw[n]=1;xjAdd('y',r.y,'論劍場次獎勵');for(const[k,v]of r.m)xjAdd(k,v,'論劍場次獎勵');dirty=true;sfx('loot');toast(`仙玉 +${r.y}、${r.m.map(([k,v])=>gdX(k)+' ×'+v).join('、')}`);renderPg()};row.append(it)}rw.append(row,EL('small',null,`本季已論劍 ${L.n} 場 · 勝 ${L.win} 場`));box.append(rw);
+ if(P.ljR){const R=P.ljR,s=LJS[R.t];const c=EL('div','gdCard gdRow');c.append(EL('div','gdRowT'));c.firstChild.append(EL('b',null,`上季段位：${LJT[R.t][0]}（${R.pt} 分）`),EL('small',null,`仙玉 +${s[0]}、威望 +${s[1]}${R.t>=2?'、突破丹 ×1':''}`));c.append(gdBtn('領取',()=>{xjAdd('y',s[0],'論劍賽季獎勵');gwAdd(s[1]);if(R.t>=2)pillGain(1);P.ljR=null;dirty=true;sfx('gong');renderPg()}));box.append(c)}
+ box.append(EL('div','ljLeft',`今日免費挑戰 ${L.f}/5${L.f<=0?` · 已加購 ${L.b}/5（每次 50 仙玉）`:''}`));const bt=EL('div','ljBt');bt.append(gdBtn('尋找對手',ljFight,false,'ljB1'),gdBtn('挑戰五次',ljFive,false,'ljB2'));box.append(bt)}};
+function ljSheet(k){const o=EL('div','gdSheet'),bx=EL('div','chbox full');o.append(EL('div','rl',k==='board'?'論劍排行榜（本季）':'段位總覽'),bx);
+ if(k==='board'){ljBoard().slice(0,30).forEach((x,i)=>{const r=EL('div','gdRk'+(x.me?' me':''));r.append(EL('em',null,String(i+1)),EL('b',null,x.n),EL('span',null,ljTier(x.pt).n.replace(/ · .*/,'')+' '+x.pt));bx.append(r)});const mi=ljBoard().findIndex(x=>x.me);bx.append(EL('div','sm',`我的排名：第 ${mi+1} 名`))}
+ else LJT.forEach((t,i)=>{const r=EL('div','gdRow gdCard');const e=EL('i','ljMini');e.style.background=t[2];r.append(e,EL('div','gdRowT'));r.lastChild.append(EL('b',null,t[0]),EL('small',null,`${t[1]} 分起${i<LJT.length-1?' · 分一、二、三段':''} · 賽季獎勵 仙玉 ${LJS[i][0]}、威望 ${LJS[i][1]}${i>=2?'、突破丹 ×1':''}`));bx.append(r)});
+ o.append(gdBtn('關閉',()=>o.remove()));document.body.append(o)}
+/* ---------- 境界試煉（每大境界 3 隻首領） ---------- */
+const JTB=[['山魈','赤眼狼王','青鱗蟒'],['鬼面蛛','鐵背熊妖','碧水蛟'],['熔岩巨猿','九尾妖狐','玄冰巨蜥'],['噬魂老祖','血魔將','陰煞屍王'],['天狼妖帝','焚天鳳','萬毒魔君'],['虛空吞獸','星骸巨人','魔淵之眼'],['混沌魔神','劍冢守將','雷澤古龍'],['太古魔猿','九幽冥后','天外邪魔'],['雷劫化身','心魔幻主','劫火天尊'],['墮仙','仙庭叛將','天河巨鯨'],['金烏','玄武','白虎'],['太乙魔影','時之守望','星河主宰'],['大羅殘念','天道傀儡','鴻蒙巨獸'],['道祖心魔','玄淵投影','天外天守門人']];
+const JTM=[['d1','d2','zt'],['d3','d4','qm'],['d5','zt','qm'],['zf','d1','qp'],['zf','cx','qp'],['cx','tg','xmj'],['tg','xmj','lj'],['tg','lj','dgj'],['lj','dgj','tds'],['tds','dgj','xmj'],['tds','xmj','dgj'],['dgj','tds','lj'],['tds','dgj','xmj'],['dgj','tds','xmj']];
+const jtBig=()=>Math.floor((P.r|0)/4);
+function jtCount(){P.jt=P.jt&&typeof P.jt==='object'?P.jt:{};let c=0,t=0;for(let b=0;b<=Math.min(jtBig(),JTB.length-1);b++)for(let k=0;k<3;k++){t++;if(P.jt[b+'_'+k])c++}return[c,t]}
+function jtCan(){const b=Math.min(jtBig(),JTB.length-1);P.jt=P.jt||{};for(let k=0;k<3;k++)if(!P.jt[b+'_'+k])return true;return false}
+PG.jt={t:'境界試煉',help:'每個大境界有 3 隻試煉首領，到了那個境界就會開放。第一次擊敗給該境界養成需要的材料和仙玉，打過會標示「已完成」。材料秘境（每日掃蕩）在最下方。',r(p){P.jt=P.jt&&typeof P.jt==='object'?P.jt:{};const big=jtBig(),box=EL('div','jtBox');p.append(box);const[c,t]=jtCount();box.append(EL('div','gdTot',`已完成 ${c}/${t} · 每隻首次擊敗：該境界材料 ×3、仙玉 +${30}×境界`));
+ for(let b=Math.min(JTB.length-1,big+1);b>=0;b--){const sec=EL('div','jtSec'+(b>big?' lk':''));sec.append(EL('div','jtH',`${REALMS[b]}期試煉${b>big?'（未開放）':''}`));const row=EL('div','jtRow');
+  for(let k=0;k<3;k++){const id=b+'_'+k,done=!!P.jt[id],c=EL('div','jtB'+(done?' done':''));const pt=EL('i');pt.style.filter=`hue-rotate(${(b*47+k*90)%360}deg)`;c.append(pt,EL('b',null,JTB[b][k]),EL('small',null,done?'（已完成）':b>big?'未開放':`首通：${gdX(JTM[b][k])} ×3`));
+   if(!done&&b<=big)c.onclick=()=>jtFight(b,k);row.append(c)}sec.append(row);box.append(sec)}
+ const mj=gdBtn('材料秘境（每日掃蕩）',()=>openPg('act'),false,'wide');box.append(mj)}};
+function jtFight(b,k){if(trib||HU)return;const lv=Math.min(MAXR,b*4+1+k),nm=JTB[b][k];closePg();
+ batStart({i:(b+k)%6,name:`${REALMS[b]}試煉 · ${nm}`,need:6+k*2,boss:1,bn:nm,lv,blv:lv+1,time:90,rec:basePow(lv+1)*(1+k*.08),onEnd(win){if(!win){showPop('試煉失敗',`${nm} 仍在等你。提升戰力後再來。`);return}P.jt[b+'_'+k]=Date.now();const m=JTM[b][k],y=30*(b+1);xjAdd(m,3,'境界試煉首通');xjAdd('y',y,'境界試煉首通');dirty=true;sfx('gong');showPop(`${REALMS[b]}試煉 · 通關`,`擊敗 ${nm}\n${gdX(m)} ×3、仙玉 +${y}`);setTimeout(()=>{try{openPg('jt')}catch(e){}},500)}})}
+/* ---------- 仙盟官階（威望晉升） ---------- */
+const GWN=['仙兵','仙衛','仙尉','仙校','仙將','真君','天君','帝君'],GWR=[['無品',0,0]];GWN.forEach((n,i)=>['三階','二階','一階'].forEach((s,j)=>{const k=GWR.length;GWR.push([s+n,Math.round(30*Math.pow(k,1.6)),Math.floor((k-1)/3)])}));
+function gwNorm(){if(!P)return;if(!P.gw||typeof P.gw!=='object')P.gw={v:0,r:0};P.gw.r=Math.max(0,Math.min(GWR.length-1,P.gw.r|0));P.gw.v=Math.max(0,P.gw.v|0)}
+function gwAdd(n){gwNorm();P.gw.v+=Math.max(0,Math.round(n));dirty=true}
+const gwCan=()=>{gwNorm();const n=GWR[P.gw.r+1];return!!n&&P.gw.v>=n[1]&&jtBig()>=n[2]};
+setInterval(()=>{try{if(!P||!P.war)return;if(!P.gwT||P.gwT.d!==today())P.gwT={d:today(),p:P.war.d===today()?P.war.pts|0:0};const cur=P.war.d===today()?P.war.pts|0:0,dl=cur-P.gwT.p;if(dl>0){gwAdd(dl);P.gwT.p=cur}}catch(e){}},5000);
+PG.gw={t:'仙盟官階',help:'仙盟官階：陣營戰的戰功（1 戰功 = 1 威望）、論劍勝場、論劍賽季獎勵都會累積威望。威望與境界達標就能晉升，每次晉升有獎勵；每升到新的官名（例如仙衛→仙尉）另送突破丹。官階會顯示在陣營戰與論劍名牌。',r(p){gwNorm();const G=P.gw,sel=Math.max(1,Math.min(GWR.length-1,pgTab==null||pgTab===''||isNaN(+pgTab)?G.r+1:+pgTab)),wrap=EL('div','gwWrap');p.append(wrap);
+ const L=EL('div','gwList');for(let i=GWR.length-1;i>=1;i--){const b=EL('button','gwI'+(i<=G.r?' got':'')+(i===sel?' on':''));const e=EL('i');e.style.filter=`hue-rotate(${Math.floor((i-1)/3)*40}deg)`;b.append(e,EL('b',null,GWR[i][0]));b.onclick=()=>{pgTab=String(i);renderPg()};L.append(b)}wrap.append(L);
+ const D=EL('div','gwD'),R=GWR[sel];const em=EL('div','gwEm');em.style.filter=`hue-rotate(${Math.floor((sel-1)/3)*40}deg)`;D.append(EL('div','gwHd'));D.lastChild.append(em,EL('div'));D.lastChild.lastChild.append(EL('b',null,R[0]),EL('small',null,sel<=G.r?'已達成':`目前：${GWR[G.r][0]}`));
+ const rw=gwRw(sel);D.append(EL('h4',null,'晉升獎勵'));const rr=EL('div','gwRw');for(const[k,v]of rw.m){const s=EL('span');s.append(EL('i','gIc ga-m_'+k),EL('em',null,'×'+v));rr.append(s)}const y=EL('span');y.append(EL('b',null,'仙玉'),EL('em',null,'×'+rw.y));rr.append(y);if(rw.pill){const s=EL('span');s.append(EL('b',null,'突破丹'),EL('em',null,'×1'));rr.append(s)}D.append(rr);
+ D.append(EL('h4',null,'晉升條件'));const c1=EL('div','gwC'+(G.v>=R[1]?' ok':''));c1.append(EL('span',null,`累積威望 ${fmtN(G.v)} / ${fmtN(R[1])}`),gdBtn('前往',()=>openSp('soc','war')));const c2=EL('div','gwC'+(jtBig()>=R[2]?' ok':''));c2.append(EL('span',null,`達到${REALMS[Math.min(REALMS.length-1,R[2])]}期（${jtBig()>=R[2]?1:0}/1）`),gdBtn('前往',()=>openPg('cult')));D.append(c1,c2);
+ D.append(EL('div','sm','威望來源：陣營戰戰功 1:1、論劍勝 +3／敗 +1、切磋 +1～2、論劍賽季獎勵。'));
+ const can=sel===G.r+1&&gwCan();D.append(gdBtn(sel<=G.r?'已晉升':'晉升',()=>{if(!gwCan())return;G.r++;const r=gwRw(G.r);xjAdd('y',r.y,'仙盟晉升');for(const[k,v]of r.m)xjAdd(k,v,'仙盟晉升');if(r.pill)pillGain(1);dirty=true;sfx('gong');showPop('仙盟晉升',`晉升為「${GWR[G.r][0]}」！`);try{yuPost(`${me.n}晉升仙盟「${GWR[G.r][0]}」。`,'gw')}catch(e){}pgTab=String(Math.min(GWR.length-1,G.r+1));renderPg()},!can,'wide gold'));wrap.append(D)}};
+function gwRw(i){const t=Math.floor((i-1)/3);return{y:50+20*i,m:[[['tg','zf','cx','qm'][i%4],1+t],['d'+(1+i%5),1+Math.floor(t/2)]],pill:(i-1)%3===0&&i>1}}
+/* ---------- 名人堂：升仙殿最上方 ---------- */
+{const o=zxRender;zxRender=function(box,t,I){if(t==='sx'){try{wrHof(box)}catch(e){console.warn(e)}}return o.apply(this,arguments)}}
+function wrHof(box){const h=EL('div','hof');h.append(EL('h4',null,'名人堂'));const tb=EL('div','gdTabs'),k=window.hofK||'lj';for(const[v,n]of[['lj','論劍本季'],['pw','戰力榜']]){const b=EL('button',v===k?'on':'',n);b.onclick=()=>{window.hofK=v;renderPg()};tb.append(b)}h.append(tb);
+ let L;if(k==='lj')L=ljBoard().slice(0,3).map(x=>[x,`${ljTier(x.pt).n.replace(/ · .*/,'')} · ${x.pt}`]);else{const A=ljBots().map(x=>({n:x.n,s:x.s,g:x.g,pw:x.pw}));A.push({n:me.n,s:me.s,g:me.g|0,pw:stats().pow|0});L=A.sort((a,b)=>b.pw-a.pw).slice(0,3).map(x=>[x,'戰力 '+fmtN(x.pw)])}
+ const pd=EL('div','hofP');[1,0,2].forEach(i=>{const it=L[i];if(!it)return;const[x,sub]=it,c=EL('div','hofC r'+i);const pt=EL('span','pt');pt.style.cssText=`background-image:url(art/hp${x.s|0}.webp);background-size:200% 100%;background-position:${x.g?'100%':'0%'} 100%`;c.append(pt,EL('em',null,['魁首','榜眼','探花'][i]),EL('b',null,x.n),EL('small',null,sub),EL('i','hofSt'));pd.append(c)});h.append(pd);box.prepend(h)}
+/* ---------- 任務導引 ---------- */
+try{Object.assign(TGT,{act:['war','境界試煉'],jt:['war','境界試煉'],lj:['war','論劍天梯'],gw:['war','仙盟官階'],})}catch(e){}
+
 window.dtXfTab=function(p,E){const b=E('button','gbtn wide','五象心法（30 本）›');b.style.margin='6px 0 10px';b.onclick=()=>{$('gp').classList.remove('on');openPg('xjg','book')};p.append(b);lgUI(p,E)};
 
 /* ---------- V1.40 問題反饋（只有站長看得到）、活動與比賽指引 ---------- */
@@ -6018,7 +6113,7 @@ const boot=()=>{new MutationObserver(()=>requestAnimationFrame(run)).observe(doc
 .gIc.ga-c0,.gIc.ga-c1,.gIc.ga-c2,.gIc.ga-c3,.gIc.ga-c4,.gIc.ga-c5,.gIc.ga-c6,.gIc.ga-c7,.gIc.ga-c8,.gIc.ga-w0,.gIc.ga-w1,.gIc.ga-w2,.gIc.ga-w3,.gIc.ga-w4,.gIc.ga-w5,.gIc.ga-w6,.gIc.ga-w7,.gIc.ga-e0,.gIc.ga-e1,.gIc.ga-e2,.gIc.ga-e3,.u2i.ga-e0,.u2i.ga-e1,.u2i.ga-e2,.u2i.ga-e3,.u2i.ga-w5{background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;background-color:transparent!important;box-shadow:none!important;border-radius:0!important}
 .ltSc.ga-lt_bg,.xwSc.ga-xw_bg{background-size:cover!important;background-position:center!important}
 .ltSc.ga-lt_bg .ltP{background:rgba(30,20,8,.42)}.ltSc.ga-lt_bg .ltP:not(.var){border-color:rgba(255,230,160,.55)}.xwSc.ga-xw_bg .xwB{background:rgba(14,10,36,.45)}
-</style><div id="verTag" style="position:fixed;right:6px;top:2px;z-index:99999;font:600 10px/1 sans-serif;color:#e8d9a8;opacity:.75;text-shadow:0 0 3px #000;pointer-events:none">無夜仙城 V1.60</div><style>
+</style><div id="verTag" style="position:fixed;right:6px;top:2px;z-index:99999;font:600 10px/1 sans-serif;color:#e8d9a8;opacity:.75;text-shadow:0 0 3px #000;pointer-events:none">無夜仙城 V1.61</div><style>
 /* ===== V1.14 介面比照問劍長生 ===== */
 @font-face{font-family:"XianBrushW";src:url(font/brush.woff) format("woff");font-display:swap}
 body.wq .hud,body.wq .cur,body.wq .xjH{display:none!important}
@@ -6694,6 +6789,47 @@ html body .tg.y{background:linear-gradient(#ffe08a,#c98a22)!important;border-rad
 html body .gdZz button.gbtn{font-size:11px!important;padding:0 10px!important;min-height:0!important;height:24px!important;line-height:22px!important;width:auto!important;margin:0!important;flex:none!important}
 .gdZb{flex:none;height:24px;padding:0 10px;border-radius:999px;border:1px solid #e8c06a;background:linear-gradient(#f3d58a,#b8862e);color:#2a1702;font:800 11px "Noto Serif TC",serif;white-space:nowrap}.gdZb:disabled{filter:grayscale(1) brightness(.7)}
 .gsNoC{margin-left:44px}
+/* V1.61 征戰頁 */
+.wrW{background-image:url(art/bt_war.webp)!important}
+.wrRail{position:absolute;right:6px;top:292px;z-index:6;display:flex;flex-direction:column;gap:4px;padding:6px 4px;border-radius:14px;background:rgba(10,14,30,.55);border:1px solid rgba(232,195,117,.35)}
+.wrR{width:62px;background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.wrR i{width:38px;height:38px;border-radius:50%;background-color:rgba(8,16,30,.8);background-size:78%;background-position:center;background-repeat:no-repeat;border:1.5px solid #8a7a5a}
+.wrR.on i{border-color:#ffd36b;box-shadow:0 0 10px rgba(255,210,100,.8);animation:gdTp 1.6s infinite}
+.wrR b{margin-top:-3px;color:#f3e3b8;font:800 11px "Noto Serif TC",serif;text-shadow:0 1px 2px #000;white-space:nowrap}
+.wrR small{color:#c9bb94;font:600 9.5px "Noto Serif TC",serif;white-space:nowrap;text-shadow:0 1px 2px #000}.wrR.on small{color:#9fe8a8}
+/* 論劍 */
+#pg[data-cur="lj"] #pgB,#pg[data-cur="lj"] .pgBody{background:radial-gradient(ellipse at 50% 30%,rgba(90,60,20,.4),transparent 60%),linear-gradient(#2a1d10,#120c08)}
+.ljBox{position:relative;display:flex;flex-direction:column;align-items:center;padding:6px 0 20px}
+.ljTime{align-self:flex-start;color:#e6d3a6;font:600 12px "Noto Serif TC",serif}
+.ljSide{position:absolute;right:0;top:20px;display:flex;flex-direction:column;gap:10px}.ljSide button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}.ljSide i{width:36px;height:36px;background-size:contain;background-repeat:no-repeat;background-position:center}.ljSide b{color:#f3e3b8;font:700 11px "Noto Serif TC",serif}
+.ljEm{position:relative;margin-top:14px;width:190px;height:190px;display:grid;place-items:center}
+.ljEm i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--tc) 55%,transparent),transparent 68%),url(art/ui/faction_1.webp) center/62% no-repeat;filter:drop-shadow(0 0 18px var(--tc))}
+.ljEm b{position:relative;margin-top:150px;color:#fff6d8;font:900 20px "Noto Serif TC",serif;text-shadow:0 2px 6px #000}
+.ljSeg{display:flex;gap:8px;margin:6px 0 2px}.ljSeg i{width:14px;height:14px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#3a3024;border:1px solid #8a7a5a}.ljSeg i.on{background:#ffd36b;box-shadow:0 0 8px #ffd36b}
+.ljTn{color:#ffe9b0;font:800 15px "Noto Serif TC",serif}.ljBar{width:72%;height:10px;margin-top:6px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden}.ljBar i{display:block;height:100%;background:linear-gradient(90deg,#d9a23a,#ffe08a)}.ljPt{color:#e6d3a6;font:700 12px sans-serif;margin-top:3px}
+.ljRw{width:100%;margin-top:14px;padding:10px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid rgba(232,195,117,.35);display:flex;flex-direction:column;align-items:center;gap:6px}.ljRw>b{color:#ffe9b0;font:800 14px "Noto Serif TC",serif}.ljRw small{color:#cdbf98;font:600 12px "Noto Serif TC",serif}
+.ljRr{display:flex;gap:10px}.ljRi{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px}.ljRi .gIc{width:46px;height:46px}.ljRi span{color:#e6d3a6;font:700 11px sans-serif}.ljRi.got::after{content:"✓";position:absolute;top:6px;left:0;right:0;text-align:center;color:#7fffa0;font:900 26px sans-serif;text-shadow:0 0 6px #000}.ljRi.can .gIc{box-shadow:0 0 12px #ffd36b;animation:gdTp 1.4s infinite;cursor:pointer}
+.ljLeft{margin-top:12px;color:#e6d3a6;font:600 12px "Noto Serif TC",serif}.ljBt{display:flex;gap:12px;margin-top:8px;width:100%}.ljBt .gbtn{flex:1}
+.ljVs{position:fixed;inset:0;z-index:960;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;background:rgba(6,6,14,.86);transition:opacity .35s}.ljVs.off{opacity:0}
+.ljVa{display:flex;flex-direction:column;align-items:center}.ljVa .pt{width:170px;height:200px;background-repeat:no-repeat}.ljVa b{color:#fff;font:900 18px "Noto Serif TC",serif}.ljVa small{color:#ffd36b;font:700 13px sans-serif}.ljVs>em{font-style:normal;color:#ffe08a;font:900 44px "Ma Shan Zheng","Noto Serif TC",serif;text-shadow:0 0 16px #ff8a3a}
+.ljMini{flex:none;width:30px;height:30px;border-radius:50%;box-shadow:0 0 8px currentColor}.gdRk.me{background:rgba(255,210,100,.18)}
+/* 境界試煉 */
+.jtSec{margin-bottom:12px;padding:8px 4px;border-radius:12px;background:rgba(255,255,255,.04)}.jtSec.lk{opacity:.45}.jtH{text-align:center;color:#ffe3a0;font:800 14px "Noto Serif TC",serif;margin-bottom:6px;letter-spacing:2px}
+.jtRow{display:flex;justify-content:space-around}.jtB{width:31%;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.jtB i{width:70px;height:70px;border-radius:50%;background:url(art/ui/feat1_11.webp) center/72% no-repeat,radial-gradient(circle,#3a2a5a,#120c22);border:2px solid #c9a05a;box-shadow:0 0 10px rgba(0,0,0,.6)}
+.jtB b{color:#f3e3b8;font:800 13px "Noto Serif TC",serif}.jtB small{color:#cdbf98;font:600 11px "Noto Serif TC",serif;text-align:center}.jtB.done{cursor:default}.jtB.done i{filter:grayscale(.6)!important;opacity:.75}.jtB.done small{color:#8fe0a0}
+/* 官階 */
+.gwWrap{display:flex;gap:10px;min-height:60vh}.gwList{flex:none;width:86px;max-height:68vh;overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding-right:4px;scrollbar-width:none}
+.gwI{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px;border-radius:10px;border:1px solid transparent;background:rgba(255,255,255,.04)}.gwI i{width:34px;height:34px;border-radius:50%;background:url(art/ui/feat2_5.webp) center/80% no-repeat,radial-gradient(circle,#4a3a20,#1a1208);opacity:.55}.gwI.got i{opacity:1}.gwI b{color:#cdbf98;font:700 11px "Noto Serif TC",serif}.gwI.on{border-color:#e8c06a;background:rgba(232,192,106,.15)}.gwI.on b{color:#ffe9b0}
+.gwD{flex:1;display:flex;flex-direction:column;gap:6px}.gwHd{display:flex;align-items:center;gap:10px}.gwEm{width:70px;height:70px;border-radius:50%;background:url(art/ui/feat2_5.webp) center/80% no-repeat,radial-gradient(circle,#6a4a18,#1a1208);border:2px solid #e8c06a;box-shadow:0 0 14px rgba(255,200,90,.5)}
+.gwHd b{display:block;color:#ffe9b0;font:900 20px "Noto Serif TC",serif}.gwHd small{color:#cdbf98;font:600 12px "Noto Serif TC",serif}
+.gwRw{display:flex;flex-wrap:wrap;gap:8px}.gwRw span{display:flex;flex-direction:column;align-items:center;padding:4px 6px;border-radius:8px;background:rgba(255,255,255,.06)}.gwRw .gIc{width:40px;height:40px}.gwRw b{color:#ffe9b0;font:800 12px "Noto Serif TC",serif;padding:10px 2px}.gwRw em{font-style:normal;color:#e6d3a6;font:700 11px sans-serif}
+.gwC{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.05)}.gwC span{color:#e6d3a6;font:600 12.5px "Noto Serif TC",serif}.gwC.ok span{color:#8fe0a0}.gwC .gbtn{font-size:12px;padding:4px 10px;min-height:0}
+/* 名人堂 */
+.hof{margin-bottom:14px}.hofP{display:flex;justify-content:center;align-items:flex-end;gap:6px;padding:10px 0 0}
+.hofC{position:relative;width:31%;display:flex;flex-direction:column;align-items:center}.hofC .pt{width:100%;aspect-ratio:3/4;background-repeat:no-repeat;filter:drop-shadow(0 0 10px rgba(255,220,140,.5))}.hofC.r0 .pt{transform:scale(1.12);transform-origin:bottom}
+.hofC em{font-style:normal;margin-top:2px;padding:1px 10px;border-radius:999px;background:linear-gradient(#f3d58a,#b8862e);color:#2a1702;font:900 12px "Noto Serif TC",serif}.hofC b{color:#fff3cc;font:800 13px "Noto Serif TC",serif;text-align:center}.hofC small{color:#e6d3a6;font:600 11px "Noto Serif TC",serif}
+.hofSt{display:block;width:100%;height:12px;margin-top:4px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,220,140,.6),transparent 70%)}.hofC.r0 .hofSt{height:18px}
 </style><style id="v142css">
 html body .wqa-h_daily{background:url(art/w23_b_war.webp) 71.4286% 0%/800% 100% no-repeat!important;border-radius:0!important}
 
