@@ -1958,5 +1958,16 @@ function campBig(u){if(u.camp==null){const b=u.band|0;let L=CBIG[b];if(!L){L=CBI
 /* 視野：遠處起霧、遠處場景物件不畫 */
 function viewInit(){try{if(VB||BIG)scene.fog.density=Math.max(scene.fog.density,.0024)}catch(e){}}
 setInterval(()=>{try{if(!ME||!(VB||BIG))return;const x=ME.pos.x,z=ME.pos.z;for(const b of BLD){const v=Math.hypot(b.x-x,b.z-z)<900;if(b.s.visible!==v)b.s.visible=v}}catch(e){}},500);
+
+/* V1.80 副本：任務掃蕩／離線掛機 */
+(function(){const st=document.createElement('style');st.textContent='#qB{display:flex;gap:6px;margin-top:6px;pointer-events:auto}#qB button{flex:none;padding:5px 10px;border-radius:14px;border:1px solid #f3d27a;background:linear-gradient(180deg,#6b3f12,#3a1f08);color:#ffe9b0;font:900 12px/1.1 sans-serif;text-shadow:0 1px 2px #000;box-shadow:0 2px 6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,230,160,.35)}#qB button.afk{background:linear-gradient(180deg,#1f4f6e,#0d2838);border-color:#8fd4ff;color:#dff4ff}#qB button.cf{background:linear-gradient(180deg,#b3261e,#6a0f0a);border-color:#ffd0c8;color:#fff}';document.head.append(st)})();
+function qbOk(H){return H&&!H.wild&&!H.duel&&!H.fw&&EMB}
+function qbUI(H){const p=$('#qP');if(!p)return;let b=$('#qB');if(!qbOk(H)){if(b)b.remove();return}if(b)return;
+ b=document.createElement('div');b.id='qB';b.innerHTML='<button class="sw">任務掃蕩</button><button class="afk">離線掛機</button>';p.append(b);
+ const arm=(el,lab,fn)=>{let t=0;el.onclick=e=>{e.stopPropagation();if(OVER)return;if(!el.classList.contains('cf')){el.classList.add('cf');el.textContent='再按一次確認';clearTimeout(t);t=setTimeout(()=>{el.classList.remove('cf');el.textContent=lab},2500);return}OVER=true;fn()}};
+ ['pointerdown','touchstart'].forEach(ev=>b.addEventListener(ev,e=>e.stopPropagation()));
+ arm(b.querySelector('.sw'),'任務掃蕩',()=>post({t:'sweep'}));
+ arm(b.querySelector('.afk'),'離線掛機',()=>post({t:'afk',tl:Math.ceil(HM.tl||0)}))}
+{const _qp=qPanel;qPanel=function(H){_qp(H);try{qbUI(H)}catch(e){}}}
 </script>
 </body></html>
