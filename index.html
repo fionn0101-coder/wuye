@@ -142,7 +142,7 @@ body:has(#pg.on) .xjH,body:has(#sp.on) .xjH,body:has(#gp.on) .xjH,body:has(#dp.o
 .chHd .xaTt,.chHd .xaCw{font-size:10px;padding:0 4px;margin-right:3px;max-width:6em}.chHd .xaBd{margin-right:3px}
 .chHd b.xaNp{padding:0 6px;border-radius:8px;border:1px solid var(--q);background:rgba(10,16,30,.85)!important;text-shadow:0 1px 2px #000}
 </style>
-<script src="web.js?v=181"></script>
+<script src="web.js?v=182"></script>
 <script>
 /* V1.30：秘境、御劍獵妖、世界王卡片一打開就停在自己能打的最高那張 */
 setInterval(()=>{try{const L=[];const pg=document.getElementById('pg'),dp=document.getElementById('dp');
@@ -3095,7 +3095,7 @@ function batStart2D(cfg){if(trib||HU)return;const i=cfg.i;closePg();if(curReg!==
 function ldPar(f){const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:901;background:#0b0716 url(art/ld'+(1+Math.floor(Math.random()*4))+'.webp) center top/cover no-repeat;transition:opacity .6s';o.innerHTML='<div style="position:absolute;inset:0;background:linear-gradient(transparent 66%,rgba(5,3,14,.88))"></div><div style="position:absolute;left:0;right:0;bottom:calc(max(36px,env(safe-area-inset-bottom)) + 52px);text-align:center;font:700 30px \'Ma Shan Zheng\',\'LXGW WenKai TC\',\'Noto Serif TC\',serif;letter-spacing:.3em;color:#ffe9b0;text-shadow:0 2px 10px #000,0 0 14px rgba(255,200,90,.6)">進入戰場中</div><div style="position:absolute;left:12%;right:12%;bottom:calc(max(36px,env(safe-area-inset-bottom)) + 24px);height:8px;border-radius:6px;background:rgba(0,0,0,.55);border:1px solid rgba(232,195,117,.7);overflow:hidden"><i style="display:block;height:100%;width:4%;background:linear-gradient(90deg,#b8791a,#ffd36b,#fff3c4);transition:width .25s"></i></div>';document.body.append(o);const bar=o.querySelector('i');let gone=0;const off=()=>{if(gone)return;gone=1;removeEventListener('message',h);clearInterval(iv);o.style.opacity=0;setTimeout(()=>o.remove(),650)};const h=e=>{const m=e.data;if(!m||e.source!==f.contentWindow)return;if(m.t==='ldP')bar.style.width=Math.max(4,Math.round(m.f*100))+'%';else if(m.t==='ldDone')off()};addEventListener('message',h);const iv=setInterval(()=>{if(!f.isConnected)off()},500);setTimeout(off,25000)}
 function batStart(cfg){if(trib||HU||RF||RF3)return;const i=cfg.i;closePg();if(curReg!=='city')teleport('city');const st=stats();
  HU={cfg,i,t:0,kills:0,need:cfg.need!=null?cfg.need:20,tl:cfg.time||0,boss:0,done:0,hp:st.hp,ult:Math.min(100,ult),fts:[],vs:[],loot:{xp:0,st:0},rec:cfg.rec||basePow(SLV[i]+1)*.9,msg:'',mt:0,three:1};
- const f=document.createElement('iframe');f.src='rift3d.html?v=181';f.id='rf3';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:900;background:#0b0716';document.body.append(f);ldPar(f);
+ const f=document.createElement('iframe');f.src='rift3d.html?v=182';f.id='rf3';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:900;background:#0b0716';document.body.append(f);ldPar(f);
  RF3={f,sw:null,opt:{hunt:1},hunt:HU,ok:false,to:setTimeout(()=>{if(RF3&&!RF3.ok)rift3dFail()},12000)};smpPre();setMusic('tower')}
 function huntCfg(H){const C=H.cfg,i=H.i,lv=C.lv!=null?C.lv:Math.min(MAXR,SLV[i]),blv=C.blv!=null?C.blv:lv,k=RMK;
  return{i,need:H.need,time:H.tl,wild:C.wild?1:0,duel:C.duel||null,fw:C.fw||null,tw:C.tw?1:0,qt:C.main?(()=>{try{return '主線：'+qText()}catch(e){return ''}})():'',title:C.name||HST[i][0],nm:C.nm||HST[i][2],bn:C.bn||(C.nm?C.nm[3]:HST[i][2][3]),nhp:Math.round(MHP*Math.pow(1.35,lv)*k(lv)*1.1),nat:MATK*Math.pow(1.3,lv)*k(lv),bhp:Math.round(MHP*Math.pow(1.35,blv)*k(blv)*(C.bhp||5)),bat:MATK*Math.pow(1.3,blv)*k(blv)*(C.batk||1.5),ak:.6,lv}}
@@ -3804,7 +3804,7 @@ function ultText(g,msg,x,y,Hh,k,col,a){const cs=[...msg],n=cs.length,fs=Math.min
 /* ---------- 渡劫場景 ---------- */
 const TBS={on:0,bolts:[],rings:[],flash:0,shake:0,t:0,last:0,bg:null,rain:[]};{const im=new Image();im.onload=()=>{TBS.bg=im};im.src='art/t_peak.webp'}
 const tbCol=()=>trib&&trib.big?['#cfe8ff','#cfe8ff','#c9a8ff','#c9a8ff','#ffe08a','#ffe08a','#ff7a7a'][Math.min(6,Math.floor(P.r/4))]:'#ff9ac0';
-function tb3Open(){if(TBS.f)return;TBS.three=0;const f=document.createElement('iframe');f.src='rift3d.html?v=181';f.id='rf3t';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:14;pointer-events:none;background:#04050c';document.body.append(f);TBS.f=f;TBS.to=setTimeout(()=>{if(!TBS.three)tb3Close()},12000)}
+function tb3Open(){if(TBS.f)return;TBS.three=0;const f=document.createElement('iframe');f.src='rift3d.html?v=182';f.id='rf3t';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:14;pointer-events:none;background:#04050c';document.body.append(f);TBS.f=f;TBS.to=setTimeout(()=>{if(!TBS.three)tb3Close()},12000)}
 function tb3Close(){clearTimeout(TBS.to);if(TBS.f){TBS.f.remove();TBS.f=null}TBS.three=0;$('tbPg').style.background=''}
 function tb3Res(ok){if(TBS.three&&TBS.f)TBS.f.contentWindow.postMessage({t:'res',ok:ok?1:0},'*')}
 addEventListener('message',e=>{const m=e.data;if(!TBS.f||!m||e.source!==TBS.f.contentWindow)return;if(m.t==='ready'){const st=stats();TBS.f.contentWindow.postMessage({t:'init',cfg:{trib:1,s:me.s,g:me.g,r:Math.min(6,Math.floor(P.r/4)),name:'你',hp:st.hp,atk:1,crit:0,cm:150,dt:0,ty:[0,0,0,0],tu:0,rl:null,sm:0,war:null}},'*');setTimeout(()=>{if(TBS.f){TBS.three=1;$('tbPg').style.background='transparent'}},1200)}else if(m.t==='nogl')tb3Close()});
@@ -3958,7 +3958,7 @@ function ycUI(p,E){const Y=ycNorm(),big=Math.floor(P.r/4),done=()=>{dirty=true;u
 
 /* ---------- 天道裂痕 3D（內嵌頁 rift3d.html，以訊息往來） ---------- */
 let RF3=null;const riftStart0=sw=>{riftStart.old=1;try{riftStart(sw)}finally{riftStart.old=0}};
-function rift3d(sw,opt){const st=stats(),f=document.createElement('iframe');f.src='rift3d.html?v=181';f.id='rf3';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:900;background:#0b0716';document.body.append(f);ldPar(f);
+function rift3d(sw,opt){const st=stats(),f=document.createElement('iframe');f.src='rift3d.html?v=182';f.id='rf3';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:900;background:#0b0716';document.body.append(f);ldPar(f);
  RF={three:1,t:0,x:0,z:0,y:60,yaw:0,hp:st.hp,ult:Math.min(100,ult),atk:0,cd:[1,2.5,4,6,8],mobs:[],bots:[],gems:[],fx:[],fts:[],zap:[],carry:{},kills:0,pk:0,xp:0,st:0,pose:0,pt:0,shake:0,idol:0,jx:0,jy:0,dir:1,resp:[],msg:'',mt:0,big:0,warn:0,pals:[],sw:sw||null};
  RF3={f,sw:sw||null,opt:opt||null,ok:false,to:setTimeout(()=>{if(RF3&&!RF3.ok)rift3dFail()},12000)};if(sw)RF3.cw=setInterval(()=>smp('sfx_w_crowd',.22),2100);smpPre();setMusic(sw?'sw':'rift')}
 function rift3dClose(){if(RF3){clearTimeout(RF3.to);clearInterval(RF3.cw);RF3.f.remove();RF3=null}}
@@ -5791,11 +5791,65 @@ function agFill(){const pn=document.getElementById('agP');if(!pn||!agOpen)return
 function agTick(){const w=agBuild(),trk=document.getElementById('trk');let show=false;
  try{show=!!(P&&shOn&&trk&&trk.getBoundingClientRect().width>0&&getComputedStyle(trk).display!=='none'&&!document.getElementById('pg').classList.contains('on')&&!HU&&!document.getElementById('rf3'))}catch(e){}
  w.style.display=show?'':'none';if(!show){if(agOpen)agToggle(null);return}
- const r=trk.getBoundingClientRect();w.style.left=r.left+'px';w.style.top=(r.bottom+6)+'px';w.style.width=Math.min(r.width,136)+'px';
+ const r=trk.getBoundingClientRect();w.style.left=r.left+'px';let tp=r.bottom;try{for(const a of document.querySelectorAll('#wqHub .wqAct .wqA')){const q=a.getBoundingClientRect();if(q.width>0&&q.left<r.left+150&&getComputedStyle(a).display!=='none')tp=Math.max(tp,q.bottom)}}catch(e){}w.style.top=(tp+(document.querySelector('#wqHub .xsgCd')&&P&&P.r<12?20:6))+'px';w.style.width=Math.min(Math.max(r.width,136),150)+'px';
  for(const b of w.querySelectorAll('.agB'))b.classList.toggle('dot',agPend(b.dataset.t));}
 setInterval(()=>{try{agTick()}catch(e){}},1000);
 /* 征戰頁天道裂痕：今日「參與 3 次天道裂痕」沒跑完就亮提醒 */
 wrDot=(o=>function(k){if(k==='rift'){try{xjRoll();const E=P.xe;return !xjGot(E.d,'e2')&&(E.D.rift||0)<3}catch(e){return false}}return o.apply(this,arguments)})(wrDot);
+
+/* ---------- V1.82 行事曆改每日歷練卡片版面、道年、新手指引、宗門職務頭像 ---------- */
+/* 1. 行事曆卡片：三欄卡片（同每日歷練） */
+xjCard=function(p,o){let g=p.lastElementChild;if(!g||!g.classList.contains('xjG')){g=EL('div','dcg xjG');p.append(g)}
+ const wide=!o.done&&!!(o.extra||o.autoEl);
+ const c=EL('div','dcc xjC'+(o.done?' got':'')+(o.can?' can':'')+(wide?' wide':''));
+ c.append(EL('em',null,o.when||''),EL('b',null,o.n));
+ if(o.cd!=null){const s=EL('div','xjCd');s.dataset.end=o.cd;s.dataset.pre=o.cdp||'剩';s.textContent=`${o.cdp||'剩'} ${xjCD(o.cd-Date.now())}`;c.append(s)}
+ if(o.how)c.append(EL('i','xjHow',o.how));
+ if(o.rw)c.append(EL('small',null,xjRwT(o.rw)));
+ c.append(EL('span',null,o.prog||(o.done?'完成':o.can?'可領取':'未完成')));
+ if(o.autoEl&&!o.done)c.append(o.autoEl);
+ const bx=EL('div','xjRow');if(o.extra&&!o.done)o.extra(bx);
+ if(o.done)bx.append(xjBtn('已領','bbtn',()=>{},true));
+ else{if(o.can&&o.claim)bx.append(xjBtn('領取','gbtn2',()=>{o.claim();xjRe()}));
+  if(!o.can&&o.go&&!o.autoEl)bx.append(xjBtn(o.goT||'前往','bbtn',()=>{const f=typeof tgWrap==='function'?tgWrap(o.go):o.go;f()}))}
+ if(bx.childElementCount)c.append(bx);g.append(c)};
+/* 2. 道年：30 分鐘一道年，一道年長一歲 */
+const DYMS=30*60e3,DY0=Date.UTC(2026,11,12,21);
+function dyNow(){return Math.floor((Date.now()-DY0)/DYMS)+1}
+function dyAge(){if(!P)return 16;if(!P.dyB){P.dyB=Date.now();dirty=true}return 16+Math.floor((Date.now()-P.dyB)/DYMS)}
+function dyTxt(){const l=DYMS-((Date.now()-DY0)%DYMS),m=Math.floor(l/60000),s=Math.floor(l%60000/1000);return`天道 第 ${dyNow()} 道年・道齡 ${dyAge()} 歲・下一道年 ${m}:${String(s).padStart(2,'0')}`}
+xjCalUI=(o=>function(p,t){o(p,t);const s=p.querySelector('.xjCur>span');if(s){s.classList.add('dyT');s.textContent=dyTxt()}})(xjCalUI);
+setInterval(()=>{try{document.querySelectorAll('.dyT').forEach(e=>e.textContent=dyTxt())}catch(e){}},1000);
+/* 每日歷練重置文字 */
+dailyCards=(o=>function(p,E){o(p,E);const l=p.lastElementChild;if(l&&/0 點重置/.test(l.textContent))l.textContent='每天 05:00 重置'})(dailyCards);
+/* 3. 新手指引（元嬰期前） */
+const XSG_END=12;
+const XSG_C=[['陣營戰','zy','週一至週四 20:00–20:20',()=>openSp('soc','war')],['世界王巡狩','wb','每日 12:00、20:30',()=>toDp('boss')],['靈潮獸襲','lc','週五 20:00–20:20',()=>lcBattle()],['論劍天梯','lj','每週一換季・週日天驕週賽',()=>openPg('lj')],['天道裂痕','rf','每 30 分輪替',()=>openPg('rift')],['境界試煉','jt','每大境界 3 隻妖王',()=>openPg('jt')],['宗門禁地','gj','週二、四、日',()=>{try{shSet('sect')}catch(e){}}],['升仙殿・諸仙之戰','zx','每季決戰',()=>openPg('zx','zx')]];
+const xsgTdot=k=>{try{if(k==='c')return false;return xjClaims().some(x=>x[0]===k)}catch(e){return false}};
+PG.xsg={t:'新手指引',tabs:[['d','每日','日'],['w','每週','週'],['m','每月','月'],['q','每季','季'],['c','比賽','賽']],tdot:xsgTdot,
+ help:'元嬰期以前的新手指引：每日、每週、每月、每季的活動與比賽都在這裡。按「前往」會帶你到入口；完成後回來按「領取」。突破到元嬰期後這個入口會關閉，之後改用天道曆。',
+ r(p,t){const box=EL('div','chbox full xjBox');p.append(box);
+  if(P.r<XSG_END){const n=XSG_END-P.r;box.append(EL('div','xsgEnd',`新手指引將在元嬰期關閉・還差 ${n} 個小境界`))}
+  if(t!=='c'){xjCalUI(box,t);return}
+  box.append(EL('h4',null,'比賽與限時活動'));const g=EL('div','dcg xjG');box.append(g);
+  for(const[n,ck,when,go]of XSG_C){const c=EL('div','dcc xjC');c.append(EL('em',null,''),EL('b',null,n),EL('small',null,when));try{c.append(cdEl(ck))}catch(e){c.append(EL('span',null,'—'))}
+   const b=xjBtn('前往','bbtn',()=>{const f=typeof tgWrap==='function'?tgWrap(go):go;f()});c.append(EL('div','xjRow'));c.lastChild.append(b);g.append(c)}}};
+function xsgHub(){const h=document.getElementById('wqHub');if(!h||!P)return;const b=[...h.querySelectorAll('.wqA')].find(x=>x.dataset.xsg||/^(養成|新手指引)$/.test((x.querySelector('b')||{}).textContent||''));if(!b)return;
+ if(!b.dataset.xsg){b.dataset.xsg=1;b.querySelector('b').textContent='新手指引';b.onclick=()=>openPg('xsg','d');const s=document.createElement('small');s.className='xsgCd';const dd=document.createElement('span');dd.className='xsgDot';b.append(s,dd)}
+ const off=P.r>=XSG_END,dd=b.querySelector('.xsgDot');b.style.display=off?'none':'';if(off){dd.classList.remove('dot');return}
+ b.querySelector('.xsgCd').textContent=`${XSG_END-P.r} 境後關閉`;let d=false;try{d=xjClaims().length>0}catch(e){}dd.classList.toggle('dot',d)}
+setInterval(()=>{try{xsgHub()}catch(e){}},1000);
+/* 天道曆分頁也標提醒 */
+try{if(PG.xjc&&!PG.xjc.tdot)PG.xjc.tdot=xsgTdot}catch(e){}
+/* 4. 宗門職務：放玩家頭像，沒人擔任用空頭像 */
+function gdAv(g,u,sm){if(!u||!g.mem[u]){const e=EL('div','pAv gdAv none'+(sm?' sm':''));e.append(EL('i'));return e}
+ const m=g.mem[u];let s=m.s|0,gg=0;try{if(u===myId){s=me.s;gg=me.g|0}else if(m.bot||/^bot/.test(u)){const b=botBuild().find(b=>b.id===u);if(b){s=b.s;gg=b.g|0}}else gg=rkG({u,g:m.g})}catch(e){}
+ return avEl(s,gg,'gdAv'+(sm?' sm':''))}
+gdTree=(o=>function(p,g){o(p,g);const T=p.querySelector('.gdTree:last-of-type')||p.querySelector('.gdTree');if(!T)return;
+ const el=Array.isArray(g.el)?g.el:[],hd=g.hd||{},who=[g.ld,g.vp,el[0],el[1],hd.w,hd.d];
+ const nodes=[...T.querySelectorAll('.gdTn')];nodes.forEach((n,i)=>{const a=n.querySelector('.gdTa');if(!a)return;
+  if(i<6){const v=gdAv(g,who[i]);a.replaceWith(v)}
+  else{const mt=Object.keys(g.mem).filter(u=>gdRole(g,u)[1]>=4),w=EL('div','gdAvs');if(!mt.length)w.append(gdAv(g,null));else mt.slice(0,4).forEach(u=>w.append(gdAv(g,u,1)));a.replaceWith(w)}})})(gdTree);
 
 window.dtXfTab=function(p,E){const b=E('button','gbtn wide','五象心法（30 本）›');b.style.margin='6px 0 10px';b.onclick=()=>{$('gp').classList.remove('on');openPg('xjg','book')};p.append(b);lgUI(p,E)};
 
@@ -6322,7 +6376,7 @@ html body .dtN.lz b{position:absolute!important;right:-9px;bottom:-6px;min-width
 @keyframes lzSpin2{from{transform:rotate(180deg) scale(1.04)}to{transform:rotate(-180deg) scale(1.04)}}
 @keyframes lzFlick{0%{opacity:.35;transform:scale(.98)}100%{opacity:.7;transform:scale(1.06)}}
 @keyframes lzBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
-</style><div id="verTag" style="position:fixed;right:6px;top:2px;z-index:99999;font:600 10px/1 sans-serif;color:#e8d9a8;opacity:.75;text-shadow:0 0 3px #000;pointer-events:none">無夜仙城 V1.81</div><style>
+</style><div id="verTag" style="position:fixed;right:6px;top:2px;z-index:99999;font:600 10px/1 sans-serif;color:#e8d9a8;opacity:.75;text-shadow:0 0 3px #000;pointer-events:none">無夜仙城 V1.82</div><style>
 /* ===== V1.14 介面比照問劍長生 ===== */
 @font-face{font-family:"XianBrushW";src:url(font/brush.woff) format("woff");font-display:swap}
 body.wq .hud,body.wq .cur,body.wq .xjH{display:none!important}
@@ -7103,6 +7157,31 @@ button.exHost>.exB,.gbtn>.exB,.gbtn2>.exB,.setSw>.exB{top:-9px;right:-7px}
 .agR:active{background:rgba(107,63,18,.12)}
 @keyframes agPulse{50%{box-shadow:0 0 10px rgba(255,200,80,.9)}}
 .agF{flex:none;margin:6px 8px 8px;padding:6px;border-radius:14px;border:1px solid #a8742e;background:#6b4318;color:#ffe9b0;font:700 13px sans-serif}
+.xjG{margin:6px 0 12px}
+.xjG .dcc{padding:20px 5px 7px}
+.xjG .dcc.wide{grid-column:1/-1}
+.xjG .dcc.can{box-shadow:0 0 0 2px #f2c14e,0 0 12px rgba(255,200,80,.55)}
+.xjG .dcc .xjHow{font-style:normal;font-size:10.5px;line-height:1.35;color:#5a4a2e;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.xjG .dcc.wide .xjHow{-webkit-line-clamp:4}
+.xjG .dcc .xjCd{font-size:11px;color:#a8361e;font-weight:700}
+.xjG .dcc .xjRow{display:flex;flex-direction:column;gap:4px;margin-top:auto}
+.xjG .dcc.wide .xjRow{flex-direction:row;flex-wrap:wrap;justify-content:center}
+.xjG .dcc.wide .xjRow>button{flex:1 1 40%}
+.xjG .dcc .xjRow>button{width:100%;min-height:30px;font-size:12px}
+.xjG .dcc .cdT{align-self:center}
+.xjG .dcc .xjAuto,.xjG .dcc>div:not(.xjRow):not(.xjCd){font-size:11px}
+.xsgEnd{margin:2px 0 8px;padding:6px 10px;border-radius:8px;background:rgba(255,200,90,.12);border:1px solid rgba(232,195,117,.45);color:#ffe3a0;font:700 12.5px sans-serif;text-align:center}
+.wqA .xsgCd{display:block;margin-top:1px;padding:1px 6px;border-radius:8px;background:rgba(20,10,4,.75);color:#ffd98a;font:700 10px sans-serif;white-space:nowrap}
+.gdTn .gdAv{width:54px;height:54px;border-width:2px;box-shadow:0 0 10px rgba(255,210,110,.45)}
+.gdTn.t0 .gdAv{width:64px;height:64px;border-color:#ffd56a;box-shadow:0 0 14px rgba(255,210,110,.8)}
+.gdAv.none{background:radial-gradient(circle at 50% 40%,#3a4650,#1a2228);border-color:#6a7680;box-shadow:none}
+.gdAv.none i{position:absolute;left:50%;top:22%;width:38%;height:38%;margin-left:-19%;border-radius:50%;background:#5c6872}
+.gdAv.none::after{content:"";position:absolute;left:50%;bottom:-18%;width:76%;height:52%;margin-left:-38%;border-radius:50% 50% 0 0;background:#5c6872}
+.gdAvs{display:flex;justify-content:center}
+.gdAvs .gdAv.sm{width:40px;height:40px;margin:0 -5px;border-color:#7ac08a}
+.xjG{grid-auto-flow:row dense}
+.agB{padding:0 26px 0 8px;letter-spacing:1px;font-size:14px}
+.wqA .xsgDot{position:absolute;right:2px;top:0;width:1px;height:1px;display:block}
 </style><style id="v142css">
 html body .wqa-h_daily{background:url(art/w23_b_war.webp) 71.4286% 0%/800% 100% no-repeat!important;border-radius:0!important}
 
