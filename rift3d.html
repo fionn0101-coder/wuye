@@ -1885,7 +1885,7 @@ function tele(p,r,dur,cb,col){const g=new THREE.Group(),c=col||0xff3a3a;
  ring.rotation.x=fill.rotation.x=-PI/2;ring.scale.setScalar(r);g.add(ring,fill);g.position.set(p.x,.4,p.z);let done=0;
  fx(g,dur,k=>{fill.scale.setScalar(Math.max(.01,r*k));ring.material.opacity=.5+.4*Math.abs(Math.sin(k*PI*6));if(k>=1&&!done){done=1;try{cb&&cb()}catch(e){console.warn(e)}}})}
 function boomAt(u,p,r,mul,sh,c){const q=V3(p.x,(u.by||0)+u.size*.3,p.z);aoe(u,q,r,mul);ringFx(V3(p.x,.6,p.z),c,r*1.15,.55);flash(V3(p.x,r*.3,p.z),c,r*1.6,.4);if(d2(ME,{pos:p})<r*3+200){shake=Math.max(shake,sh);if(sh>.3)hs(.08,.2)}}
-function monAtk(u,t,sp){const c=col(u),T0=u.tier,s=u.size;
+function monAtk(u,t,sp){const c=col(u),T0=u.tier,s=u.size;u.ak=sp?2:1;u.akT=T;
  if(T0==='wu'){if(!sp)return false;u.cd=2.2;pose(u,2,.5);const dx=t.pos.x-u.pos.x,dz=t.pos.z-u.pos.z,l=Math.hypot(dx,dz)||1,L=Math.min(l,s*2.2+10),x0=u.pos.x,z0=u.pos.z;
   const o=new THREE.Object3D();let hit=0;fx(o,.32,k=>{if(u.dead)return;u.pos.x=x0+dx/l*L*k;u.pos.z=z0+dz/l*L*k;if(!hit&&k>.8){hit=1;if(!t.dead&&d2(u,t)<s+12){hurt(u,t,1.4);flash(mid(t),c,t.size*1.2,.25)}}});return true}
  if(T0==='jiang'){u.cd=2;pose(u,2,.45);
@@ -2001,5 +2001,15 @@ function shipLoop(){requestAnimationFrame(shipLoop);if(!ME||!CFG||!CFG.war||!CFG
 requestAnimationFrame(shipLoop);
 window.shipDbg=()=>SHIP?JSON.stringify({hp:Math.round(SHIP.hp),mhp:Math.round(SHIP.mhp),size:Math.round(SHIP.size),x:Math.round(SHIP.pos.x),y:Math.round(SHIP.pos.y),z:Math.round(SHIP.pos.z),dead:SHIP.dead}):'none';
 window.shipDbg2=()=>{if(!SHIP)return'none';const v=new THREE.Vector3();cam.getWorldDirection(v);return JSON.stringify({me:[ME.pos.x|0,ME.pos.y|0,ME.pos.z|0],cam:[cam.position.x|0,cam.position.y|0,cam.position.z|0],dir:[+v.x.toFixed(2),+v.y.toFixed(2),+v.z.toFixed(2)],sp:[SHIP.sp.position.x|0,SHIP.sp.position.y|0,SHIP.sp.position.z|0],sc:[SHIP.sp.scale.x|0,SHIP.sp.scale.y|0],vis:SHIP.sp.visible,op:SHIP.mat.opacity,img:!!(SHIP.tex&&SHIP.tex.image)})};
+
+/* V1.85 妖獸新美術：同名妖獸換成八格動作圖（待機、走動×2、兩招起手／出手、受擊） */
+const MZB={},MZW=[];
+function mzBase(n){if(MZB[n])return MZB[n];const im=new Image(),t=new THREE.Texture(im);t.colorSpace=THREE.SRGBColorSpace||t.colorSpace;MZB[n]={t,im,ok:0,cl:[]};im.onload=()=>{MZB[n].ok=1;t.needsUpdate=true;for(const c of MZB[n].cl)c.needsUpdate=true};im.src=((CFG&&CFG.mz)||window.MONART)[n];return MZB[n]}
+function mzApply(u){const A=(CFG&&CFG.mz)||window.MONART;if(!A||u.kind!=='m'||!u.n)return;const n=String(u.n).replace(/・.*$/,'');if(!A[n])return;const B=mzBase(n),t=B.t.clone();t.repeat.set(1/8,1);if(B.ok)t.needsUpdate=true;else B.cl.push(t);
+ u.tex=t;u.mat.map=t;u.mat.needsUpdate=true;u.mz=1;u.sp.onBeforeRender=()=>{if(u.mat.map!==u.tex)return;let fr=0;
+  if(u.hit>.05)fr=7;else if(u.pt>0){const e=T-(u.akT||T),w=u.ak===2?5:3;fr=w+(e>.32?1:0)}else{const mv=Math.abs(u.pos.x-(u._px??u.pos.x))+Math.abs(u.pos.z-(u._pz??u.pos.z))>.02;fr=mv?(Math.floor(T*6+u.ph)%2?2:1):0}
+  u._px=u.pos.x;u._pz=u.pos.z;const f=u.face||1;u.tex.repeat.x=f/8;u.tex.offset.x=(f>0?fr:fr+1)/8}}
+{const _mk2=mk;mk=function(k,s,o){const u=_mk2(k,s,o);try{mzApply(u)}catch(e){console.warn('mz',e)}return u}}
+window.mzDbg=()=>JSON.stringify({art:Object.keys((CFG&&CFG.mz)||{}).length,used:U.filter(u=>u.mz).map(u=>u.n).slice(0,12)});
 </script>
 </body></html>
