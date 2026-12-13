@@ -1651,7 +1651,7 @@ u.sh.position.set(u.pos.x,.15,u.pos.z);u.sh.scale.setScalar(u.size*.28*(1-Math.m
  ORB.forEach((o,i)=>o.scale.setScalar(12+Math.sin(T*2+i)*2.5));
  if(RIFT.v)RIFT.v.material.rotation+=dt*.35;if(RIFT.m){RIFT.m.rotation.y=Math.atan2(cam.position.x,cam.position.z);RIFT.r[0].rotation.z=T*.25;RIFT.r[1].rotation.z=-T*.18;RIFT.c.material.opacity=.5+.15*Math.sin(T*1.3);
   for(const o of RIFT.d){o.a+=o.v*dt;o.m.position.set(Math.cos(o.a)*o.d,o.y+Math.sin(T*.5+o.sp)*4,Math.sin(o.a)*o.d);o.m.rotation.x+=dt*o.sp*.3;o.m.rotation.y+=dt*.2}}
- for(let i=FX.length-1;i>=0;i--){const f=FX[i];f.t+=dt;const k=Math.min(1,f.t/f.T);f.f(k);if(k>=1){scene.remove(f.o);f.o.material.dispose();FX.splice(i,1)}}
+ for(let i=FX.length-1;i>=0;i--){const f=FX[i];f.t+=dt;const k=Math.min(1,f.t/f.T);try{f.f(k)}catch(e){f.t=f.T}if(k>=1||f.t>=f.T){scene.remove(f.o);try{f.o.traverse(m=>{if(m.material&&m.material.dispose)m.material.dispose()})}catch(e){}FX.splice(i,1)}}
  vxU(dt);huntTick(dt);tribTick(dt);ren.render(scene,cam);draw(dt);hud(dt)}
 /* ---------- 疊加文字層 ---------- */
 const BR='XianBrush,"Kaiti TC","STKaiti",serif',SF='"PingFang TC","Noto Sans TC",sans-serif';
@@ -1938,5 +1938,8 @@ function monRefill(alive){const H=CFG.hunt;if(H.wild)return true;if(H.lc){if(HM.
  if(BIG){for(const u of U)if(u.kind==='m'&&!u.dead){const v=d2(ME,u)<720;u.sp.visible=v;u.sh.visible=v}}}catch(e){}},1000)}
 window.monCnt=()=>{const c={wu:0,jiang:0,wang:0,huang:0,near:0};for(const u of U)if(u.kind==='m'&&!u.dead&&u.tier){c[u.tier]++;if(d2(ME,u)<300)c.near++}return JSON.stringify(Object.assign(c,{K,q:(HM.q||[]).length,n:U.length}))};
 window.monKill=()=>{let n=0;for(const u of U)if(u.tier==='wu'&&!u.dead){u.hp=0;u.dead=.001;u.rs=1e9;n++}return n};
+window.monPerf=()=>new Promise(res=>{let n=0,mx=0,l=performance.now();const t0=l;function f(){const x=performance.now();mx=Math.max(mx,x-l);l=x;n++;if(x-t0<3000)requestAnimationFrame(f);else res(JSON.stringify({fps:Math.round(n/3),maxms:Math.round(mx),U:U.length,FX:FX.length,VX:typeof VX!=='undefined'?VX.length:-1,NUM:NUM.length}))}requestAnimationFrame(f)});
+window.__errs=[];addEventListener('error',e=>{try{window.__errs.push(String(e.message).slice(0,160)+' @'+(e.lineno||''))}catch(x){}});
+window.monErr=()=>JSON.stringify([...new Set(window.__errs)].slice(0,8));
 </script>
 </body></html>
