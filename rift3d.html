@@ -1920,26 +1920,43 @@ const STY={forest:{bt:1,g:[1,1,1],s:1,f:0x2c5a3a},ruin:{bt:2,g:[.92,.88,.74],s:.
  star:{bt:6,g:[.42,.44,.85],s:.1,f:0x0c0828},sky:{bt:0,g:[1.05,1.05,1.15],s:.2,f:0x3a3470},cloud:{bt:1,g:[1.08,1.08,1.14],s:.3,f:0x8494b8},arena:{bt:0,g:[.95,.9,.82],s:.3,f:0x2a2442},thunder:{bt:0,g:[.55,.6,.9],s:.15,f:0x161a38}};
 function styKey(){return CFG&&CFG.hunt&&CFG.hunt.env||(CFG&&!CFG.hunt&&!CFG.war&&!CFG.trib&&!CFG.cine?'star':'')}
 function styReg(){const s=STY[styKey()];if(s)return s.bt>0?s.bt-1:-1;return CFG&&CFG.hunt?CFG.hunt.i:-1}
-function styPost(){const k=styKey(),s=STY[k];if(!s)return;try{if(GB&&GB.uniforms.tn){GB.uniforms.tn.value.setRGB(s.g[0],s.g[1],s.g[2]);GB.uniforms.sat.value=s.s==null?1:s.s}if(GB&&GB.uniforms.fc)GB.uniforms.fc.value.setHex(s.f);if(GB2)GB2.color.setRGB(Math.min(1,s.g[0]),Math.min(1,s.g[1]),Math.min(1,s.g[2]));scene.fog.color.setHex(s.f)}catch(e){}}
+function styPost(){const k=styKey(),s=STY[k];if(!s)return;try{if(GB&&GB.uniforms.tn){GB.uniforms.tn.value.setRGB(s.g[0],s.g[1],s.g[2]);GB.uniforms.sat.value=s.s==null?1:s.s}if(GB&&GB.uniforms.fc)GB.uniforms.fc.value.setHex(s.f);try{viewInit()}catch(e){}if(GB2)GB2.color.setRGB(Math.min(1,s.g[0]),Math.min(1,s.g[1]),Math.min(1,s.g[2]));scene.fog.color.setHex(s.f)}catch(e){}}
 window.monDbg=()=>{try{const B=U.filter(u=>u.tier&&u.tier!=='wu'&&!u.dead).map(u=>[u.n,u.tier,Math.round(u.size),Math.round(d2(ME,u)),Math.round(u.hp)]);return JSON.stringify({me:[Math.round(ME.pos.x),Math.round(ME.pos.z),Math.round(ME.by),ME.tgt?ME.tgt.n:null,Math.round(ME.hp)],cam:+MONCAM.toFixed(2),WR,n:U.length,B:B.slice(0,6),ar:CFG.hunt&&CFG.hunt.ar,env:CFG.hunt&&CFG.hunt.env,K})}catch(e){return 'err '+e.message}};
 window.monTp=(k)=>{try{const b=U.filter(u=>u.tier===(k||'huang')&&!u.dead)[0]||U.filter(u=>u.tier==='wang'&&!u.dead)[0];if(!b)return'none';ME.pos.set(b.pos.x+b.size*.45,ME.by,b.pos.z+b.size*.2);ME.tgt=b;return b.n+' '+Math.round(b.size)}catch(e){return e.message}};
 
 /* V1.68 同場數量上限（不 lag），打掉就在身邊補，不缺怪 */
 var GQ=(()=>{try{const v=+localStorage.getItem('wuye.gq');return v>0?v:1}catch(e){return 1}})();
 function capOf(H){const a=H.ar||125;let m,e;
- if(H.wild){m=40;e=4}else if(H.lc){m=40;e=2}else if(H.hg&&!(H.need>0)){if(a>=1250){m=15;e=4}else{m=10;e=3}}else if(a>=625){m=30;e=3}else{m=20;e=2}
+ if(H.wild){m=CAMPN*6;e=CAMPN}else if(H.lc){m=30;e=2}else if(H.hg&&!(H.need>0)){if(a>=1250){m=15;e=4}else{m=10;e=3}}else if(a>=625){m=25;e=3}else{m=20;e=2}
  return[Math.max(4,Math.round(m*GQ)),Math.max(1,Math.round(e*GQ))]}
 huntCap=function(){return capOf(CFG.hunt)[0]};
-function monRsp(){const H=CFG.hunt;return H.lc?0:(H.ar||125)<=215?2:3}
+function monRsp(){const H=CFG.hunt;return H.lc?0:H.wild?8:1.5}
 function monRefill(alive){const H=CFG.hunt;if(H.wild)return true;if(H.lc){if(HM.boss)return false;if(alive===0&&!HM.wo){HM.wo=1;HM.wv=(HM.wv||1)+1;banner('第 '+HM.wv+' 波 · 萬妖湧至');for(let j=0;j<capOf(H)[1];j++)huntMob(0,1)}if(alive>=huntCap())HM.wo=0;return!!HM.wo}
  if(HM.boss&&!HM.boss.dead&&!H.hg)return false;return true}
 {let et=0,cl=0;setInterval(()=>{try{if(!ME||OVER)return;const H=CFG&&CFG.hunt;
- if(H&&HM.on&&!H.duel&&!H.fw&&!H.lc){et++;if(et%8===0&&monRefill(0)){let n=0;for(const u of U)if(u.elite&&!u.dead&&u!==HM.boss&&u.kind==='m')n++;if(n<capOf(H)[1])huntMob(0,1)}}
- if(BIG){for(const u of U)if(u.kind==='m'&&!u.dead){const v=d2(ME,u)<720;u.sp.visible=v;u.sh.visible=v}}}catch(e){}},1000)}
+ if(H&&HM.on&&!H.duel&&!H.fw&&!H.lc){et++;if(et%8===0&&monRefill(0)){let n=0;for(const u of U)if(u.elite&&!u.dead&&u!==HM.boss&&u.kind==='m')n++;if(n<capOf(H)[1])huntMob(0,1)}}}catch(e){}},1000)}
 window.monCnt=()=>{const c={wu:0,jiang:0,wang:0,huang:0,near:0};for(const u of U)if(u.kind==='m'&&!u.dead&&u.tier){c[u.tier]++;if(d2(ME,u)<300)c.near++}return JSON.stringify(Object.assign(c,{K,q:(HM.q||[]).length,n:U.length}))};
 window.monKill=()=>{let n=0;for(const u of U)if(u.tier==='wu'&&!u.dead){u.hp=0;u.dead=.001;u.rs=1e9;n++}return n};
 window.monPerf=()=>new Promise(res=>{let n=0,mx=0,l=performance.now();const t0=l;function f(){const x=performance.now();mx=Math.max(mx,x-l);l=x;n++;if(x-t0<3000)requestAnimationFrame(f);else res(JSON.stringify({fps:Math.round(n/3),maxms:Math.round(mx),U:U.length,FX:FX.length,VX:typeof VX!=='undefined'?VX.length:-1,NUM:NUM.length}))}requestAnimationFrame(f)});
 window.__errs=[];addEventListener('error',e=>{try{window.__errs.push(String(e.message).slice(0,160)+' @'+(e.lineno||''))}catch(x){}});
 window.monErr=()=>JSON.stringify([...new Set(window.__errs)].slice(0,8));
+
+/* V1.77 不卡頓：視野縮短、限時副本從邊緣走進來、開放地圖改妖巢巡遊 */
+var CAMPN=8,CAMPS=[],THRONE=null;
+function edgePlace(u){if(!ME)return;const a=R()*PI*2,lim=(WR||125)-15,d=Math.min(130+R()*40,lim*1.6);let x=ME.pos.x+Math.cos(a)*d,z=ME.pos.z+Math.sin(a)*d;const r=Math.hypot(x,z);if(r>lim){x*=lim/r;z*=lim/r}u.pos.set(x,u.by,z);u.home=u.pos.clone();u.wp.set(ME.pos.x,0,ME.pos.z)}
+function campInit(){const R0=WR||1250;CAMPS=[];for(let c=0;c<CAMPN;c++){const a=c/CAMPN*PI*2+.3,r=(c%2?.13:.26)*R0;CAMPS.push({x:Math.cos(a)*r,z:Math.sin(a)*r,n:0})}THRONE={x:0,z:-R0*.42}}
+function campPlace(u,boss){if(!CAMPS.length)campInit();let x,z;if(boss){x=THRONE.x;z=THRONE.z;try{banner('妖王現身於王座','妖王')}catch(e){}}
+ else{let best=null,bn=1e9;for(let c=0;c<CAMPS.length;c++){let n=0;for(const o of U)if(o.camp===c&&!o.dead)n++;if(u.elite&&U.some(o=>o!==u&&o.camp===c&&o.elite&&!o.dead))n+=100;if(n<bn){bn=n;best=c}}u.camp=best;x=CAMPS[best].x+(R()-.5)*70;z=CAMPS[best].z+(R()-.5)*70}
+ u.pos.set(x,u.by,z);u.home=u.pos.clone();u.wp.copy(u.pos)}
+{const _hm=huntMob;huntMob=function(boss,eli){const u=_hm(boss,eli);try{const H=CFG.hunt;if(H&&H.wild)campPlace(u,boss);else if(!boss&&!eli&&HM.ini&&!H.lc&&!H.duel)edgePlace(u)}catch(e){}return u}}
+{const _hi=huntInit;huntInit=function(){HM.ini=0;CAMPS=[];const r=_hi.apply(this,arguments);HM.ini=1;return r}}
+/* 天道裂痕：怪分成一群一群的妖巢 */
+const CBIG=[];
+function campBig(u){if(u.camp==null){const b=u.band|0;let L=CBIG[b];if(!L){L=CBIG[b]={k:0,c:[]};const rr=120+(b+.5)/6*(WR-300),n=7;for(let i=0;i<n;i++){const a=i/n*PI*2+b*.9;L.c.push({x:Math.cos(a)*rr,z:Math.sin(a)*rr})}}u.camp=L.k++%L.c.length;u.cb=b}
+ const c=CBIG[u.cb].c[u.camp];u.pos.set(c.x+(R()-.5)*90,u.by,c.z+(R()-.5)*90);u.home=new THREE.Vector3(c.x,u.by,c.z);u.wp.copy(u.pos)}
+{const _sp=spawn;spawn=function(u,first){_sp(u,first);try{if(BIG&&!(CFG&&CFG.hunt)&&u.kind==='m'&&u.side===2&&u.band!=null&&!u.orb&&u.lv!=='妖皇')campBig(u)}catch(e){}}}
+/* 視野：遠處起霧、遠處場景物件不畫 */
+function viewInit(){try{if(VB||BIG)scene.fog.density=Math.max(scene.fog.density,.0024)}catch(e){}}
+setInterval(()=>{try{if(!ME||!(VB||BIG))return;const x=ME.pos.x,z=ME.pos.z;for(const b of BLD){const v=Math.hypot(b.x-x,b.z-z)<900;if(b.s.visible!==v)b.s.visible=v}}catch(e){}},500);
 </script>
 </body></html>
