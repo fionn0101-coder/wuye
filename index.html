@@ -142,7 +142,7 @@ body:has(#pg.on) .xjH,body:has(#sp.on) .xjH,body:has(#gp.on) .xjH,body:has(#dp.o
 .chHd .xaTt,.chHd .xaCw{font-size:10px;padding:0 4px;margin-right:3px;max-width:6em}.chHd .xaBd{margin-right:3px}
 .chHd b.xaNp{padding:0 6px;border-radius:8px;border:1px solid var(--q);background:rgba(10,16,30,.85)!important;text-shadow:0 1px 2px #000}
 </style>
-<script src="web.js?v=167"></script>
+<script src="web.js?v=168"></script>
 <script>
 /* V1.30：秘境、御劍獵妖、世界王卡片一打開就停在自己能打的最高那張 */
 setInterval(()=>{try{const L=[];const pg=document.getElementById('pg'),dp=document.getElementById('dp');
@@ -935,7 +935,7 @@ const blocked=(fx,fy)=>{const x=Math.floor(fx),y=Math.floor(fy),c=tile(x,y);if(c
 /* NPC */
 const NPCDEF={
   city:[{id:'jie',n:'接引使者',s:0,g:1,x:2.5,y:2.5},{id:'wei',n:'仙城守衛',s:5,g:0,x:-3.5,y:1.5},{id:'dan',n:'丹房小童',s:3,g:1,x:3.5,y:-3.5},{id:'chuan',n:'傳送使',s:4,g:0,x:2.5,y:6.5}],
-  grass:[{id:'nong',n:'藥園老農',s:3,g:0,x:3.5,y:2.5}],forest:[{id:'gu',n:'古姓散修',s:0,g:0,x:-2.5,y:2.5}],desert:[{id:'shang',n:'商隊首領',s:5,g:0,x:3.5,y:-1.5}],
+  grass:[{id:'nong',n:'藥園老農',s:3,g:0,x:3.5,y:2.5}],forest:[{id:'gu',n:'古姓散修',s:0,g:0,x:-2.5,y:2.5}],desert:[{id:'shang',n:'商隊頭目',s:5,g:0,x:3.5,y:-1.5}],
   snow:[{id:'yin',n:'雪山隱士',s:4,g:1,x:-2.5,y:-2.5}],sea:[{id:'jiao',n:'鮫人長老',s:4,g:1,x:2.5,y:3.5}],chaos:[],tower:[]};
 for(const k in NPCDEF)for(const n of NPCDEF[k]){n.npc=1;n.d=n.x>0?-1:1;n.reg=k}
 const IDLE={jie:'長明仙燈照了三千年，從沒熄過。',wei:'城內不許動手，出了城門生死自負。',dan:'丹房缺靈草，有多的可以拿來。',chuan:'踏上傳送陣，便可前往各地。境界不足的地方，陣法不會開啟。',
@@ -1502,7 +1502,7 @@ const SLOTBASE=[{atk:6},{atk:4,hp:20},{hp:40,def:2},{atk:2,def:3},{hp:30,def:1},
 const RAR=[{n:'凡品',c:'#e6e6f0',m:1},{n:'靈品',c:'#6fdc9a',m:1.3},{n:'寶品',c:'#6cc2ff',m:1.7},{n:'仙品',c:'#c49bff',m:2.2},{n:'神品',c:'#ffb15c',m:3}];
 const AFFIX=[{k:'crit',n:'暴擊',v:4},{k:'leech',n:'吸血',v:3},{k:'xp',n:'修為',v:5},{k:'spd',n:'身法',v:5}];
 const MAT={grass:'靈草',road:'靈草',city:'靈草',forest:'靈木',snow:'寒鐵礦',desert:'赤銅礦',beach:'海靈珠',sea:'海靈珠'};
-const MOBS={grass:[['靈兔妖','#f3e6c8'],['草精','#8fe07a'],['野狼妖','#9a9aa8'],['青牛精','#4f9a7a']],forest:[['樹妖','#6b8a3a'],['毒蛛','#9a4ab0'],['狐妖','#ff9a5a'],['千年樹王','#3f6a2a']],snow:[['冰狼','#cfe6ff'],['雪猿','#f4f6ff'],['寒鴉','#4a5a7a'],['冰魄獸','#7ee8ff']],desert:[['沙蠍','#d8a050'],['沙蟲','#c08a5a'],['枯骨','#efe3c8'],['沙漠蠍王','#ff7a3a']],beach:[['蟹將','#ff6a5a'],['海蛇妖','#3aa0a0'],['珊瑚精','#ff8ab8'],['深海妖鮫','#4a8aff']]};
+const MOBS={grass:[['靈兔妖','#f3e6c8'],['草精','#8fe07a'],['野狼妖','#9a9aa8'],['青牛妖將','#4f9a7a']],forest:[['樹妖','#6b8a3a'],['毒蛛','#9a4ab0'],['狐妖','#ff9a5a'],['千年樹妖','#3f6a2a']],snow:[['冰狼','#cfe6ff'],['雪猿','#f4f6ff'],['寒鴉','#4a5a7a'],['霜牙雪豹','#7ee8ff']],desert:[['沙蠍','#d8a050'],['沙蟲','#c08a5a'],['枯骨','#efe3c8'],['赤尾蠍將','#ff7a3a']],beach:[['螯蟹妖','#ff6a5a'],['海蛇妖','#3aa0a0'],['珊瑚精','#ff8ab8'],['深海妖鮫','#4a8aff']]};
 MOBS.road=MOBS.grass;MOBS.city=MOBS.grass;MOBS.sea=MOBS.beach;
 const SK=[
  {a:[['劍氣斬',1.6,0,4],['流光劍',2.2,0,7],['劍雨',1.3,2.2,9],['御劍穿心',3,0,12]],p:['劍骨天成','暴擊率 +10%'],u:['萬劍歸宗',4,3.5]},
@@ -1837,32 +1837,32 @@ const Q=[
  {c:0,t:'talk',npc:'nong',g:'與藥園老農交談',L:['藥園老農：「後生可畏。我這藥園最近被野狼妖糟蹋得厲害。」','「幫我採三株靈草，再把那些狼妖趕走。」']},
  {c:0,t:'mat',reg:'grass',mat:'靈草',n:3,g:'收集靈草（打怪掉落）'},
  {c:0,t:'kill',reg:'grass',mob:'野狼妖',n:6,g:'斬殺野狼妖'},
- {c:0,t:'talk',npc:'nong',g:'回報藥園老農',L:['老農接過靈草，目光卻停在你懷裡發光的燈芯上：「這……是長明仙燈的燈芯？」','「最近夜裡，草原深處有黑衣人出沒，身上帶著噬魂仙閣的印記。」','「那頭發狂的青牛精，八成就是被他們動了手腳。小心。」']},
- {c:0,t:'kill',reg:'grass',mob:'青牛精',n:1,el:1,g:'擊敗精英：青牛精'},
+ {c:0,t:'talk',npc:'nong',g:'回報藥園老農',L:['老農接過靈草，目光卻停在你懷裡發光的燈芯上：「這……是長明仙燈的燈芯？」','「最近夜裡，草原深處有黑衣人出沒，身上帶著噬魂仙閣的印記。」','「那頭發狂的青牛妖將，八成就是被他們動了手腳。小心。」']},
+ {c:0,t:'kill',reg:'grass',mob:'青牛妖將',n:1,el:1,g:'擊敗妖將：青牛妖將'},
  {c:0,t:'realm',r:2,g:'修煉至練氣後期（打怪或掛機）'},
- {c:0,t:'talk',npc:'dan',g:'回仙城找丹房小童',L:['丹房小童捏著鼻子：「你身上有妖氣……青牛精體內竟然有噬魂印記？」','「這事得找青冥林的古前輩。他追查噬魂仙閣幾十年了。」'],rw:{st:30}},
+ {c:0,t:'talk',npc:'dan',g:'回仙城找丹房小童',L:['丹房小童捏著鼻子：「你身上有妖氣……青牛妖將體內竟然有噬魂印記？」','「這事得找青冥林的古前輩。他追查噬魂仙閣幾十年了。」'],rw:{st:30}},
  {c:1,t:'talk',npc:'gu',g:'在青冥林找到古姓散修',L:['古姓散修：「三十年前，噬魂仙閣想奪長明仙燈，被六大門派聯手擊退。」','「如今他們捲土重來，用樹妖和狐妖收集修士的魂魄。你那截燈芯，是他們最想要的東西。」']},
  {c:1,t:'kill',reg:'forest',mob:'樹妖',n:8,g:'斬殺樹妖'},
  {c:1,t:'kill',reg:'forest',mob:'狐妖',n:6,g:'斬殺狐妖'},
  {c:1,t:'mat',reg:'forest',mat:'靈木',n:3,g:'收集靈木'},
- {c:1,t:'kill',reg:'forest',mob:'千年樹王',n:1,el:1,g:'擊敗精英：千年樹王'},
+ {c:1,t:'kill',reg:'forest',mob:'千年樹妖',n:1,el:1,g:'擊敗妖將：千年樹妖'},
  {c:1,t:'realm',r:3,g:'修煉至練氣圓滿'},
  {c:1,t:'talk',npc:'gu',g:'回報古姓散修',L:['古姓散修：「根基已穩。這顆突破丹拿去。」','「渡過雷劫，你便是築基修士。到那時，你得選擇自己要站在哪一邊。」'],rw:{pill:1}},
  {c:1,t:'realm',r:4,g:'渡劫突破至築基'},
- {c:2,t:'talk',npc:'shang',g:'在赤沙漠找到商隊首領',L:['商隊首領：「築基了？正好。商隊被沙蠍劫了三次，貨裡全是送往仙城的靈石。」']},
+ {c:2,t:'talk',npc:'shang',g:'在赤沙漠找到商隊頭目',L:['商隊頭目：「築基了？正好。商隊被沙蠍劫了三次，貨裡全是送往仙城的靈石。」']},
  {c:2,t:'kill',reg:'desert',mob:'沙蠍',n:10,g:'斬殺沙蠍'},
  {c:2,t:'kill',reg:'desert',mob:'枯骨',n:8,g:'斬殺枯骨'},
- {c:2,t:'choice',npc:'shang',g:'回報商隊首領',L:['商隊首領壓低聲音：「老實說……噬魂仙閣出三倍價錢收這批靈石。」','「仙城用這些靈石餵養長明仙燈，而仙燈在吸乾各地的靈脈。」','「年輕人，你要守護仙城，還是另謀出路？」']},
- {c:2,t:'kill',reg:'desert',mob:'沙漠蠍王',n:1,el:1,g:'擊敗精英：沙漠蠍王'},
+ {c:2,t:'choice',npc:'shang',g:'回報商隊頭目',L:['商隊頭目壓低聲音：「老實說……噬魂仙閣出三倍價錢收這批靈石。」','「仙城用這些靈石餵養長明仙燈，而仙燈在吸乾各地的靈脈。」','「年輕人，你要守護仙城，還是另謀出路？」']},
+ {c:2,t:'kill',reg:'desert',mob:'赤尾蠍將',n:1,el:1,g:'擊敗妖將：赤尾蠍將'},
  {c:2,t:'realm',r:8,g:'修煉至金丹初期'},
  {c:3,t:'talk',npc:'yin',g:'在寒玉雪山找到雪山隱士',L:['雪山隱士：「長明仙燈並非永恆。燈越亮，靈脈越枯。」','「雪山千年寒冰正在融化，就是這個原因。噬魂仙閣說的，不全是謊話。」']},
  {c:3,t:'kill',reg:'snow',mob:'冰狼',n:12,g:'斬殺冰狼'},
  {c:3,t:'mat',reg:'snow',mat:'寒鐵礦',n:5,g:'收集寒鐵礦'},
- {c:3,t:'kill',reg:'snow',mob:'冰魄獸',n:1,el:1,g:'擊敗精英：冰魄獸'},
+ {c:3,t:'kill',reg:'snow',mob:'霜牙雪豹',n:1,el:1,g:'擊敗妖將：霜牙雪豹'},
  {c:3,t:'realm',r:12,g:'修煉至元嬰初期'},
  {c:4,t:'talk',npc:'jiao',g:'在無涯海島找到鮫人長老',L:['鮫人長老：「仙燈的真相，藏在海底的歸墟。噬魂仙閣已經先一步下海了。」','「無論你站在哪一邊，都得先活著回來。」']},
  {c:4,t:'kill',reg:'sea',mob:'海蛇妖',n:15,g:'斬殺海蛇妖'},
- {c:4,t:'kill',reg:'sea',mob:'深海妖鮫',n:1,el:1,g:'擊敗精英：深海妖鮫'},
+ {c:4,t:'kill',reg:'sea',mob:'深海妖鮫',n:1,el:1,g:'擊敗妖將：深海妖鮫'},
  {c:4,t:'end',g:'主線待續：歸墟之秘（下個版本）'}];
 const npcById=id=>{for(const k in NPCDEF)for(const n of NPCDEF[k])if(n.id===id)return n;return null};
 const qNow=()=>Q[Math.min(P.q||0,Q.length-1)];
@@ -1889,7 +1889,7 @@ const STORY=[
 {r:5,v:'卷二 · 分道',t:'第六章 · 兩條路',L:[[6,'正道修士，守的是仙城，護的是蒼生。你若願意，我引你入凌霄一脈。'],[7,'呵，正道？守著一盞快要枯竭的燈，卻叫別人犧牲。小弟弟，跟我走吧，魔道給你真正的自由。'],[6,'夜姬，你又來蠱惑後輩。'],[7,'凌霄，我只是把真話說在前頭。'],['m','兩邊說的都有道理。可我知道，不管走哪一條，我都要自己看清楚真相。']]},
 {r:7,v:'卷二 · 分道',t:'第七章 · 背叛',L:[[5,'燈芯給我。你一個雜靈根，守不住它。'],['m','沈師兄……原來你一直在等這一天。'],[5,'我等了三年。噬魂仙閣許諾，只要拿到燈芯，我就能登仙。對不住了。'],[3,'住手！你不能傷他！'],[0,'阿衡撲上來擋在你身前。你拚命催動燈芯，一道金光把沈赫震退，他狼狽逃走。'],[5,'下次見面，我不會再留情。']]},
 {r:8,v:'卷三 · 寒玉',t:'第八章 · 冰仙子',L:[[8,'長明仙燈的光，從你身上傳來。你就是燈芯的新主人？'],['m','你是……'],[8,'寒月。我在寒玉雪山守了三百年，等一個能聽懂燈語的人。'],[8,'燈會亮，是因為它在求救。它快死了，而世人都不知道。']]},
-{r:10,v:'卷三 · 寒玉',t:'第九章 · 散修首領',L:[[9,'小子，聽說你是燈芯的主人？老子一輩子在刀口上討生活，只信一件事，強者說話才算數。'],['m','前輩想怎樣？'],[9,'帶著我們這群散修一起幹。仙城看不起我們，噬魂閣也看不起我們，但咱們一起，誰也不敢小看。'],[9,'燈芯在你手裡，是福是禍，都該讓兄弟們知道實情。']]},
+{r:10,v:'卷三 · 寒玉',t:'第九章 · 散修頭目',L:[[9,'小子，聽說你是燈芯的主人？老子一輩子在刀口上討生活，只信一件事，強者說話才算數。'],['m','前輩想怎樣？'],[9,'帶著我們這群散修一起幹。仙城看不起我們，噬魂閣也看不起我們，但咱們一起，誰也不敢小看。'],[9,'燈芯在你手裡，是福是禍，都該讓兄弟們知道實情。']]},
 {r:11,v:'卷三 · 寒玉',t:'第十章 · 寒月的託付',L:[[8,'老刀死了。他替你擋下了噬魂閣的殺手。'],['m','……他明明說，要一起走到最後。'],[8,'燈的真相，藏在歸墟。我活不到那一天，把這塊寒玉帶上，它會為你擋一次死劫。'],['m','我會走到歸墟。為了老刀，也為了所有被燈吸乾靈氣的人。']]},
 {r:12,v:'卷四 · 宗門',t:'第十一章 · 掌門',L:[[10,'元嬰了。能在百年之內走到這一步，仙城五百年來你是第一人。'],['m','弟子惶恐。'],[10,'不必。我只問你一件事，若有一天，要你熄滅長明仙燈，你肯嗎？'],['m','……我還需要時間想清楚。'],[10,'好。這個答案，比立刻說肯，更讓我放心。']]},
 {r:13,v:'卷四 · 宗門',t:'第十二章 · 少年弟子',L:[[11,'師兄！我是新入門的小滿。聽說你就是那位拿著燈芯的前輩，我可以拜你為師嗎？'],['m','我自己都還在摸索，怎麼教你？'],[11,'那就一起摸索！我什麼都肯學，也不怕吃苦。'],[0,'少年眼裡亮亮的，像是第一次見到阿衡時的光。你心裡微微一暖。']]},
@@ -2095,12 +2095,12 @@ function sfx(k,s=0,vol=1){if(!AU.ctx||!AU.on)return;const t=AU.ctx.currentTime,n
 const today=()=>{const d=new Date(Date.now()+3*36e5);return d.getUTCFullYear()+'-'+(d.getUTCMonth()+1)+'-'+d.getUTCDate()};
 const DAILY=[{k:'kill',n:'擊殺妖獸',goal:30,act:20,rw:{st:100}},{k:'skill',n:'施放神通',goal:20,act:20,rw:{xd:5}},{k:'tower',n:'通關鎮妖塔 1 層',goal:1,act:20,rw:{st:150}},{k:'boss',n:'擊敗世界王',goal:1,act:20,rw:{st:300}},{k:'qi',n:'切靈氣球 10 顆',goal:10,act:20,rw:{xd:10}}];
 const CHEST=[{a:40,rw:{st:200}},{a:80,rw:{xd:20}},{a:100,rw:{st:600}}];
-/* V1.30：突破丹稀缺 — 可重複取得的來源（世界王週首殺、坊市、宗門寶庫、煉丹、精英怪、裂痕兌換）合計每週最多 2 顆；沒有突破丹時天道每 3 天賜 1 顆，免費玩家不會卡關 */
+/* V1.30：突破丹稀缺 — 可重複取得的來源（世界王週首殺、坊市、宗門寶庫、煉丹、妖將、裂痕兌換）合計每週最多 2 顆；沒有突破丹時天道每 3 天賜 1 顆，免費玩家不會卡關 */
 const PILLCAP=2,pillWk=()=>Math.floor(((Date.now()+288e5)/864e5+3)/7);
 function pillLeft(){if(!P.pq||P.pq.w!==pillWk())P.pq={w:pillWk(),n:0};return Math.max(0,PILLCAP-P.pq.n)}
 function pillGain(n){let g=0;for(let i=0;i<(n||1);i++)if(pillLeft()>0){P.pq.n++;P.pill++;g++}const lost=(n||1)-g;if(lost>0){let c=0;try{c=Math.round(w27Inc()*.08*lost)}catch(e){c=1000*lost}P.st+=c;sys(`【天道】本週突破丹已達 ${PILLCAP} 顆上限，改得靈石 ${fmtN(c)}。`)}dirty=true;return g}
 const SIGN=[{st:100},{xd:10},{st:200},{st:300},{xd:30},{item:3},{st:1000,xd:20}];
-const BOSS={grass:['草原霸主·赤角犀','#d85a3a'],forest:['青冥樹神','#2f7a3a'],desert:['沙暴蠍皇','#e0782a'],snow:['萬年冰龍','#8fd8ff'],sea:['歸墟海妖','#3a5aff']};
+const BOSS={grass:['裂地犀皇','#d85a3a'],forest:['萬木妖皇','#2f7a3a'],desert:['沙暴蠍皇','#e0782a'],snow:['玄冰龍皇','#8fd8ff'],sea:['歸墟海皇','#3a5aff']};
 const BOSSPOS=[0,-22],BOSSCD=2*3600e3;
 function dlInit(){P.xd=P.xd||0;P.tw=P.tw||0;P.boss=P.boss||{};P.sign=P.sign||{n:0,last:''};if(!P.dl||P.dl.d!==today())P.dl={d:today(),kill:0,skill:0,tower:0,boss:0,brk:0,qi:0,got:[],chest:[]}}
 const dlAdd=k=>{if(!P)return;dlInit();P.dl[k]=(P.dl[k]||0)+1;dirty=true;if(window.xjEv)window.xjEv(k)};
@@ -2140,7 +2140,7 @@ function renderDaily(){const p=$('dpBody');p.textContent='';if(!P)return;dlInit(
   if(dtab==='daily'){dailyCards(p,E)}
   else if(dtab==='sign'){const can=P.sign.last!==today()&&P.sign.n<7;p.append(E('div','sm',`已簽到 ${P.sign.n} / 7 天`));
     SIGN.forEach((rw,i)=>row(`第 ${i+1} 天`,rwText(rw),'簽到',can&&i===P.sign.n,()=>{P.sign.n++;P.sign.last=today();giveRw(rw)},i<P.sign.n))}
-  else if(dtab==='tower'){p.append(E('div','rl',`最高第 ${P.tw||0} 層`));p.append(E('div','sm','每層 60 秒內斬盡妖獸即通關，每 5 層有守關精英。通關掉落「神通心得」，神通升級需要它。'));
+  else if(dtab==='tower'){p.append(E('div','rl',`最高第 ${P.tw||0} 層`));p.append(E('div','sm','每層 60 秒內斬盡妖獸即通關，每 5 層有守關妖將。通關掉落「神通心得」，神通升級需要它。'));
     p.append(E('div','sm',`目前心得：${P.xd}`));const b=E('button','gbtn wide',`挑戰第 ${(P.tw||0)+1} 層`);b.onclick=towerStart;p.append(b)}
   else{p.append(E('div','sm','每個地區有一隻世界王，被擊敗後 2 小時重生。世界王會放出紅色範圍攻擊，看到紅圈要走開。'));
     for(const k of Object.keys(BOSS)){const R=REG[k],al=bossAlive(k),lock=P.r<R.min,left=Math.max(0,BOSSCD-(Date.now()-(P.boss[k]||0)));
@@ -2873,7 +2873,7 @@ function wjKill(m){P.kc++;bpAdd(m.boss?50:m.tw?3:1);if(P.gdK.d!==today())P.gdK={
 function wjNorm(){P.gem=Array.isArray(P.gem)&&P.gem.length===6?P.gem:[0,0,0,0,0,0];P.tl=Array.isArray(P.tl)?P.tl.concat(Array(13).fill(0)).slice(0,13).map(v=>+v||0):Array(13).fill(0);P.qi=P.qi&&typeof P.qi==='object'?P.qi:{x:0,t:Date.now()};P.bg=+P.bg||0;P.farm=Array.isArray(P.farm)&&P.farm.length===4?P.farm:[null,null,null,null];if(P.pet&&!PETS[P.pet.k])P.pet=null;P.fly=P.fly|0;P.bk=P.bk&&typeof P.bk==='object'?P.bk:{};P.ach=Array.isArray(P.ach)?P.ach:[];P.kc=P.kc|0;P.bp=P.bp&&Array.isArray(P.bp.got)?P.bp:{xp:0,got:[]};P.wu=P.wu&&typeof P.wu==='object'?P.wu:{d:'',n:0};P.as=Array.isArray(P.as)&&P.as.length===4?P.as:[1,1,1,1,1];P.gdK=P.gdK&&typeof P.gdK==='object'?P.gdK:{d:'',n:0,got:0};wj2Norm()}
 function wjStats(X){const T=P.tl,rs=[0,.03,.06,.1][resLv()],j=xfJie()*.005;X.a*=(1+.02*T[1])*(1+rs)*(1+j)*(1+.005*bkSum())*(1+.01*petLv(0));X.h*=(1+.02*T[2])*(1+rs)*(1+j)*(1+.015*petLv(1));X.d*=1+.02*T[5];X.c+=T[3];X.l=.5*T[4];X.x=3*T[0]+2*petLv(2);X.s=2*T[6];return X}
 $('navChar').addEventListener('click',()=>openPg('char'));$('homeRail').addEventListener('click',()=>openPg('home'));$('warBtn').addEventListener('click',()=>openSp('soc','war'));
-const CURTIP={curSt:['靈石','擊殺妖獸、分解裝備、每日任務、鎮妖塔、離線閉關、交易行賣裝備。'],curXd:['神通心得','鎮妖塔通關、每日任務、悟道丹、離線閉關。用來升級神通與法相。'],curPill:['突破丹','煉丹（靈草 ×4、靈木 ×2）、世界王、精英妖獸、成就與寶典獎勵。大境界突破必備。']};
+const CURTIP={curSt:['靈石','擊殺妖獸、分解裝備、每日任務、鎮妖塔、離線閉關、交易行賣裝備。'],curXd:['神通心得','鎮妖塔通關、每日任務、悟道丹、離線閉關。用來升級神通與法相。'],curPill:['突破丹','煉丹（靈草 ×4、靈木 ×2）、世界王、妖將、成就與寶典獎勵。大境界突破必備。']};
 for(const k in CURTIP)$(k).parentElement.addEventListener('click',()=>resShow([{curSt:'靈石',curXd:'心得',curPill:'突破丹'}[k]],'取得途徑'));
 setInterval(()=>{if(!P)return;qiTick();$('homeRail').classList.toggle('dot',HOME.some(h=>pinDot(h[0])));const w=$('warBtn');w.style.display=P.fac?'flex':'none';const n=warNow();$('riWar').textContent=n>1?`進行中 ×${n}`:'20:00 開戰';w.classList.toggle('dot',n>1)},4000);
 
@@ -2896,9 +2896,9 @@ function dunTick(dt){if(!dn)return;if(curReg!=='dun'){dn=null;return}if(mobs.som
   if(dn.w>=3){const rw={st:200+P.r*60,xd:15+Math.round(P.r*1.5),item:2},mk=['靈草','靈木','赤銅礦','寒鐵礦','海靈珠'][Math.min(4,Math.floor(P.r/4*.8))];P.mats[mk]=(P.mats[mk]||0)+12;let ex='';
     if(dn.gd){P.gdB=today();if(P.gd&&db)gdMut(x=>{x.xp+=50;if(x.mem[myId])x.mem[myId].ct=(x.mem[myId].ct|0)+40});ex='\n宗門經驗 +50、貢獻 +40'}else{P.dn.n++;P.dnT++;const no=YB.map((_,i)=>i).filter(i=>!P.yb.includes(i));if(no.length&&Math.random()<.5){const i=no[Math.floor(Math.random()*no.length)];P.yb.push(i);ex=`\n獲得異寶「${YB[i][0]}」！`;updRank()}}
     showPop('禁地通關',`獲得${rwText(rw)}、${mk} ×12。${ex}`);giveRw(rw);sfx('gong');dn=null;setTimeout(()=>{if(curReg==='dun')teleport('city')},1500);return}
-  dn.w++;dn.wait=1.2;const n=dn.w===3?5:6,keys=['grass','forest','desert','snow','beach'],lk=keys[Math.floor(Math.random()*5)];sys(`【禁地】第 ${dn.w} / 3 波${dn.w===3?'：首領現身！':''}`);
+  dn.w++;dn.wait=1.2;const n=dn.w===3?5:6,keys=['grass','forest','desert','snow','beach'],lk=keys[Math.floor(Math.random()*5)];sys(`【禁地】第 ${dn.w} / 3 波${dn.w===3?'：妖王現身！':''}`);
   for(let i=0;i<n;i++){const el=dn.w===3&&i===0,a=i/n*Math.PI*2,x=Math.cos(a)*5+.5,y=Math.sin(a)*5+.5,lv=Math.max(0,P.r-(el?0:1)),m={id:++mobN,x,y,hx:x,hy:y,t:lk,k:el?3:i%3,el,lv,cd:1.5,d:1,ag:1,slow:0,burn:0,wt:0,wx:x,wy:y,dn:1};m.mhp=Math.round(MHP*Math.pow(1.35,lv)*RMK(lv)*(el?8:1.2));m.hp=m.mhp;m.atk=MATK*Math.pow(1.3,lv)*RMK(lv)*(el?1.8:1);m.def=2*Math.pow(1.28,lv)*RMK(lv);mobs.push(m)}}
-Object.assign(PG.dun,{t:'禁地探索',help:'每天可探索兩次。擊退三波妖獸（第三波有首領）可得靈石、心得、寶品以上裝備與材料，並有五成機率獲得一件異寶。練氣後期開放。',r(p){const box=EL('div','chbox full');p.append(box);box.append(EL('div','rl',`今日剩餘 ${dunLeft()} / 2 次`),EL('div','sm',`妖獸境界約為${realmName(P.r)}，建議開啟自動戰鬥。被擊敗會回到仙城，不扣次數。`));
+Object.assign(PG.dun,{t:'禁地探索',help:'每天可探索兩次。擊退三波妖獸（第三波有妖王）可得靈石、心得、寶品以上裝備與材料，並有五成機率獲得一件異寶。練氣後期開放。',r(p){const box=EL('div','chbox full');p.append(box);box.append(EL('div','rl',`今日剩餘 ${dunLeft()} / 2 次`),EL('div','sm',`妖獸境界約為${realmName(P.r)}，建議開啟自動戰鬥。被擊敗會回到仙城，不扣次數。`));
   const b=EL('button','gbtn wide',P.r<2?'練氣後期開放':'進入禁地');b.disabled=P.r<2||dunLeft()<=0;b.onclick=()=>dunStart(false);box.append(b)}});
 
 /* 郵件 */
@@ -3080,11 +3080,11 @@ const AN={},anReq={};function anGet(s,g){const k=s+'_'+g;if(!anReq[k]){anReq[k]=
 function drawAnim(g,p,sx,y0,scale){const a=anGet(p.s,p.g);if(!a||p.id||(!p.act&&!p.m))return false;const fw=a.width/8,fh=a.height/4;let col,rw;
   if(p.act){const mi={'-1':0,0:1,1:2,2:3,3:4,9:5}[p.act.k]||0,dur=p.act.k===9?1100:p.act.k>=0?600:400,f=Math.min(3,Math.floor((performance.now()-p.act.t0)/dur*4));rw=1+Math.floor(mi/2);col=(mi%2)*4+f}else{rw=0;col=Math.floor(performance.now()/95)%8}
   const h=112*scale*fh/230*1.04,w=h*fw/fh;g.save();g.translate(sx,0);g.scale(p.d,1);g.drawImage(a,col*fw+1,rw*fh+1,fw-2,fh-2,-w/2,y0-h+6*scale,w,h);g.restore();return true}
-const HST=[['靈草幽谷','靈草',['靈鶴妖','翼狼','靈蝶','赤角翼犀']],['青冥夜林','靈木',['梟妖','飛狐','樹靈','千年樹龍']],['赤焰峽谷','赤銅礦',['火蝠','熔岩蛇','骨鷲','炎蝎王']],['寒玉雪峰','寒鐵礦',['霜鴉','冰翼龍','雪靈','冰魂獸']],['月海仙島','海靈珠',['飛魚妖','海蛟','珊瑚水母','深海鯊龍']],['魔淵','海靈珠',['暗影幽魂','魔眼','骨龍','深淵魔主']]];
+const HST=[['靈草幽谷','靈草',['靈鶴妖','翼狼','靈蝶','赤角翼犀','青鬃狼將']],['青冥夜林','靈木',['梟妖','飛狐','樹靈','千年樹龍','夜梟妖將']],['赤焰峽谷','赤銅礦',['火蝠','熔岩蛇','骨鷲','炎蝎王','熔甲蛇將']],['寒玉雪峰','寒鐵礦',['霜鴉','冰翼龍','雪靈','冰魂獸','霜翼龍將']],['月海仙島','海靈珠',['飛魚妖','海蛟','珊瑚水母','深海鯊龍','潮音龜將']],['魔淵','海靈珠',['暗影幽魂','魔眼','骨龍','深淵魔主','骨淵魔將']]];
 const HIM={};function hImg(k){if(!(k in HIM)){HIM[k]=null;ldImg(`art/${k}.webp`,im=>{HIM[k]=im})}return HIM[k]}
 let HU=null;const hcv=$('hcv'),hg=hcv.getContext('2d');
-PG.hunt={t:'御劍獵妖',back:'act',help:'御劍飛入秘境獵殺妖獸。每個秘境擊殺 20 隻後首領現身，擊敗首領即通關。途中獲得的修為與靈石即使中途離開也會保留，通關另有材料、心得與裝備。沒有次數限制，是主要的刷怪地點。',r(p){const box=EL('div','chbox full');p.append(box);box.append(EL('div','rl','選擇秘境'),EL('div','sm',`你的戰力 ${fmtN(lastPow)} · 秘境妖獸會隨進度變強`));
-  HST.forEach((h,i)=>{const lk=P.r<SUN[i],rec=Math.round(basePow(SLV[i]+1)*.9);row(box,`${h[0]}`,lk?`${realmName(SUN[i])}開放`:`推薦戰力 ${fmtN(rec)} · 掉落${h[1]} · 首領：${h[2][3]}${P.hc&&P.hc[i]?` · 已通關 ${P.hc[i]} 次`:''}`,lk?'未開放':'進入',()=>huntStart(i),lk,lastPow>=rec?'#7dffa0':'#ffb15c')})}};
+PG.hunt={t:'御劍獵妖',back:'act',help:'御劍飛入秘境獵殺妖獸。每個秘境擊殺 20 隻後妖王現身，擊敗妖王即通關。途中獲得的修為與靈石即使中途離開也會保留，通關另有材料、心得與裝備。沒有次數限制，是主要的刷怪地點。',r(p){const box=EL('div','chbox full');p.append(box);box.append(EL('div','rl','選擇秘境'),EL('div','sm',`你的戰力 ${fmtN(lastPow)} · 秘境妖獸會隨進度變強`));
+  HST.forEach((h,i)=>{const lk=P.r<SUN[i],rec=Math.round(basePow(SLV[i]+1)*.9);row(box,`${h[0]}`,lk?`${realmName(SUN[i])}開放`:`推薦戰力 ${fmtN(rec)} · 掉落${h[1]} · 妖王：${h[2][3]}${P.hc&&P.hc[i]?` · 已通關 ${P.hc[i]} 次`:''}`,lk?'未開放':'進入',()=>huntStart(i),lk,lastPow>=rec?'#7dffa0':'#ffb15c')})}};
 const SLV=[0,2,5,8,12,17],SUN=[0,2,4,8,12,16];function huntStart(i){mainHunt(i)}
 function mainHunt(i){const c={i,main:1};try{const q=qNow();if(q&&q.t==='kill'&&RS[q.reg]===i){if(q.el){c.bn=q.mob;c.need=3}else c.nm=[q.mob,q.mob,q.mob,HST[i][2][3]]}}catch(e){}batStart(c)}
 function batStart2D(cfg){if(trib||HU)return;const i=cfg.i;closePg();if(curReg!=='city')teleport('city');const st=stats();smpPre();hImg('fm'+i);for(let k=0;k<4;k++){dImg('ma'+i+k);dImg('mf'+i+k)}for(const k of['ap'+me.s+me.g,'ad'+me.s,'ac'+me.s,'ab'+me.s,'ae1','ae2','af'+DBG[i],'ag1'])dImg(k);
@@ -3095,7 +3095,7 @@ function batStart2D(cfg){if(trib||HU)return;const i=cfg.i;closePg();if(curReg!==
 function ldPar(f){const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:901;background:#0b0716 url(art/ld'+(1+Math.floor(Math.random()*4))+'.webp) center top/cover no-repeat;transition:opacity .6s';o.innerHTML='<div style="position:absolute;inset:0;background:linear-gradient(transparent 66%,rgba(5,3,14,.88))"></div><div style="position:absolute;left:0;right:0;bottom:calc(max(36px,env(safe-area-inset-bottom)) + 52px);text-align:center;font:700 30px \'Ma Shan Zheng\',\'LXGW WenKai TC\',\'Noto Serif TC\',serif;letter-spacing:.3em;color:#ffe9b0;text-shadow:0 2px 10px #000,0 0 14px rgba(255,200,90,.6)">進入戰場中</div><div style="position:absolute;left:12%;right:12%;bottom:calc(max(36px,env(safe-area-inset-bottom)) + 24px);height:8px;border-radius:6px;background:rgba(0,0,0,.55);border:1px solid rgba(232,195,117,.7);overflow:hidden"><i style="display:block;height:100%;width:4%;background:linear-gradient(90deg,#b8791a,#ffd36b,#fff3c4);transition:width .25s"></i></div>';document.body.append(o);const bar=o.querySelector('i');let gone=0;const off=()=>{if(gone)return;gone=1;removeEventListener('message',h);clearInterval(iv);o.style.opacity=0;setTimeout(()=>o.remove(),650)};const h=e=>{const m=e.data;if(!m||e.source!==f.contentWindow)return;if(m.t==='ldP')bar.style.width=Math.max(4,Math.round(m.f*100))+'%';else if(m.t==='ldDone')off()};addEventListener('message',h);const iv=setInterval(()=>{if(!f.isConnected)off()},500);setTimeout(off,25000)}
 function batStart(cfg){if(trib||HU||RF||RF3)return;const i=cfg.i;closePg();if(curReg!=='city')teleport('city');const st=stats();
  HU={cfg,i,t:0,kills:0,need:cfg.need!=null?cfg.need:20,tl:cfg.time||0,boss:0,done:0,hp:st.hp,ult:Math.min(100,ult),fts:[],vs:[],loot:{xp:0,st:0},rec:cfg.rec||basePow(SLV[i]+1)*.9,msg:'',mt:0,three:1};
- const f=document.createElement('iframe');f.src='rift3d.html?v=167';f.id='rf3';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:900;background:#0b0716';document.body.append(f);ldPar(f);
+ const f=document.createElement('iframe');f.src='rift3d.html?v=168';f.id='rf3';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:900;background:#0b0716';document.body.append(f);ldPar(f);
  RF3={f,sw:null,opt:{hunt:1},hunt:HU,ok:false,to:setTimeout(()=>{if(RF3&&!RF3.ok)rift3dFail()},12000)};smpPre();setMusic('tower')}
 function huntCfg(H){const C=H.cfg,i=H.i,lv=C.lv!=null?C.lv:Math.min(MAXR,SLV[i]),blv=C.blv!=null?C.blv:lv,k=RMK;
  return{i,need:H.need,time:H.tl,wild:C.wild?1:0,duel:C.duel||null,fw:C.fw||null,tw:C.tw?1:0,qt:C.main?(()=>{try{return '主線：'+qText()}catch(e){return ''}})():'',title:C.name||HST[i][0],nm:C.nm||HST[i][2],bn:C.bn||(C.nm?C.nm[3]:HST[i][2][3]),nhp:Math.round(MHP*Math.pow(1.35,lv)*k(lv)*1.1),nat:MATK*Math.pow(1.3,lv)*k(lv),bhp:Math.round(MHP*Math.pow(1.35,blv)*k(blv)*(C.bhp||5)),bat:MATK*Math.pow(1.3,blv)*k(blv)*(C.batk||1.5),ak:.6,lv}}
@@ -3107,7 +3107,7 @@ function huntEnd(win){const H=HU;if(!H)return;HU=null;$('hunt').classList.remove
   dirty=true;updRank();showPop(win?`${HST[H.i][0]} · 通關`:H.hp<=0?'力竭而退':'離開秘境',tx)}
 $('huX').addEventListener('click',()=>huntEnd(false));$('huU').addEventListener('click',()=>{if(HU&&HU.ult>=100)huntUlt()});
 function hSpawn(H,W,Hh,boss){if(!boss)H.spawned++;const C=H.cfg,lv=boss&&C.blv!=null?C.blv:C.lv!=null?C.lv:Math.min(MAXR,SLV[H.i]+Math.min(3,Math.floor(H.kills/6))),k=boss?3:Math.floor(Math.random()*3),m={k,lv,boss,x:W*(.15+Math.random()*.7),y:-90,tx:W*(boss?.5:.15+Math.random()*.7),ty:Hh*(boss?.27:.17+Math.random()*.2),ph:Math.random()*7,cd:1.5+Math.random()*2,hit:0};
-  m.mhp=Math.round(MHP*Math.pow(1.35,lv)*RMK(lv)*(boss?(C.bhp||5):1.1));m.hp=m.mhp;m.atk=MATK*Math.pow(1.3,lv)*RMK(lv)*(boss?(C.batk||1.5):1);m.def=2*Math.pow(1.28,lv)*RMK(lv);H.mobs.push(m);if(boss){H.msg=`首領 ${C.bn||HST[H.i][2][3]} 現身！`;H.mt=2.5;sfx('gong',0,.6)}}
+  m.mhp=Math.round(MHP*Math.pow(1.35,lv)*RMK(lv)*(boss?(C.bhp||5):1.1));m.hp=m.mhp;m.atk=MATK*Math.pow(1.3,lv)*RMK(lv)*(boss?(C.batk||1.5):1);m.def=2*Math.pow(1.28,lv)*RMK(lv);H.mobs.push(m);if(boss){H.msg=`妖王 ${C.bn||HST[H.i][2][3]} 現身！`;H.mt=2.5;sfx('gong',0,.6)}}
 function hHit(H,m,mul,sk,col,ls,fixed){if(m.hp<=0)return;const st=yjHit(stats(),sk),cr=!fixed&&Math.random()*100<st.crit;if(!fixed&&Math.random()>hc(st.hit,60*Math.pow(1.25,m.lv))){H.fts.push({x:m.x,y:m.y,t:'閃避',c:'#9fb0c8',t0:H.t});return}
   let d=fixed?mul:Math.max(1,st.atk*mul-m.def*(1-mobDf(m))*.5)*rnd(.9,1.1)*(cr?st.cm/100:1)*(sk?(1+st.skd/100)*(1+st.eld/100):1)*Math.max(.5,Math.min(1.6,st.pow/H.rec))*(KE(me.s,H.i)?1.15:1);d=Math.round(d);m.hp-=d;m.hit=.12;H.fts.push({x:m.x+rnd(-20,20),y:m.y-30,t:(cr?'會心 ':'')+fmtN(d),c:cr?'#ffd36b':col||'#fff',big:cr||sk,t0:H.t});H.ult=Math.min(100,H.ult+(sk?3:6));SX('sfx_'+SN[me.s]+(sk?'_boom':'_hit'),sk?.7:.5,'hit',me.s,.5);if(cr)smp('sfx_hit_crit',.45);if(cr)hFx(H,'ae2',0,m.x,m.y,160,.3);
   {const lv=(st.leech||0)+(ls||0)*100;if(lv&&!fixed)H.hp=Math.min(st.hp,H.hp+d*lv/100)}if(m.hp<=0){hFx(H,'ae2',6,m.x,m.y,m.boss?340:170,.55);hFx(H,'mf'+H.i+m.k,7,m.x,m.y,m.boss?320:190,.55);const xp=Math.round((18+m.lv*12)*(m.boss?12:1.6)*(1+st.xpb/100)*socRate()*RXP()*2.2);H.loot.xp+=xp;H.loot.st+=Math.round((3+m.lv*2)*(m.boss?15:1.5));H.fts.push({x:m.x,y:m.y-60,t:'修為 +'+fmtN(xp),c:'#a8f5b8',t0:H.t});P.kc++;bpAdd(1);dlAdd('kill');if(P.gdK.d===today())P.gdK.n++;SX('sfx_monster_die',.55,'kill',0,.6);if(m.boss)H.done=1;else H.kills++;qHunt(H,m)}}
@@ -3167,7 +3167,7 @@ function huntLoop(now){const H=HU;if(!H)return;const dt=Math.min(.05,(now-huntLo
   if(H.intro>0){const G=dImg('ag1'),a=Math.min(1,H.intro/.35);g.save();g.globalAlpha=a;if(G){const sc=Math.max(W/G.width,Hh/G.height);g.drawImage(G,(W-G.width*sc)/2,(Hh-G.height*sc)/2,G.width*sc,G.height*sc)}else{g.fillStyle='#0a1020';g.fillRect(0,0,W,Hh)}
     const k=Math.min(1,(1.7-H.intro)/.3);g.textAlign='center';g.lineWidth=6;g.strokeStyle='rgba(6,6,20,.95)';g.font=`${86*(1.5-.5*k)}px "XianBrush","Noto Serif TC",serif`;g.shadowColor='#ffb84a';g.shadowBlur=30;g.fillStyle='#ffe9b0';g.strokeText('對決',W/2,Hh*.52);g.fillText('對決',W/2,Hh*.52);g.shadowBlur=0;
     g.font='900 22px "Noto Serif TC",serif';g.lineWidth=5;g.fillStyle='#ffd0d0';const en=H.cfg.bn||H.cfg.name||HST[H.i][2][3];g.strokeText(en,W/2,Hh*.3);g.fillText(en,W/2,Hh*.3);g.fillStyle='#d6f6ff';const mn=`【${SECTS[me.s].n}】${me.n} · 戰力 ${fmtN(st.pow)}`;g.strokeText(mn,W/2,Hh*.7);g.fillText(mn,W/2,Hh*.7);g.restore()}
-  $('huP').style.width=Math.min(100,H.need?H.kills/H.need*100:100)+'%';$('huT').textContent=(H.boss?'首領戰':`獵妖 ${H.kills} / ${H.need}`)+(H.tl>0?` · 剩 ${Math.ceil(H.tl)} 秒`:'');$('huH').style.width=Math.max(0,H.hp/st.hp*100)+'%';$('huU').classList.toggle('rdy',H.ult>=100);$('huU').style.setProperty('--u',H.ult+'%');
+  $('huP').style.width=Math.min(100,H.need?H.kills/H.need*100:100)+'%';$('huT').textContent=(H.boss?'妖王戰':`獵妖 ${H.kills} / ${H.need}`)+(H.tl>0?` · 剩 ${Math.ceil(H.tl)} 秒`:'');$('huH').style.width=Math.max(0,H.hp/st.hp*100)+'%';$('huU').classList.toggle('rdy',H.ult>=100);$('huU').style.setProperty('--u',H.ult+'%');
   if(H.done){H.done++;if(H.done>70){huntEnd(true);return}}else if(H.hp<=0){huntEnd(false);return}
   requestAnimationFrame(huntLoop)}
 {const o=PG.act.r;PG.act.r=p=>{o(p);const box=p.querySelector('.chbox'),r=row(box,'御劍獵妖','御劍飛入秘境刷怪 · 不限次數 · 修為、材料、裝備的主要來源','進入',()=>openPg('hunt'),false,'#f2d38a');box.insertBefore(r,box.firstChild)}}
@@ -3291,7 +3291,7 @@ $('enter').addEventListener('click',()=>{document.body.classList.add('shell');if
 /* 主線：對話直接開啟，擊殺與材料改在歷練秘境累積 */
 $('trk').addEventListener('click',e=>{if(!shOn||!P||trib)return;if(e.target.closest&&e.target.closest('#trkUp'))return;e.stopImmediatePropagation();const q=qNow();
   if(q.t==='talk'||q.t==='choice'){shClose();openTalk(npcById(q.npc))}
-  else if(q.t==='kill'||q.t==='mat'){shSet('world');setTimeout(()=>{try{tgGo('map')}catch(e){}},30);toast(`前往「${HST[RS[q.reg]][0]}」${q.el?'擊敗首領':'獵妖'}`)}
+  else if(q.t==='kill'||q.t==='mat'){shSet('world');setTimeout(()=>{try{tgGo('map')}catch(e){}},30);toast(`前往「${HST[RS[q.reg]][0]}」${q.el?'擊敗妖王':'獵妖'}`)}
   else if(q.t==='realm'){try{tgGo('cult',()=>openPg('cult'))||openPg('cult')}catch(e){openPg('cult')}}},true);
 function qHunt(H,m){if(H.cfg.main){const q=qNow();if(RS[q.reg]===H.i){
     if(q.t==='kill'&&(q.el?m.boss:!m.boss)){P.qn=(P.qn||0)+1;if(P.qn>=q.n)qDone();else updTrack()}
@@ -3312,7 +3312,7 @@ dunStart=function(gd){if(trib||HU)return;if(gd?P.gdB===today():dunLeft()<=0)retu
     else{P.dn.n++;P.dnT++;const no=YB.map((_,i)=>i).filter(i=>!P.yb.includes(i));if(no.length&&Math.random()<.5){const i=no[Math.floor(Math.random()*no.length)];P.yb.push(i);ex=`\n獲得異寶「${YB[i][0]}」！`;updRank()}}
     showPop('禁地通關',`獲得${rwText(rw)}、${mk} ×12。${ex}`);giveRw(rw);sfx('gong')}})};
 function bossFight(k){if(trib||HU)return;shClose();const lv=REG[k].lv[1]+2;
-  batStart({i:RS[k],name:BOSS[k][0],need:0,blv:lv,bhp:30,batk:2,bn:BOSS[k][0],rec:recFor(k)*2.5,onEnd(win){
+  batStart({i:RS[k],name:BOSS[k][0],need:0,blv:lv,bhp:30,batk:2,bn:BOSS[k][0],hg:1,wb:k,rec:recFor(k)*2.5,onEnd(win){
     if(!win){showPop('挑戰失敗',`${BOSS[k][0]}仍在${REG[k].n}，提升戰力後再來。`);return}
     P.boss[k]=Date.now();dlAdd('boss');bpAdd(50);const wk=pillWk(),fb=P.bpw!==wk;if(fb)P.bpw=wk;const rw={st:300+lv*40,xd:15};showPop(`擊敗世界王：${BOSS[k][0]}`,`獲得${rwText(rw)}${fb?'、突破丹 1（本週首殺）':''}，以及仙品裝備 1 件。下次重生：2 小時後。`);giveRw(rw);if(fb)pillGain(1);giveItemR(lv,3);sfx('gong')}})}
 
@@ -3804,7 +3804,7 @@ function ultText(g,msg,x,y,Hh,k,col,a){const cs=[...msg],n=cs.length,fs=Math.min
 /* ---------- 渡劫場景 ---------- */
 const TBS={on:0,bolts:[],rings:[],flash:0,shake:0,t:0,last:0,bg:null,rain:[]};{const im=new Image();im.onload=()=>{TBS.bg=im};im.src='art/t_peak.webp'}
 const tbCol=()=>trib&&trib.big?['#cfe8ff','#cfe8ff','#c9a8ff','#c9a8ff','#ffe08a','#ffe08a','#ff7a7a'][Math.min(6,Math.floor(P.r/4))]:'#ff9ac0';
-function tb3Open(){if(TBS.f)return;TBS.three=0;const f=document.createElement('iframe');f.src='rift3d.html?v=167';f.id='rf3t';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:14;pointer-events:none;background:#04050c';document.body.append(f);TBS.f=f;TBS.to=setTimeout(()=>{if(!TBS.three)tb3Close()},12000)}
+function tb3Open(){if(TBS.f)return;TBS.three=0;const f=document.createElement('iframe');f.src='rift3d.html?v=168';f.id='rf3t';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:14;pointer-events:none;background:#04050c';document.body.append(f);TBS.f=f;TBS.to=setTimeout(()=>{if(!TBS.three)tb3Close()},12000)}
 function tb3Close(){clearTimeout(TBS.to);if(TBS.f){TBS.f.remove();TBS.f=null}TBS.three=0;$('tbPg').style.background=''}
 function tb3Res(ok){if(TBS.three&&TBS.f)TBS.f.contentWindow.postMessage({t:'res',ok:ok?1:0},'*')}
 addEventListener('message',e=>{const m=e.data;if(!TBS.f||!m||e.source!==TBS.f.contentWindow)return;if(m.t==='ready'){const st=stats();TBS.f.contentWindow.postMessage({t:'init',cfg:{trib:1,s:me.s,g:me.g,r:Math.min(6,Math.floor(P.r/4)),name:'你',hp:st.hp,atk:1,crit:0,cm:150,dt:0,ty:[0,0,0,0],tu:0,rl:null,sm:0,war:null}},'*');setTimeout(()=>{if(TBS.f){TBS.three=1;$('tbPg').style.background='transparent'}},1200)}else if(m.t==='nogl')tb3Close()});
@@ -3958,7 +3958,7 @@ function ycUI(p,E){const Y=ycNorm(),big=Math.floor(P.r/4),done=()=>{dirty=true;u
 
 /* ---------- 天道裂痕 3D（內嵌頁 rift3d.html，以訊息往來） ---------- */
 let RF3=null;const riftStart0=sw=>{riftStart.old=1;try{riftStart(sw)}finally{riftStart.old=0}};
-function rift3d(sw,opt){const st=stats(),f=document.createElement('iframe');f.src='rift3d.html?v=167';f.id='rf3';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:900;background:#0b0716';document.body.append(f);ldPar(f);
+function rift3d(sw,opt){const st=stats(),f=document.createElement('iframe');f.src='rift3d.html?v=168';f.id='rf3';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:900;background:#0b0716';document.body.append(f);ldPar(f);
  RF={three:1,t:0,x:0,z:0,y:60,yaw:0,hp:st.hp,ult:Math.min(100,ult),atk:0,cd:[1,2.5,4,6,8],mobs:[],bots:[],gems:[],fx:[],fts:[],zap:[],carry:{},kills:0,pk:0,xp:0,st:0,pose:0,pt:0,shake:0,idol:0,jx:0,jy:0,dir:1,resp:[],msg:'',mt:0,big:0,warn:0,pals:[],sw:sw||null};
  RF3={f,sw:sw||null,opt:opt||null,ok:false,to:setTimeout(()=>{if(RF3&&!RF3.ok)rift3dFail()},12000)};if(sw)RF3.cw=setInterval(()=>smp('sfx_w_crowd',.22),2100);smpPre();setMusic(sw?'sw':'rift')}
 function rift3dClose(){if(RF3){clearTimeout(RF3.to);clearInterval(RF3.cw);RF3.f.remove();RF3=null}}
@@ -4132,7 +4132,7 @@ function drawLogin(t){const w=st.width/DPR,h=st.height/DPR,g=sg;g.setTransform(D
 $('create').addEventListener('click',e=>{if(cardOn||!ldDone)return;cardOn=true;$('create').classList.add('cardOn');auInit();sfx('gong',0,.6);$('ld').style.display='none';$('card').classList.add('on');$('logo').classList.add('small')});
 
 /* ======================= 無夜仙城 · 新系統（靈獸線／秘境／法相陰神／洞天／領地戰／天道傳承／飛升） ======================= */
-const MJN=[['青藤秘境','藤妖王',4],['玄龜洞天','石龜長老',7],['碧波幽谷','水蛟',10],['赤砂遺陣','沙傀儡王',13],['寒淵冰窟','冰魄',16],['雷音古寺','雷獸',19],['幽冥血池','血魔',24],['星隕荒原','隕星魔',28],['九天殘卷','天劫影',32]];
+const MJN=[['青藤秘境','藤妖王',4],['玄龜洞天','石龜長老',7],['碧波幽谷','碧波蛟王',10],['赤砂遺陣','沙傀儡王',13],['寒淵冰窟','寒淵冰螭',16],['雷音古寺','雷獸',19],['幽冥血池','血池老妖',24],['星隕荒原','隕星魔',28],['九天殘卷','天劫影',32]];
 const TTL=[['初登仙途','境界達到結丹',()=>P.r>=8,1],['元嬰真君','境界達到元嬰',()=>P.r>=12,2],['化神大能','境界達到化神',()=>P.r>=16,3],['秘境行者','九大秘境全部通關',()=>(P.mj&&P.mj.cl||[]).filter(Boolean).length>=9,4],['領地之主','同時佔領 3 處領地',()=>swTzOwn()>=3,4],['劫竅圓滿','九大劫竅全部淬鍊滿',()=>(P.jq||[]).every(x=>x>=10),6],['靈獸宗師','三隻靈獸都融合',()=>(P.pets||[]).every(x=>x&&x.sg>=2),5],['天道傳人','境界達到渡劫',()=>P.r>=32,8]];
 function ns2Norm(){const g=(k,d)=>{if(P[k]==null)P[k]=d};g('mj',{d:'',n:0,cl:[]});g('mnt',-1);g('fxs',0);g('fxa',0);g('ysd',null);g('dt',{lv:1,t:Date.now(),pets:0});g('tz',{d:'',n:0,own:{}});g('tt',-1);g('asc',0);g('grad',P.r>=20?1:0);g('pbt',{d:'',n:0});if(P.mj.d!==today()){P.mj.d=today();P.mj.n=0}if(P.tz.d!==today()){P.tz.d=today();P.tz.n=0}if(P.pbt.d!==today()){P.pbt.d=today();P.pbt.n=0}for(const x of P.pets||[])if(x&&x.sg==null)x.sg=0}
 function swTzOwn(){ns2Norm();const n=Date.now();return Object.values(P.tz.own).filter(t=>t>n).length}
@@ -4166,7 +4166,7 @@ PG.mj.r=p=>{ns2Norm();const bx=EL('div','chbox full');p.append(bx);const M=P.mj,
     row(bx,`${m[0]}${cl?' · 已通關':''}`,`${m[1]} · ${lk?realmName(m[2])+'開放':'建議戰力 '+fmtN(basePow(lv+1))}${cl?' · 掃蕩':''} · 靈石 ${fmtN(rew.st)} 心得 ${rew.xd} 突破丹 ${rew.pill}`,lk?'未開':cl?'掃蕩':'挑戰',()=>{if(M.n>=2){toast('今日次數已用完');return}
       const give=(first)=>{P.st+=rew.st;P.xd+=rew.xd;if(first)P.pill+=rew.pill;else P.pill+=0;const av=Object.keys(MATREG).filter(k=>P.r>=MATREG[k][1]),mk=av[av.length-1];if(mk)P.mats[mk]=(P.mats[mk]||0)+10*(j+1);dirty=true;updRank()};
       if(cl){M.n++;give(0);showPop(`${m[0]} · 掃蕩`,`靈石 +${fmtN(rew.st)}\n神通心得 +${rew.xd}\n材料 +${10*(j+1)}`);renderPg();return}
-      M.n++;dirty=true;batStart({i:j%6,name:m[0],need:12+j,boss:1,lv,blv:lv+1,time:90,rec:basePow(lv+1)*.9,onEnd(win){if(win){M.cl[j]=1;give(1);showPop(`${m[0]} · 通關`,`首次通關\n靈石 +${fmtN(rew.st)}\n神通心得 +${rew.xd}\n突破丹 +${rew.pill}`)}else showPop(m[0],'挑戰失敗。')}})},lk||M.n>=2)})}
+      M.n++;dirty=true;batStart({i:j%6,name:m[0],bn:m[1],need:12+j,boss:1,lv,blv:lv+1,time:90,rec:basePow(lv+1)*.9,onEnd(win){if(win){M.cl[j]=1;give(1);showPop(`${m[0]} · 通關`,`首次通關\n靈石 +${fmtN(rew.st)}\n神通心得 +${rew.xd}\n突破丹 +${rew.pill}`)}else showPop(m[0],'挑戰失敗。')}})},lk||M.n>=2)})}
 /* ---------- 法相 覺醒／升星、陰神 派遣 ---------- */
 HOME.push(['fy','法相陰神','相',0,0]);PG.fy={t:'法相 · 陰神',back:'home',help:'法相可以覺醒與升星，陰神可以出竅派遣，離線也會帶回資源。'};UNL.fy=12;UNLN.fy='法相陰神';HGRP[0][1].push('fy');
 PG.fy.r=p=>{ns2Norm();const bx=EL('div','chbox full');p.append(bx);bx.append(EL('div','rl',`法相 ${P.fx} 重 · ${P.fxa?'已覺醒':'未覺醒'} · ${P.fxs}/5 星`));
@@ -4303,7 +4303,7 @@ const xjRwT=rw=>[rw.y&&`仙玉 ${fmtN(rw.y)}`,rw.st&&`靈石 ${fmtN(rw.st)}`,...
 const xjHas=c=>(!c.y||P.xjy>=c.y)&&(c.m||[]).every(([k,n])=>xjN(k)>=n);
 function xjPay(c,why){if(!xjHas(c))return false;if(c.y)xjAdd('y',-c.y,why);for(const[k,n]of c.m||[])xjAdd(k,-n,why);return true}
 const xjLack=c=>[c.y&&P.xjy<c.y&&`仙玉差 ${fmtN(c.y-P.xjy)}`,...(c.m||[]).filter(([k,n])=>xjN(k)<n).map(([k,n])=>`${xjName(k)}差 ${n-xjN(k)}`)].filter(Boolean).join('、');
-const XSRC={ls:'每日修行、下界秘境、NPC 商城',qx:'週常、中界秘境、NPC 商城',tc:'上界週常、秘境首領、NPC 商城',yh:'每日修行、心法修習、NPC 商城',ct:'每日歷練、懸賞委託、週常、NPC 商城',sy:'修習自選、門派協作、NPC 商城',sl:'靈獸試煉、週常、NPC 商城',jp:'劍冢秘境、世界王、NPC 商城',
+const XSRC={ls:'每日修行、下界秘境、NPC 商城',qx:'週常、中界秘境、NPC 商城',tc:'上界週常、秘境妖王、NPC 商城',yh:'每日修行、心法修習、NPC 商城',ct:'每日歷練、懸賞委託、週常、NPC 商城',sy:'修習自選、門派協作、NPC 商城',sl:'靈獸試煉、週常、NPC 商城',jp:'劍冢秘境、世界王、NPC 商城',
  tp:'七日修行簿、世界王週貢獻、NPC 商城（每週限 12）',cd:'秘境週挑戰、月活動、NPC 商城',ctj:'秘境週挑戰（中界起）、世界王保底、仙元商城',cxj:'上界世界王、終局秘境保底、仙元商城',fz:'上界秘境、每週世界王保底、仙元商城',tm:'上界世界王保底、仙元商城',y:'每日修行（每項 100～300）、行事曆活動'};
 const xjSrc=c=>'取得途徑：'+[...new Set([c.y&&P.xjy<c.y?'y':null,...(c.m||[]).filter(([k,n])=>xjN(k)<n).map(([k])=>k)].filter(Boolean))].map(k=>`${xjName(k)}：${XSRC[k]||'NPC 商城'}`).join('\n');
 
@@ -4349,13 +4349,13 @@ const XWK=()=>[['w1','七日修行簿','本週有 5 天領過每日修行（全�
  ['w5','週末限時歷練','週六、週日各完成 1 場戰鬥',E=>!!(E.W.sat&&E.W.sun),{y:250,m:[[xjG(),5]]},E=>`${(E.W.sat?1:0)+(E.W.sun?1:0)} / 2`],
  ['w6','週成就 · 100','週活躍達 100',E=>(E.W.pts||0)>=100,{y:200,m:[[xjG(),2]]},E=>`${Math.min(100,E.W.pts||0)} / 100`],['w7','週成就 · 200','週活躍達 200',E=>(E.W.pts||0)>=200,{y:250,m:[[xjG(),4]]},E=>`${Math.min(200,E.W.pts||0)} / 200`],['w8','週成就 · 300','週活躍達 300',E=>(E.W.pts||0)>=300,{y:300,m:[[xjG(),6]]},E=>`${Math.min(300,E.W.pts||0)} / 300`]];
 const XWE=[['ev_mw','迷霧秘境','週二至週三',[1,2],0,24,'活動日完成 1 場戰鬥',{y:250,m:[['cd',5]]},()=>openPg('act')],['ev_dy','道院共修','週四',[3],0,24,'週四完成 1 次仙友共鬥',{y:200,m:[['ls',10]]},()=>shSet('war')],
- ['ev_lc','靈潮獸襲','週五 20:00–20:20',[4],20,20.34,'活動時段內完成 1 場戰鬥；有預約但沒到場可領參與獎',{y:300,m:[['ct',5]]},()=>shSet('war')],['ev_fd','域外之戰','週六',[5],0,24,'週六在天外天戰場完成 1 場戰鬥；預約後離線也會自動代打',{y:250,m:[[ 'ls',8]]},()=>twBattle('域外之戰')],
+ ['ev_lc','靈潮獸襲','週五 20:00–20:20',[4],20,20.34,'活動時段內完成 1 場戰鬥；有預約但沒到場可領參與獎',{y:300,m:[['ct',5]]},()=>lcBattle()],['ev_fd','域外之戰','週六',[5],0,24,'週六在天外天戰場完成 1 場戰鬥；預約後離線也會自動代打',{y:250,m:[[ 'ls',8]]},()=>twBattle('域外之戰')],
  ['ev_tj','天驕週賽','週日 20:00–20:20',[6],20,20.34,'週日 20:00–20:20 完成 1 場戰鬥',{y:300,m:[['sy',3]]},()=>openPg('rift')]];
 /* ---------- 每月：一個主題、四章 ---------- */
-const XMTH=['沉星秘境','荒族來襲','天河古城'],XMC=[['線索追查',500,20,[['ls',10]]],['秘境解謎',700,25,[['cd',10]]],['道院遠征',800,30,[['tp',1],['qx',5]]],['月末首領與天驕榜',1000,40,[['ls',20],['sy',5]]]];
+const XMTH=['沉星秘境','荒族來襲','天河古城'],XMC=[['線索追查',500,20,[['ls',10]]],['秘境解謎',700,25,[['cd',10]]],['道院遠征',800,30,[['tp',1],['qx',5]]],['月末妖王與天驕榜',1000,40,[['ls',20],['sy',5]]]];
 const XMS=[['tp',1,40],['cd',10,30],['ctj',2,60],['ls',20,20],['yh',10,20],['ct',10,20],['bp',1,80],['bg',1,200]];
 /* ---------- 每季：12 週 ---------- */
-const XQT=['魔界裂隙','荒族南侵','天河墜落','無夜天傾'],XQW=[['異象揭幕',2000],['遠征 · 第一章',1500],['遠征 · 第二章',1500],['遠征 · 第三章',1500],['遠征 · 第四章',1500],['遠征 · 第五章',1500],['遠征 · 第六章',1500],['諸仙之戰 · 一',1500],['諸仙之戰 · 二',1500],['諸仙之戰 · 三',1500],['季度首領',2000],['諸仙之戰 · 決戰',2000]];
+const XQT=['魔界裂隙','荒族南侵','天河墜落','無夜天傾'],XQW=[['異象揭幕',2000],['遠征 · 第一章',1500],['遠征 · 第二章',1500],['遠征 · 第三章',1500],['遠征 · 第四章',1500],['遠征 · 第五章',1500],['遠征 · 第六章',1500],['諸仙之戰 · 一',1500],['諸仙之戰 · 二',1500],['諸仙之戰 · 三',1500],['季度妖王',2000],['諸仙之戰 · 決戰',2000]];
 
 /* ---------- 屬性加總（境界與系統的固定加成在外層再乘境界倍率，符合「每過一個大境界 ×1.5」） ---------- */
 function xjSum(){const A={};const add=(o,k)=>{for(const x in o)A[x]=(A[x]||0)+o[x]*k};
@@ -4511,7 +4511,7 @@ function xjDrop(kind,via){const T=xjTier(),pt=P.xpt,out={y:0,m:[]},add=(k,n)=>{i
    E.M.bossN=(E.M.bossN|0)+1;if(pc(.005))add('tm',1);else if(E.M.bossN>=20&&!E.M.tmG){E.M.tmG=1;add('tm',1)}}}
  if(risk>1)out.y=Math.round(out.y*.85);return out}
 const xjMerge=(a,b)=>{if(!b)return a;a.y=(a.y||0)+(b.y||0);a.st=(a.st||0)+(b.st||0);a.xd=(a.xd||0)+(b.xd||0);for(const[k,n]of b.m||[]){const e=(a.m=a.m||[]).find(x=>x[0]===k);if(e)e[1]+=n;else a.m.push([k,n])}return a};
-const xjPkT=pk=>[pk.st&&`靈石 ${fmtN(pk.st)}`,pk.xd&&`心得 ${pk.xd}`,xjRwT(pk)].filter(Boolean).join('、')||'無';
+const xjPkT=pk=>[pk.st&&`靈石 ${fmtN(pk.st)}`,pk.xd&&`心得 ${pk.xd}`,xjRwT({y:pk.y,m:pk.m})].filter(Boolean).join('、')||'無';
 function xjGrant(pk,why){if(!pk)return;if(pk.st||pk.xd){P.st+=pk.st||0;P.xd=(P.xd|0)+(pk.xd||0)}xjGive({y:pk.y,m:pk.m},why);dirty=true;try{updRank()}catch(e){}}
 
 /* ---------- 每次參與只能選一種方式：手動（出戰）、掛機、離線派遣、掃蕩 ---------- */
@@ -4681,7 +4681,7 @@ function xaUI(p,t){xaNorm();xaCheck();const A=P.xa,E=A.eq;
  const n2=EL('div','xaN2');n2.append(xaBdEl(XFR.length?E.fr:0,20),EL('b',null,me?me.n:'你'));if(A.set.np)n2.style.borderColor=XAQ[XFR[E.fr][1]][1];nm.append(n2);pv.append(nm);p.append(pv);
  p.append(EL('div','sm',`外觀只改變呈現，不加戰力、不影響傷害、活動積分與掉落。外觀徽記 ${A.wh}（重複取得的外觀會轉成徽記，可兌換同品質未擁有的樣式）。`));
  if(t==='tt'){const L=xaCwList();p.append(EL('h4',null,'稱謂'),EL('div','sm','稱謂由系統依宗門職位與本週／本月表現自動給予，職位變了就自動更新，不占頭銜位置。'));const g=EL('div','xaGrid');const mk=(v,n,sub)=>{const c=EL('button','xaC'+(E.cw===v?' on':''));c.append(EL('span','xaCw',n),EL('small',null,sub));c.onclick=()=>{E.cw=v;dirty=true;try{sendMe(true)}catch(e){}xjRe()};g.append(c)};
-  mk('','自動',`目前：${L[0]||'無'}`);for(const n of L)mk(n,n,'點擊固定顯示');mk('x','隱藏稱謂','不顯示');p.append(g);if(!L.length)p.append(EL('div','sm','加入宗門、參加靈潮獸襲或天驕週賽、完成月末首領章節就會有稱謂。'));p.append(EL('h4',null,'頭銜'))}
+  mk('','自動',`目前：${L[0]||'無'}`);for(const n of L)mk(n,n,'點擊固定顯示');mk('x','隱藏稱謂','不顯示');p.append(g);if(!L.length)p.append(EL('div','sm','加入宗門、參加靈潮獸襲或天驕週賽、完成月末妖王章節就會有稱謂。'));p.append(EL('h4',null,'頭銜'))}
  if(t==='fr'||t==='tt'||t==='bd'){const [nm0,L]=XAG[t];const g=EL('div','xaGrid');L.forEach((x,i)=>{const own=!!A[t][i],cur=t==='tt'?E.tt===i:E[t]===i,q=xaQ(t,i),c=EL('button','xaC'+(own?'':' lock')+(cur?' on':''));
    if(t==='fr')c.append(xaFrEl(i,64,1));else if(t==='bd')c.append(xaBdEl(10+i,40));else c.append(EL('span','xaTt',x[0]));
    c.append(EL('b',null,t==='tt'?(x[1]>=6?'競賽':XSTN[x[1]]):x[0]),EL('small',null,own?(cur?'使用中':`【${XAQ[q][0]}】點擊裝備`):(t==='fr'?XFR[i][4]:t==='tt'?x[3]:'外觀商店取得')));c.style.borderColor=XAQ[q][1];
@@ -4856,17 +4856,17 @@ function zxBet(box,I,B){if(!Array.isArray(P.zxb))P.zxb=[];const RN=zxRN(I.N);let
 const MREG=[['靈草','靈草幽谷'],['靈木','青冥夜林'],['赤銅礦','赤焰峽谷'],['寒鐵礦','寒玉雪峰'],['海靈珠','月海仙島、魔淵']];
 const MT={靈石:['通用貨幣：升級神通、法寶、閉關、強化裝備、宣戰','打怪、掛機、分解裝備、每日任務、鎮妖塔、領地戰產出'],
  神通心得:['升級神通與法相','鎮妖塔通關、每日任務、禁地探索、材料秘境、世界王'],
- 突破丹:['大境界突破必需；修為圓滿遇天道壓制時，可用 1 顆提前突破','天道裂痕打怪（小怪 1%、菁英 3%、首領 10%）、世界王每週首殺、秘境首通、坊市、宗門寶庫、煉丹；身上沒有時天道每 3 天賜 1 顆'],
+ 突破丹:['大境界突破必需；修為圓滿遇天道壓制時，可用 1 顆提前突破','天道裂痕打怪（妖物 1%、妖將 3%、妖王 10%）、世界王每週首殺、秘境首通、坊市、宗門寶庫、煉丹；身上沒有時天道每 3 天賜 1 顆'],
  仙元:['NPC 商城高級道具、月卡與通行證','儲值取得'],
- 裝備:['穿戴提升攻擊、氣血、防禦；不要的可分解成靈石','野外打怪（菁英 60%）、首領、禁地探索、材料秘境、世界王（仙品）、陣營戰獎勵'],
+ 裝備:['穿戴提升攻擊、氣血、防禦；不要的可分解成靈石','野外打怪（妖將 60%）、妖王、禁地探索、材料秘境、世界王（仙品）、陣營戰獎勵'],
  異寶:['收藏型寶物，取得就永久生效','禁地探索通關有 50% 機率'],
  戰功:['陣營戰積分，累積到 10／30／80／200 可領獎','陣營戰擊殺敵方（20:00 起兩倍、週六三倍）'],
  宗門貢獻:['到宗門寶庫兌換突破丹、心得、裝備箱','每日宗門點卯、宗門禁地'],
- 裂痕功法殘頁:['參悟孤本功法（萬象歸一經、太初道藏等）','天道裂痕擊殺，菁英機率較高，每日最多 8 頁'],
+ 裂痕功法殘頁:['參悟孤本功法（萬象歸一經、太初道藏等）','天道裂痕擊殺，妖將機率較高，每日最多 8 頁'],
  據點產出:['攻下的靈脈據點每天自動產出','宗門宣戰攻下據點：靈石、材料，大靈脈另有神通心得'],
  修為:['累積滿了就能突破境界','修煉切靈氣珠、打怪、掛機、閉關']};
 for(const[n,r]of MREG)MT[n]=[n==='靈草'||n==='靈木'?'煉丹（突破丹：靈草 ×4、靈木 ×2）、法寶精煉':'煉器、法寶精煉',`${r}打怪、材料秘境、禁地探索、鎮妖塔`];
-for(const t of TB)MT[t[0]]=['天材地寶：結丹以上突破大境界必需','天道裂痕擊殺妖獸與敵對修士（菁英一次 3 顆），每日上限 60；被殺會掉一部分'];
+for(const t of TB)MT[t[0]]=['天材地寶：結丹以上突破大境界必需','天道裂痕擊殺妖獸與敵對修士（妖將一次 3 顆），每日上限 60；被殺會掉一部分'];
 function mtInfo(n){n=String(n||'').replace(/\s*[×x]\s*\d+.*$/,'').trim();if(MT[n])return[n,...MT[n]];for(const k in XM)if(XM[k][0]===n)return[n,XM[k][1],XSRC[k]||'仙坊 NPC 商城'];if(n==='仙玉')return[n,'NPC 商城、行事曆兌換的貨幣',XSRC.y];return null}
 function mTip(n,ev){const I=mtInfo(n);if(!I)return false;document.querySelectorAll('.mTip').forEach(e=>e.remove());const t=EL('div','mTip');t.append(EL('b',null,I[0]));const r=(k,v)=>{const d=EL('div');d.append(EL('em',null,k),EL('span',null,v));t.append(d)};r('功能',I[1]);r('取得處',I[2]);document.body.append(t);
  const W=innerWidth,H=innerHeight,x=ev&&ev.clientX!=null?ev.clientX:W/2,y=ev&&ev.clientY!=null?ev.clientY:H/2,w=t.offsetWidth,h=t.offsetHeight;t.style.left=Math.max(8,Math.min(W-w-8,x-w/2))+'px';t.style.top=(y-h-14>8?y-h-14:Math.min(H-h-8,y+18))+'px';
@@ -4874,17 +4874,17 @@ function mTip(n,ev){const I=mtInfo(n);if(!I)return false;document.querySelectorA
 document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('[data-mt]');if(!el)return;if(el.closest('button')&&!el.closest('.xjCost,.actC'))return;if(mTip(el.dataset.mt,e)){e.stopPropagation();e.preventDefault()}},true);
 
 const ACT={
- 鎮妖塔:['一層一層往上闖，限時擊殺指定數量妖獸，每 5 層出現首領。',[['神通心得','每層通關，越高層越多'],['靈石','通關與擊殺'],['靈草|靈木|赤銅礦|寒鐵礦|海靈珠','依層數輪替；小怪 20%、首領 90%'],['裝備','小怪 8%、首領 60%']]],
+ 鎮妖塔:['一層一層往上闖，限時擊殺指定數量妖獸，每 5 層出現妖王。',[['神通心得','每層通關，越高層越多'],['靈石','通關與擊殺'],['靈草|靈木|赤銅礦|寒鐵礦|海靈珠','依層數輪替；妖物 20%、妖王 90%'],['裝備','妖物 8%、妖王 60%']]],
  世界王:['各區世界王每 2 小時重生，打倒必得仙品裝備。',[['靈石','擊敗必得'],['神通心得','擊敗必得'],['裝備','仙品 1 件'],['突破丹','每週首殺 1 顆'],['仙玉','世界王巡狩'],['地階心法殘片|天階心法殘片|仙階心法殘片','依世界階段，機率掉落＋保底'],['突破令','世界王週貢獻']]],
  禁地探索:['限次挑戰，需擊殺 11 隻才算通關；失敗不扣次數。',[['靈石','通關'],['神通心得','通關'],['靈草|靈木|赤銅礦|寒鐵礦|海靈珠','依境界 ×12'],['裝備','2 件'],['異寶','50% 機率'],['宗門貢獻','宗門禁地 +40']]],
- 天道裂痕:['3D 自由飛行戰場，正魔可互殺；被殺會掉落帶著的天材地寶。',[['九轉靈芝|龍血晶|星隕鐵|鳳凰羽|玄冥水精|混沌石','小怪 40%、菁英一次 3 顆，每日上限 60'],['突破丹','小怪 1%、菁英 3%、首領 10%（不計每週上限）'],['裂痕功法殘頁','每日最多 8 頁'],['靈石','擊殺'],['修為','擊殺']]],
+ 天道裂痕:['3D 自由飛行戰場，正魔可互殺；被殺會掉落帶著的天材地寶。',[['九轉靈芝|龍血晶|星隕鐵|鳳凰羽|玄冥水精|混沌石','妖物 40%、妖將一次 3 顆，每日上限 60'],['突破丹','妖物 1%、妖將 3%、妖王 10%（不計每週上限）'],['裂痕功法殘頁','每日最多 8 頁'],['靈石','擊殺'],['修為','擊殺']]],
  材料秘境:['六大區域的材料副本，通關必得該區材料。',[['靈草|靈木|赤銅礦|寒鐵礦|海靈珠','通關 ×8，擊殺 20%'],['神通心得','通關'],['裝備','通關 1 件（寶品或仙品）'],['靈石','擊殺']]],
  每日歷練:['每天 3 場，秘境、鎮妖塔、世界王、禁地、野外都算。',[['靈石','每場'],['神通心得','每場'],['淬體髓','每日歷練材料']]],
  秘境:['秘境奇遇每天 3 次，首通必得突破丹。',[['突破丹','首通'],['仙玉','每次'],['靈砂|青玄玉|太初晶','依世界階段 ×2'],['地階心法殘片|天階心法殘片|仙階心法殘片','機率掉落＋保底'],['法則碎片','上界'],['靈石','每次'],['神通心得','每次']]],
  宗門宣戰:['30 秒破陣，再混戰 10 分鐘比擊殺數。',[['靈石','參戰獎勵'],['據點產出','攻下據點每日產出']]],
  領地戰:['三處領地用 3D 戰場爭奪，佔領 24 小時。',[['靈石','佔領後每日領取'],['神通心得','佔領後每日領取']]],
  陣營戰:['正道對魔修，20:00–20:20 戰功兩倍，週六三倍。',[['戰功','擊殺敵方'],['靈石','戰功 10／30／80／200'],['神通心得','戰功 60、150'],['裝備','戰功 400：3 件']]]};
-for(const[n,r]of MREG)for(const reg of r.split('、'))ACT[reg]=['野外歷練地圖，可打怪、掛機，也會遇到世界王。',[[n,'小怪 25%、菁英 80%'],['裝備','小怪 12%、菁英 60%'],['靈石','擊殺'],['修為','擊殺'],['突破丹','菁英 3%（計每週上限）']]];
+for(const[n,r]of MREG)for(const reg of r.split('、'))ACT[reg]=['野外歷練地圖，可打怪、掛機，也會遇到世界王。',[[n,'妖物 25%、妖將 80%'],['裝備','妖物 12%、妖將 60%'],['靈石','擊殺'],['修為','擊殺'],['突破丹','妖將 3%（計每週上限）']]];
 function actSheet(n,go){const A=ACT[n];if(!A||(P&&P.actSk&&P.actSk[n])){go();return}document.querySelectorAll('.actM').forEach(e=>e.remove());const M=EL('div','actM'),D=EL('div','actD');M.append(D);M.onclick=e=>{if(e.target===M)M.remove()};
  D.append(EL('h3',null,n),EL('p',null,A[0]),EL('div','actT','可能掉落'));const L=EL('div','actL');
  for(const[ns,note]of A[1]){const r=EL('div','actR'),cs=EL('div','actCs');for(const x of ns.split('|')){const c=EL('span','actC',x);if(mtInfo(x))c.dataset.mt=x;cs.append(c)}r.append(cs,EL('small',null,note||''));L.append(r)}
@@ -4909,7 +4909,7 @@ const DTM={d1:['天靈破虛丹','仙人體魄「天靈（仙力）」升級用'
  zt:['周天靈液','煉虛：仙人體魄「周天層」覺醒',33],qp:['器靈魄','合體：本命法寶「器靈覺醒」',33],tg:['天罡星砂','大乘：法相升星',33],qm:['青木靈髓','大乘：靈獸進化',33],lj:['雷劫殘晶','渡劫：仙人體魄「雷紋層」覺醒',33],xmj:['仙脈晶','真仙：五穴進化「仙脈」',33],tds:['天道碎片','真仙起：天道感悟；玄仙：器魂合一',33],dgj:['道果結晶','金仙：道果',33],zf:['紫府雲露','陰神升級、突破',33],cx:['赤霄金','異寶升級',33]};
 for(const k in DTM)XM[k]=DTM[k];
 Object.assign(XSRC,{d1:'每日修行、天道裂痕斬妖、世界王、NPC 商城',d2:'每日修行、天道裂痕斬妖、世界王、NPC 商城',d3:'每日修行、天道裂痕斬妖、世界王、NPC 商城',d4:'每日修行、天道裂痕斬妖、世界王、NPC 商城',d5:'每日修行、天道裂痕斬妖、世界王、NPC 商城',
- zt:'煉虛起：天道裂痕菁英與首領、世界王、NPC 商城',qp:'合體起：天道裂痕菁英與首領、世界王、NPC 商城',tg:'大乘起：天道裂痕菁英與首領、世界王、NPC 商城',qm:'大乘起：天道裂痕菁英與首領、世界王、NPC 商城',lj:'渡劫起：天道裂痕菁英與首領、世界王、NPC 商城',xmj:'真仙起：天道裂痕菁英與首領、世界王、NPC 商城',tds:'真仙起：天道裂痕菁英與首領、世界王、NPC 商城',dgj:'金仙：天道裂痕首領、世界王、NPC 商城',zf:'化神起：材料秘境、天道裂痕、世界王、NPC 商城（之後小世界產出）',cx:'元嬰起：材料秘境、天道裂痕、世界王、NPC 商城'});
+ zt:'煉虛起：天道裂痕妖將與妖皇、世界王、NPC 商城',qp:'合體起：天道裂痕妖將與妖皇、世界王、NPC 商城',tg:'大乘起：天道裂痕妖將與妖皇、世界王、NPC 商城',qm:'大乘起：天道裂痕妖將與妖皇、世界王、NPC 商城',lj:'渡劫起：天道裂痕妖將與妖皇、世界王、NPC 商城',xmj:'真仙起：天道裂痕妖將與妖皇、世界王、NPC 商城',tds:'真仙起：天道裂痕妖將與妖皇、世界王、NPC 商城',dgj:'金仙：天道裂痕妖皇、世界王、NPC 商城',zf:'化神起：材料秘境、天道裂痕、世界王、NPC 商城（之後小世界產出）',cx:'元嬰起：材料秘境、天道裂痕、世界王、NPC 商城'});
 XSRC.tg='化神起：材料秘境、天道裂痕、世界王、NPC 商城';XSRC.qm='化神起：材料秘境、天道裂痕、世界王、NPC 商城（之後靈田產出）';
 const DTRM=[['zf',4],['tg',4],['qm',4],['cx',4],['zt',5],['qp',6],['lj',8],['xmj',9],['tds',9],['dgj',11]];
 const dtBig=()=>Math.floor(P.r/4),dtRealmMats=()=>DTRM.filter(x=>dtBig()>=x[1]).map(x=>x[0]);
@@ -5063,7 +5063,7 @@ try{NEWSYS[10]='金仙期開啟：本命法寶「器魂合一」、天道感悟�
 try{PLAN[10]=['金仙','本命法寶器魂合一、天道感悟深層；雷劫更凶險。','每日：仙人體魄 → 天道感悟 → 高階裂痕。','約 2 個月'];PLAN[11]=['太乙','凝成道果；第一卷終章。','每日：養成衝刺 → 秘境 → 世界王。','約 2 個月'];PLAN[12]=['大羅','大羅金身；第二卷《天外天》開啟。','每日：養成衝刺 → 宗門戰。','約 2 個月'];PLAN[13]=['道祖','道祖法身；目前最高境界，圓滿後可飛升。','每日：養成衝刺；修為滿後渡最後的雷劫。','約 2 個月']}catch(e){}
 REALMOPEN.length=0;REALMOPEN.push(['練氣','仙人體魄五穴、心法、修煉靈氣珠、煉丹'],['築基','煉器（法器）、強化、靈獸、靈田'],['結丹','本命法寶・御劍、天晶鑲嵌、洗煉詞條'],['元嬰','異寶・禁地探索、煉魂塔秘術'],['化神','法相、陰神、下界畢業試煉'],['煉虛','小世界、仙人體魄・周天層'],['合體','領地戰、本命法寶・器靈覺醒'],['大乘','法相・天罡升星、靈獸進化'],['渡劫','渡劫雷劫、仙人體魄・雷紋層'],['真仙','五穴進化・仙脈、天道感悟'],['金仙','本命法寶・器魂合一、天道感悟深層'],['太乙','道果・第一卷終'],['大羅','大羅金身・第二卷開啟'],['道祖','道祖法身（目前最高境界）']);
 AWK.push(['dl','大羅金身',12,'dgj',40,'氣血、防禦 +10%'],['dz','道祖法身',13,'tds',60,'攻擊 +10%、最終傷害加深 +5%']);
-XM.tds[1]='真仙起：天道感悟；金仙：器魂合一；道祖：道祖法身';XM.dgj[1]='太乙：道果；大羅：大羅金身';XSRC.dgj='太乙起：天道裂痕首領、世界王、NPC 商城';
+XM.tds[1]='真仙起：天道感悟；金仙：器魂合一；道祖：道祖法身';XM.dgj[1]='太乙：道果；大羅：大羅金身';XSRC.dgj='太乙起：天道裂痕妖皇、世界王、NPC 商城';
 {const pre=window.dt2Pre;window.dt2Pre=function(o){pre(o);if(!P||!P.awk)return;const h0=o.hp,d0=o.def,a0=o.atk;if(P.awk.dl){o.hp*=1.1;o.def*=1.1}if(P.awk.dz)o.atk*=1.1;o.pow+=Math.round((o.atk-a0)*3+(o.hp-h0)/20+(o.def-d0)*4)};const post=window.dt2Post;window.dt2Post=function(o){post(o);if(P&&P.awk&&P.awk.dz){o.fdd=(o.fdd||0)+5;o.pow+=40}}}
 /* 養成任務改為新規劃（每個大境界一組，對應該章劇情） */
 const tpSum=()=>P.tp?P.tp.lv.reduce((a,b)=>a+b,0):0,awkH=k=>P.awk&&P.awk[k]?1:0,brk=(st,r,rw)=>[st,`突破到${REALMS[r/4]}`,()=>P.r,r,'cult',rw];
@@ -5390,7 +5390,7 @@ function gdLuSlot(){const d=gdTw(),m=d.getUTCHours()*60+d.getUTCMinutes();for(co
 const gdJdOn=()=>[0,2,4].includes(gdTw().getUTCDay());
 function gdSub(k){const g=gdG();if(!g)return'';gdNorm();
  if(k==='gdh')return`${g.lv} 級`;if(k==='gdl'){const s=gdLuSlot();return s.on?`開爐中 · 剩 ${s.left} 分`:s.nx+' 開爐'}
- if(k==='gdt'){const n=P.gdT.L.filter(t=>!t.got).length;return n?`今日剩 ${n} 張`:'今日已完成'}if(k==='gdj'){if(!gdJdOn())return'週二、四、日開放';const j=g.jd;return j&&j.k===gdWk()?`首領 ${Math.max(0,Math.ceil(j.hp/j.mx*100))}%`:'首領未現身'}
+ if(k==='gdt'){const n=P.gdT.L.filter(t=>!t.got).length;return n?`今日剩 ${n} 張`:'今日已完成'}if(k==='gdj'){if(!gdJdOn())return'週二、四、日開放';const j=g.jd;return j&&j.k===gdWk()?`妖王 ${Math.max(0,Math.ceil(j.hp/j.mx*100))}%`:'妖王未現身'}
  if(k==='gdb')return`戰堂 ${g.bl.w} · 丹堂 ${g.bl.d}`;if(k==='gdk')return`貢獻 ${gdCt()}`;if(k==='gdy')return`陣紋玉 ${g.jw|0}`;if(k==='gdz'){let c='';try{swNorm();c=` · 今日 ${Math.max(0,SWMAX-P.sw.c)}/${SWMAX}`}catch(e){}return'戰舟 '+g.bl.zz+' 級'+c};return''}
 function gdDot(k){const g=gdG();if(!g)return false;gdNorm();if(k==='gdh')return P.gdS!==today();if(k==='gdt')return P.gdT.L.some(t=>!t.got&&gdTDone(t));if(k==='gdl'){const s=gdLuSlot();return s.on&&P.gx>0||gdLuClaimable()}if(k==='gdj')return gdJdOn()&&P.gdJ.n<3;return false}
 window.gdShScene=function(bd){gdNorm();const g=gdG();const sc=EL('div','gsSc'),wd=EL('div','gsW gdS');sc.append(wd);bd.append(sc);
@@ -5492,21 +5492,21 @@ PG.gdy={t:'宗門底蘊',help:'宗門每升 5 級開放一層陣法。點亮陣�
 /* 大陣：全五象 +2% → 存成五項各 +2 */
 for(const id in GDYN)if(GDYN[id][5]){GDYN[id][2]='B'}
 {const o=gdCache;gdCache=function(){o();const g=gdDoc;if(!g||!P.gdTB)return;let nB=0;for(const id in g.tree)if(GDYN[id]&&GDYN[id][2]==='B')nB++;const b=P.gdTB;delete b.B;for(const k of['a','h','d','c','q'])b[k]=(b[k]||0)+2*nB;b.B=0}}
-/* ---------- ⑧ 宗門禁地（宗門首領） ---------- */
+/* ---------- ⑧ 宗門禁地（宗門妖皇） ---------- */
 const GDJB=['噬魂魔猿','九首蛟王','血煞屍尊','玄冥鬼帝','焚天朱雀','太古石魔','萬毒蛛后','天魔幻影'];
 function gdJdState(g){const wk=gdWk();if(!g.jd||g.jd.k!==wk){const pw=Object.values(g.mem).map(m=>m.pw|0).filter(Boolean).sort((a,b)=>a-b),med=pw.length?pw[Math.floor(pw.length/2)]:(lastPow|0)||1000,lv=g.bl.jd|0||1;const mx=Math.round(Math.max(1,Object.keys(g.mem).length)*4*med*(1+.25*(lv-1)));return{k:wk,hp:mx,mx,kill:0,dm:{},b:GDJB[(wk+lv)%GDJB.length],cl:{}}}return g.jd}
 function gdJdAI(g,j){if(!gdJdOn()||j.kill)return 0;const bots=Object.entries(g.mem).filter(([u])=>u.slice(0,3)==='bot');const h=gdTw().getUTCHours();return Math.round(bots.reduce((a,[,m])=>a+(m.pw|0)*.12,0)*Math.min(1,h/22))}
-PG.gdj={t:'宗門禁地',help:'宗門禁地每週二、四、日開放。首領的血量整週累積，全宗一起打。每人每天可挑戰 3 次，每次依傷害獲得貢獻與材料；首領被擊殺後全宗成員都能領擊殺獎勵（陣紋玉進宗門）。禁地等級越高，首領越強、獎勵越多。',r(p){if(gdNeed(p))return;gdNorm();const g=gdG(),j=gdJdState(g),ai=gdJdAI(g,j),hp=Math.max(0,j.hp-ai),lv=g.bl.jd|0||1;gdCur(p);
- const c=EL('div','gdCard gdJd');c.append(EL('i','gdBig ga-b_gdj'),EL('div','gdHallT'));const t=c.lastChild;t.append(EL('b',null,`${j.b} · 禁地 ${lv} 級`));const bar=EL('div','gdHp'),fl=EL('i');fl.style.width=(hp/j.mx*100)+'%';bar.append(fl,EL('em',null,`${fmtN(hp)} / ${fmtN(j.mx)}`));t.append(bar,EL('small',null,j.kill||hp<=0?'首領已伏誅，本週獎勵可領取':gdJdOn()?`今日剩餘挑戰 ${3-P.gdJ.n}/3 次`:'今天不開放（週二、四、日開放）'));p.append(c);
- if(gdJdOn()&&!j.kill&&hp>0)p.append(gdBtn(`挑戰首領（剩 ${3-P.gdJ.n} 次）`,()=>gdJdFight(),P.gdJ.n>=3,'wide gold'));
+PG.gdj={t:'宗門禁地',help:'宗門禁地每週二、四、日開放。妖王的血量整週累積，全宗一起打。每人每天可挑戰 3 次，每次依傷害獲得貢獻與材料；妖王被擊殺後全宗成員都能領擊殺獎勵（陣紋玉進宗門）。禁地等級越高，妖王越強、獎勵越多。',r(p){if(gdNeed(p))return;gdNorm();const g=gdG(),j=gdJdState(g),ai=gdJdAI(g,j),hp=Math.max(0,j.hp-ai),lv=g.bl.jd|0||1;gdCur(p);
+ const c=EL('div','gdCard gdJd');c.append(EL('i','gdBig ga-b_gdj'),EL('div','gdHallT'));const t=c.lastChild;t.append(EL('b',null,`${j.b} · 禁地 ${lv} 級`));const bar=EL('div','gdHp'),fl=EL('i');fl.style.width=(hp/j.mx*100)+'%';bar.append(fl,EL('em',null,`${fmtN(hp)} / ${fmtN(j.mx)}`));t.append(bar,EL('small',null,j.kill||hp<=0?'妖王已伏誅，本週獎勵可領取':gdJdOn()?`今日剩餘挑戰 ${3-P.gdJ.n}/3 次`:'今天不開放（週二、四、日開放）'));p.append(c);
+ if(gdJdOn()&&!j.kill&&hp>0)p.append(gdBtn(`挑戰妖王（剩 ${3-P.gdJ.n} 次）`,()=>gdJdFight(),P.gdJ.n>=3,'wide gold'));
  if((j.kill||hp<=0)&&!(j.cl||{})[myId]&&((j.dm||{})[myId]|0)>0)p.append(gdBtn('領取擊殺獎勵',()=>{xjAdd('cx',3,'宗門禁地擊殺');xjAdd('tg',3,'宗門禁地擊殺');gdAddCt(60,0,x=>{x.jd=gdJdState(x);x.jd.cl=x.jd.cl||{};x.jd.cl[myId]=1});showPop('宗門禁地','赤霄金 ×3、天罡星砂 ×3、貢獻 +60');sfx('gong')},false,'wide gold'));
  const rk=Object.entries(j.dm||{}).sort((a,b)=>b[1]-a[1]).slice(0,10);p.append(EL('h4',null,'本週傷害排行'));if(!rk.length)p.append(EL('div','sm','還沒有人挑戰。'));rk.forEach(([u,v],i)=>{const r=EL('div','gdRk');r.append(EL('em',null,String(i+1)),EL('b',null,g.mem[u]?str(g.mem[u].n,8):'—'),EL('span',null,fmtN(v)));p.append(r)});
  const rw=EL('div','gdCard gdFx');rw.append(EL('b',null,'獎勵'),EL('p',null,'每次挑戰：貢獻 20～40、赤霄金或天罡星砂 ×1'),EL('p',null,'擊殺：全宗陣紋玉 +3、宗門資金 +500；每位出手的成員 赤霄金 ×3、天罡星砂 ×3、貢獻 +60'));p.append(rw);
- const rk2=gdRk();if(lv<10){const c2=GDBUP('jd',lv);const r=EL('div','gdCard gdRow');r.append(EL('div','gdRowT'));r.firstChild.append(EL('b',null,`禁地 ${lv} 級`),EL('small',null,`升級後下週首領更強、獎勵更多 · 需資金 ${fmtN(c2)}`));r.append(gdBtn('升級',()=>gdMut(x=>{gdFix(x);if((x.fund|0)<GDBUP('jd',x.bl.jd)||x.bl.jd>=x.lv)return false;x.fund-=GDBUP('jd',x.bl.jd);x.bl.jd++}),rk2[1]>1||(g.fund|0)<c2||lv>=g.lv));p.append(r)}}};
+ const rk2=gdRk();if(lv<10){const c2=GDBUP('jd',lv);const r=EL('div','gdCard gdRow');r.append(EL('div','gdRowT'));r.firstChild.append(EL('b',null,`禁地 ${lv} 級`),EL('small',null,`升級後下週妖王更強、獎勵更多 · 需資金 ${fmtN(c2)}`));r.append(gdBtn('升級',()=>gdMut(x=>{gdFix(x);if((x.fund|0)<GDBUP('jd',x.bl.jd)||x.bl.jd>=x.lv)return false;x.fund-=GDBUP('jd',x.bl.jd);x.bl.jd++}),rk2[1]>1||(g.fund|0)<c2||lv>=g.lv));p.append(r)}}};
 function gdJdFight(){if(trib||HU)return;gdNorm();if(P.gdJ.n>=3)return;const g=gdG();if(!g)return;const j=gdJdState(g);P.gdJ.n++;dirty=true;closePg();const lv=Math.max(0,P.r);
- batStart({i:(gdWk()+3)%6,name:'宗門禁地 · '+j.b,need:0,boss:1,bn:j.b,lv,blv:lv+1,bhp:60,batk:1.6,time:60,rec:basePow(lv+1),onEnd(win,H){const st=stats(),b=P.gdTB||{},hb=P.gdBL?gdHallW(P.gdBL.w||1).jd:5;
+ batStart({i:(gdWk()+3)%6,name:'宗門禁地 · '+j.b,need:0,boss:1,bn:j.b,hg:1,lv,blv:lv+1,bhp:60,batk:1.6,time:60,rec:basePow(lv+1),onEnd(win,H){const st=stats(),b=P.gdTB||{},hb=P.gdBL?gdHallW(P.gdBL.w||1).jd:5;
   const dmg=Math.round((st.pow||lastPow||1000)*(.9+Math.random()*.3)*(1+(H&&H.kills||0)*.05)*(1+(b.wr||0)/100+hb/100)*(win?1.4:1));const ct=20+Math.min(20,Math.round(dmg/Math.max(1,st.pow)*10)),mk=Math.random()<.5?'cx':'tg';xjAdd(mk,1,'宗門禁地');
-  gdAddCt(ct,0,x=>{x.jd=gdJdState(x);const J=x.jd;J.dm=J.dm||{};J.dm[myId]=(J.dm[myId]|0)+dmg;J.hp=Math.max(0,J.hp-dmg);const ai=gdJdAI(x,J);if(!J.kill&&J.hp-ai<=0){J.kill=Date.now();x.jw=(x.jw|0)+3;x.fund=(x.fund|0)+500;sys(`【宗門】${J.b}伏誅！宗門陣紋玉 +3、資金 +500。`);try{yuPost(`${str(x.n,8)}弟子同心，斬落宗門禁地首領${J.b}！`,'gdjd',false)}catch(e){}}});
+  gdAddCt(ct,0,x=>{x.jd=gdJdState(x);const J=x.jd;J.dm=J.dm||{};J.dm[myId]=(J.dm[myId]|0)+dmg;J.hp=Math.max(0,J.hp-dmg);const ai=gdJdAI(x,J);if(!J.kill&&J.hp-ai<=0){J.kill=Date.now();x.jw=(x.jw|0)+3;x.fund=(x.fund|0)+500;sys(`【宗門】${J.b}伏誅！宗門陣紋玉 +3、資金 +500。`);try{yuPost(`${str(x.n,8)}弟子同心，斬落宗門禁地妖皇${J.b}！`,'gdjd',false)}catch(e){}}});
   showPop('宗門禁地',`對 ${j.b} 造成 ${fmtN(dmg)} 傷害\n貢獻 +${ct}、${gdX(mk)} ×1`);setTimeout(()=>{try{openPg('gdj')}catch(e){}},400)}})}
 /* ---------- ⑦ 宗門戰舟：宣戰加成、城池產出 ---------- */
 {const o=swrPw;swrPw=async function(uid){let v=await o.apply(this,arguments);try{if(uid===myId&&P.gd){const b=P.gdBL||{},tb=P.gdTB||{};v=Math.round(v*(1+(b.zz?b.zz-1:0)/100+gdHallW(b.w||1).atk/100+(tb.wr||0)/100))}}catch(e){}return v}}
@@ -5543,7 +5543,7 @@ const wrHM=m=>{m=Math.max(0,Math.round(m));return m>=60?`${Math.floor(m/60)} 小
 function wrTimed(){const d=wrTw(),wd=d.getUTCDay(),m=wrMin(),L=[];const at=(days,s,e)=>{if(days.includes(wd)&&m>=s&&m<e)return[1,`進行中 · 剩 ${e-m} 分`];for(let k=0;k<8;k++){const dd=(wd+k)%7;if(!days.includes(dd))continue;if(k===0&&m>=s)continue;const left=k*1440+s-m;return[0,left<1440?wrHM(left):['週日','週一','週二','週三','週四','週五','週六'][dd]+' 開']}return[0,'休戰']};
  {const r=at([1,2,3,4,6],1200,1220);L.push(['陣營戰','faction_1',r[1],r[0],()=>openSp('soc','war')])}
  {const a=at([0,1,2,3,4,5,6],720,740),b=at([0,1,2,3,4,5,6],1230,1250);const r=a[0]?a:b[0]?b:(m<720?a:b);L.push(['世界王','feat1_11',r[1],r[0],()=>toDp('boss')])}
- {const r=at([5],1200,1220);L.push(['靈潮獸襲','feat2_1',r[1],r[0],()=>{if(r[0])openSp('soc','war');else toast('靈潮獸襲：每週五 20:00–20:20')}])}
+ {const r=at([5],1200,1220);L.push(['靈潮獸襲','feat2_1',r[1],r[0],()=>lcBattle()])}
  {const r=at([0],1200,1220);L.push(['論劍決賽','feat2_5',r[1],r[0],()=>openPg('lj')])}
  {let t='每 30 分輪替';try{const left=30-(m%30);t=`剩 ${left} 分輪替`}catch(e){}L.push(['天道裂痕','feat1_12',t,1,()=>openPg('rift')])}
  {const r=at([0,2,4],0,1440);L.push(['宗門禁地','items_9',r[0]?'今日開放':r[1],r[0],()=>{if(P.gd)openPg('gdj');else toast('加入宗門後開放')}])}
@@ -5599,19 +5599,19 @@ function ljSheet(k){const o=EL('div','gdSheet'),bx=EL('div','chbox full');o.appe
  if(k==='board'){ljBoard().slice(0,30).forEach((x,i)=>{const r=EL('div','gdRk'+(x.me?' me':''));r.append(EL('em',null,String(i+1)),EL('b',null,x.n),EL('span',null,ljTier(x.pt).n.replace(/ · .*/,'')+' '+x.pt));bx.append(r)});const mi=ljBoard().findIndex(x=>x.me);bx.append(EL('div','sm',`我的排名：第 ${mi+1} 名`))}
  else LJT.forEach((t,i)=>{const r=EL('div','gdRow gdCard');const e=EL('i','ljMini');e.style.background=t[2];r.append(e,EL('div','gdRowT'));r.lastChild.append(EL('b',null,t[0]),EL('small',null,`${t[1]} 分起${i<LJT.length-1?' · 分一、二、三段':''} · 賽季獎勵 仙玉 ${LJS[i][0]}、威望 ${LJS[i][1]}${i>=2?'、突破丹 ×1':''}`));bx.append(r)});
  o.append(gdBtn('關閉',()=>o.remove()));document.body.append(o)}
-/* ---------- 境界試煉（每大境界 3 隻首領） ---------- */
-const JTB=[['山魈','赤眼狼王','青鱗蟒'],['鬼面蛛','鐵背熊妖','碧水蛟'],['熔岩巨猿','九尾妖狐','玄冰巨蜥'],['噬魂老祖','血魔將','陰煞屍王'],['天狼妖帝','焚天鳳','萬毒魔君'],['虛空吞獸','星骸巨人','魔淵之眼'],['混沌魔神','劍冢守將','雷澤古龍'],['太古魔猿','九幽冥后','天外邪魔'],['雷劫化身','心魔幻主','劫火天尊'],['墮仙','仙庭叛將','天河巨鯨'],['金烏','玄武','白虎'],['太乙魔影','時之守望','星河主宰'],['大羅殘念','天道傀儡','鴻蒙巨獸'],['道祖心魔','玄淵投影','天外天守門人']];
+/* ---------- 境界試煉（每大境界 3 隻妖王） ---------- */
+const JTB=[['山魈','赤眼狼王','青鱗蟒'],['鬼面蛛','鐵背熊妖','玄水蛟龍'],['熔岩巨猿','九尾妖狐','玄冰巨蜥'],['噬魂老祖','血魔將','陰煞屍王'],['天狼妖帝','焚天鳳','萬毒魔君'],['虛空吞獸','星骸巨人','魔淵之眼'],['混沌魔神','劍冢守將','雷澤古龍'],['太古魔猿','九幽冥后','天外邪魔'],['雷劫化身','心魔幻主','劫火天尊'],['墮仙','仙庭叛將','天河巨鯨'],['金烏','玄武','白虎'],['太乙魔影','時之守望','星河主宰'],['大羅殘念','天道傀儡','鴻蒙巨獸'],['道祖心魔','玄淵投影','天外天守門人']];
 const JTM=[['d1','d2','zt'],['d3','d4','qm'],['d5','zt','qm'],['zf','d1','qp'],['zf','cx','qp'],['cx','tg','xmj'],['tg','xmj','lj'],['tg','lj','dgj'],['lj','dgj','tds'],['tds','dgj','xmj'],['tds','xmj','dgj'],['dgj','tds','lj'],['tds','dgj','xmj'],['dgj','tds','xmj']];
 const jtBig=()=>Math.floor((P.r|0)/4);
 function jtCount(){P.jt=P.jt&&typeof P.jt==='object'?P.jt:{};let c=0,t=0;for(let b=0;b<=Math.min(jtBig(),JTB.length-1);b++)for(let k=0;k<3;k++){t++;if(P.jt[b+'_'+k])c++}return[c,t]}
 function jtCan(){const b=Math.min(jtBig(),JTB.length-1);P.jt=P.jt||{};for(let k=0;k<3;k++)if(!P.jt[b+'_'+k])return true;return false}
-PG.jt={t:'境界試煉',help:'每個大境界有 3 隻試煉首領，到了那個境界就會開放。第一次擊敗給該境界養成需要的材料和仙玉，打過會標示「已完成」。材料秘境（每日掃蕩）在最下方。',r(p){P.jt=P.jt&&typeof P.jt==='object'?P.jt:{};const big=jtBig(),box=EL('div','jtBox');p.append(box);const[c,t]=jtCount();box.append(EL('div','gdTot',`已完成 ${c}/${t} · 每隻首次擊敗：該境界材料 ×3、仙玉 +${30}×境界`));
+PG.jt={t:'境界試煉',help:'每個大境界有 3 隻試煉妖王，到了那個境界就會開放。第一次擊敗給該境界養成需要的材料和仙玉，打過會標示「已完成」。材料秘境（每日掃蕩）在最下方。',r(p){P.jt=P.jt&&typeof P.jt==='object'?P.jt:{};const big=jtBig(),box=EL('div','jtBox');p.append(box);const[c,t]=jtCount();box.append(EL('div','gdTot',`已完成 ${c}/${t} · 每隻首次擊敗：該境界材料 ×3、仙玉 +${30}×境界`));
  for(let b=Math.min(JTB.length-1,big+1);b>=0;b--){const sec=EL('div','jtSec'+(b>big?' lk':''));sec.append(EL('div','jtH',`${REALMS[b]}期試煉${b>big?'（未開放）':''}`));const row=EL('div','jtRow');
   for(let k=0;k<3;k++){const id=b+'_'+k,done=!!P.jt[id],c=EL('div','jtB'+(done?' done':''));const pt=EL('i');pt.style.filter=`hue-rotate(${(b*47+k*90)%360}deg)`;c.append(pt,EL('b',null,JTB[b][k]),EL('small',null,done?'（已完成）':b>big?'未開放':`首通：${gdX(JTM[b][k])} ×3`));
    if(!done&&b<=big)c.onclick=()=>jtFight(b,k);row.append(c)}sec.append(row);box.append(sec)}
  const mj=gdBtn('材料秘境（每日掃蕩）',()=>openPg('act'),false,'wide');box.append(mj)}};
 function jtFight(b,k){if(trib||HU)return;const lv=Math.min(MAXR,b*4+1+k),nm=JTB[b][k];closePg();
- batStart({i:(b+k)%6,name:`${REALMS[b]}試煉 · ${nm}`,need:6+k*2,boss:1,bn:nm,lv,blv:lv+1,time:90,rec:basePow(lv+1)*(1+k*.08),onEnd(win){if(!win){showPop('試煉失敗',`${nm} 仍在等你。提升戰力後再來。`);return}P.jt[b+'_'+k]=Date.now();const m=JTM[b][k],y=30*(b+1);xjAdd(m,3,'境界試煉首通');xjAdd('y',y,'境界試煉首通');dirty=true;sfx('gong');showPop(`${REALMS[b]}試煉 · 通關`,`擊敗 ${nm}\n${gdX(m)} ×3、仙玉 +${y}`);setTimeout(()=>{try{openPg('jt')}catch(e){}},500)}})}
+ batStart({i:(b+k)%6,name:`${REALMS[b]}試煉 · ${nm}`,need:6+k*2,boss:1,bn:nm,jb:b,lv,blv:lv+1,time:90,rec:basePow(lv+1)*(1+k*.08),onEnd(win){if(!win){showPop('試煉失敗',`${nm} 仍在等你。提升戰力後再來。`);return}P.jt[b+'_'+k]=Date.now();const m=JTM[b][k],y=30*(b+1);xjAdd(m,3,'境界試煉首通');xjAdd('y',y,'境界試煉首通');dirty=true;sfx('gong');showPop(`${REALMS[b]}試煉 · 通關`,`擊敗 ${nm}\n${gdX(m)} ×3、仙玉 +${y}`);setTimeout(()=>{try{openPg('jt')}catch(e){}},500)}})}
 /* ---------- 仙盟官階（威望晉升） ---------- */
 const GWN=['仙兵','仙衛','仙尉','仙校','仙將','真君','天君','帝君'],GWR=[['無品',0,0]];GWN.forEach((n,i)=>['三階','二階','一階'].forEach((s,j)=>{const k=GWR.length;GWR.push([s+n,Math.round(30*Math.pow(k,1.6)),Math.floor((k-1)/3)])}));
 function gwNorm(){if(!P)return;if(!P.gw||typeof P.gw!=='object')P.gw={v:0,r:0};P.gw.r=Math.max(0,Math.min(GWR.length-1,P.gw.r|0));P.gw.v=Math.max(0,P.gw.v|0)}
@@ -5644,13 +5644,46 @@ function pinLayout(){const root=document.getElementById('shBody');if(!root)retur
  pins.forEach((p,i)=>{p.style.left=(x0+(x1-x0)*(n>1?i/(n-1):.5))+'%';p.style.top=Y[i%2]+'%'})}
 {const o=shRender;shRender=function(){const r=o.apply(this,arguments);try{if(['war','sect','city'].includes(shTab))pinLayout()}catch(e){}return r}}
 
+/* ---------- V1.68 戰場大小與風格分配、妖皇旗標、靈潮獸襲專屬戰場 ---------- */
+const BFS={特大:1250,大:625,中:215,小:125};
+const BFREG=['forest','forest','volcano','ice','sea','abyss'];
+const BFMJ={青藤秘境:'forest',玄龜洞天:'ruin',碧波幽谷:'sea',赤砂遺陣:'volcano',寒淵冰窟:'ice',雷音古寺:'ruin',幽冥血池:'abyss',星隕荒原:'star',九天殘卷:'sky'};
+const BFWB={grass:'forest',forest:'ruin',desert:'volcano',snow:'ice',sea:'sea'};
+function bfPick(C,i){const n=C.name||'';
+ if(C.duel)return[BFS.小,'arena'];
+ if(C.fw)return[BFS.中,'cloud'];
+ if(C.war)return[BFS.特大,'cloud'];
+ if(C.lc)return[BFS.特大,'sea'];
+ if(C.tw)return[BFS.大,'sky'];
+ if(C.hg&&C.wb)return[BFS.特大,BFWB[C.wb]||'forest'];
+ if(/^宗門禁地/.test(n))return[BFS.大,'abyss'];
+ if(/^鎮妖塔/.test(n))return[BFS.中,'ruin'];
+ if(/^禁地探索/.test(n))return[BFS.大,'abyss'];
+ if(BFMJ[n])return[BFS.大,BFMJ[n]];
+ if(/試煉 · /.test(n)){const b=C.jb|0;return[BFS.大,b<5?'forest':b<9?'volcano':'star']}
+ if(/^領地戰/.test(n))return[BFS.大,'volcano'];
+ if(/靈獸對戰/.test(n))return[BFS.中,'forest'];
+ if(/畢業試煉/.test(n))return[BFS.中,'thunder'];
+ if(typeof XQW!=='undefined'&&XQW.some(w=>w[0]===n))return[BFS.大,'sky'];
+ if(C.wild)return[BFS.特大,BFREG[i]||'forest'];
+ return[C.boss?BFS.大:BFS.中,BFREG[i]||'forest']}
+{const o=huntCfg;huntCfg=function(H){const r=o(H),C=H.cfg;try{const[ar,env]=bfPick(C,H.i);r.ar=ar;r.env=env;r.hg=C.hg?1:0;if(C.el)r.nm=[...r.nm.slice(0,4),C.el]}catch(e){console.warn(e)}return r}}
+/* 靈潮獸襲：週五 20:00–20:20，萬妖從四面湧來，最後萬妖潮主（妖皇）登場 */
+function lcOn(){try{const d=wrTw();return d.getUTCDay()===5&&wrMin()>=1200&&wrMin()<1220}catch(e){return false}}
+function lcBattle(){if(!P)return;const on=lcOn(),pick=[];for(let k=0;k<3;k++){const a=HST[Math.floor(Math.random()*HST.length)];pick.push(a[2][Math.floor(Math.random()*3)])}
+ if(!on)toast('非活動時段：練習模式，不計活動完成');
+ batStart({i:4,name:'靈潮獸襲',lc:1,hg:1,need:30,boss:1,nm:[...pick,'萬妖潮主'],bn:'萬妖潮主',el:'潮汐妖將',lv:Math.max(0,P.r-1),blv:P.r,bhp:30,batk:2,time:300,rec:basePow(P.r+1)*1.2,
+  onEnd(win,H){if(on){try{const E=P.xe;if(E&&E.W&&!E.W.ev_lc){xjWkCredit('ev_lc','m');P.xclr.ev_lc=1}}catch(e){}try{yuPost(win?'靈潮退去，萬妖潮主伏誅，諸位道友辛苦了。':'靈潮勢大，萬妖潮主仍在肆虐。','war')}catch(e){}}
+   showPop(win?'靈潮獸襲 · 擊退':'靈潮獸襲 · 結束',`擊殺 ${H.kills} 隻\n修為 +${fmtN(H.loot.xp)}、靈石 +${fmtN(H.loot.st)}${on?'':'\n（練習模式）'}`);dirty=true}})}
+window.lcBattle=lcBattle;
+
 window.dtXfTab=function(p,E){const b=E('button','gbtn wide','五象心法（30 本）›');b.style.margin='6px 0 10px';b.onclick=()=>{$('gp').classList.remove('on');openPg('xjg','book')};p.append(b);lgUI(p,E)};
 
 /* ---------- V1.40 問題反饋（只有站長看得到）、活動與比賽指引 ---------- */
 function isOwn(){try{return myId===OWNER_ID||(!!window.WUYE_WEB&&ACC&&ACC.u==='fionn0911')}catch(e){return false}}
 PG.fb={t:'問題反饋',help:'只有站長看得到。把遇到的問題寫下來，系統會自動附上版本、畫面、境界與手機型號。之後在 Claude 聊天室說「看反饋」，Claude 會整理並修復。',
  r(p){const box=EL('div','chbox full xjBox');p.append(box);if(!isOwn()){box.append(EL('div','sm','只有站長可以使用問題反饋。'));return}
-  box.append(EL('h4',null,'寫下遇到的問題'));const ta=document.createElement('textarea');ta.className='fbIn';ta.maxLength=600;ta.placeholder='例如：在靈草幽谷打完 20 隻還是沒有首領…';box.append(ta);
+  box.append(EL('h4',null,'寫下遇到的問題'));const ta=document.createElement('textarea');ta.className='fbIn';ta.maxLength=600;ta.placeholder='例如：在靈草幽谷打完 20 隻還是沒有妖王…';box.append(ta);
   const bt=EL('button','gbtn2','送出反饋');bt.onclick=async()=>{const t=ta.value.trim();if(t.length<2){toast('請先寫下問題');return}if(!db){toast('目前沒有連上資料庫');return}bt.disabled=true;
    const ts=Date.now(),id='fb_'+ts+'_'+String(myId||'').slice(-4),v=(document.body.innerText.match(/無夜仙城 V\d+\.\d+/)||[''])[0];
    try{await db.collection('mail').doc(id).set({id,to:'__fb__',from:myId||'',fn:me?me.n:'',acc:ACC.u||'',t,ts,v,web:window.WUYE_WEB?1:0,pg:typeof pgCur!=='undefined'?String(pgCur||''):'',r:P?P.r:0,ua:navigator.userAgent.slice(0,140),st:0,re:''});ta.value='';toast('已送出，謝謝回報');sfx('loot');renderPg()}catch(e){toast('送出失敗，請再試一次')}bt.disabled=false};box.append(bt);
@@ -6144,7 +6177,7 @@ const boot=()=>{new MutationObserver(()=>requestAnimationFrame(run)).observe(doc
 .gIc.ga-c0,.gIc.ga-c1,.gIc.ga-c2,.gIc.ga-c3,.gIc.ga-c4,.gIc.ga-c5,.gIc.ga-c6,.gIc.ga-c7,.gIc.ga-c8,.gIc.ga-w0,.gIc.ga-w1,.gIc.ga-w2,.gIc.ga-w3,.gIc.ga-w4,.gIc.ga-w5,.gIc.ga-w6,.gIc.ga-w7,.gIc.ga-e0,.gIc.ga-e1,.gIc.ga-e2,.gIc.ga-e3,.u2i.ga-e0,.u2i.ga-e1,.u2i.ga-e2,.u2i.ga-e3,.u2i.ga-w5{background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;background-color:transparent!important;box-shadow:none!important;border-radius:0!important}
 .ltSc.ga-lt_bg,.xwSc.ga-xw_bg{background-size:cover!important;background-position:center!important}
 .ltSc.ga-lt_bg .ltP{background:rgba(30,20,8,.42)}.ltSc.ga-lt_bg .ltP:not(.var){border-color:rgba(255,230,160,.55)}.xwSc.ga-xw_bg .xwB{background:rgba(14,10,36,.45)}
-</style><div id="verTag" style="position:fixed;right:6px;top:2px;z-index:99999;font:600 10px/1 sans-serif;color:#e8d9a8;opacity:.75;text-shadow:0 0 3px #000;pointer-events:none">無夜仙城 V1.67</div><style>
+</style><div id="verTag" style="position:fixed;right:6px;top:2px;z-index:99999;font:600 10px/1 sans-serif;color:#e8d9a8;opacity:.75;text-shadow:0 0 3px #000;pointer-events:none">無夜仙城 V1.68</div><style>
 /* ===== V1.14 介面比照問劍長生 ===== */
 @font-face{font-family:"XianBrushW";src:url(font/brush.woff) format("woff");font-display:swap}
 body.wq .hud,body.wq .cur,body.wq .xjH{display:none!important}
