@@ -142,7 +142,7 @@ body:has(#pg.on) .xjH,body:has(#sp.on) .xjH,body:has(#gp.on) .xjH,body:has(#dp.o
 .chHd .xaTt,.chHd .xaCw{font-size:10px;padding:0 4px;margin-right:3px;max-width:6em}.chHd .xaBd{margin-right:3px}
 .chHd b.xaNp{padding:0 6px;border-radius:8px;border:1px solid var(--q);background:rgba(10,16,30,.85)!important;text-shadow:0 1px 2px #000}
 </style>
-<script src="web.js?v=180"></script>
+<script src="web.js?v=181"></script>
 <script>
 /* V1.30：秘境、御劍獵妖、世界王卡片一打開就停在自己能打的最高那張 */
 setInterval(()=>{try{const L=[];const pg=document.getElementById('pg'),dp=document.getElementById('dp');
@@ -3095,7 +3095,7 @@ function batStart2D(cfg){if(trib||HU)return;const i=cfg.i;closePg();if(curReg!==
 function ldPar(f){const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:901;background:#0b0716 url(art/ld'+(1+Math.floor(Math.random()*4))+'.webp) center top/cover no-repeat;transition:opacity .6s';o.innerHTML='<div style="position:absolute;inset:0;background:linear-gradient(transparent 66%,rgba(5,3,14,.88))"></div><div style="position:absolute;left:0;right:0;bottom:calc(max(36px,env(safe-area-inset-bottom)) + 52px);text-align:center;font:700 30px \'Ma Shan Zheng\',\'LXGW WenKai TC\',\'Noto Serif TC\',serif;letter-spacing:.3em;color:#ffe9b0;text-shadow:0 2px 10px #000,0 0 14px rgba(255,200,90,.6)">進入戰場中</div><div style="position:absolute;left:12%;right:12%;bottom:calc(max(36px,env(safe-area-inset-bottom)) + 24px);height:8px;border-radius:6px;background:rgba(0,0,0,.55);border:1px solid rgba(232,195,117,.7);overflow:hidden"><i style="display:block;height:100%;width:4%;background:linear-gradient(90deg,#b8791a,#ffd36b,#fff3c4);transition:width .25s"></i></div>';document.body.append(o);const bar=o.querySelector('i');let gone=0;const off=()=>{if(gone)return;gone=1;removeEventListener('message',h);clearInterval(iv);o.style.opacity=0;setTimeout(()=>o.remove(),650)};const h=e=>{const m=e.data;if(!m||e.source!==f.contentWindow)return;if(m.t==='ldP')bar.style.width=Math.max(4,Math.round(m.f*100))+'%';else if(m.t==='ldDone')off()};addEventListener('message',h);const iv=setInterval(()=>{if(!f.isConnected)off()},500);setTimeout(off,25000)}
 function batStart(cfg){if(trib||HU||RF||RF3)return;const i=cfg.i;closePg();if(curReg!=='city')teleport('city');const st=stats();
  HU={cfg,i,t:0,kills:0,need:cfg.need!=null?cfg.need:20,tl:cfg.time||0,boss:0,done:0,hp:st.hp,ult:Math.min(100,ult),fts:[],vs:[],loot:{xp:0,st:0},rec:cfg.rec||basePow(SLV[i]+1)*.9,msg:'',mt:0,three:1};
- const f=document.createElement('iframe');f.src='rift3d.html?v=180';f.id='rf3';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:900;background:#0b0716';document.body.append(f);ldPar(f);
+ const f=document.createElement('iframe');f.src='rift3d.html?v=181';f.id='rf3';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:900;background:#0b0716';document.body.append(f);ldPar(f);
  RF3={f,sw:null,opt:{hunt:1},hunt:HU,ok:false,to:setTimeout(()=>{if(RF3&&!RF3.ok)rift3dFail()},12000)};smpPre();setMusic('tower')}
 function huntCfg(H){const C=H.cfg,i=H.i,lv=C.lv!=null?C.lv:Math.min(MAXR,SLV[i]),blv=C.blv!=null?C.blv:lv,k=RMK;
  return{i,need:H.need,time:H.tl,wild:C.wild?1:0,duel:C.duel||null,fw:C.fw||null,tw:C.tw?1:0,qt:C.main?(()=>{try{return '主線：'+qText()}catch(e){return ''}})():'',title:C.name||HST[i][0],nm:C.nm||HST[i][2],bn:C.bn||(C.nm?C.nm[3]:HST[i][2][3]),nhp:Math.round(MHP*Math.pow(1.35,lv)*k(lv)*1.1),nat:MATK*Math.pow(1.3,lv)*k(lv),bhp:Math.round(MHP*Math.pow(1.35,blv)*k(blv)*(C.bhp||5)),bat:MATK*Math.pow(1.3,blv)*k(blv)*(C.batk||1.5),ak:.6,lv}}
@@ -3804,7 +3804,7 @@ function ultText(g,msg,x,y,Hh,k,col,a){const cs=[...msg],n=cs.length,fs=Math.min
 /* ---------- 渡劫場景 ---------- */
 const TBS={on:0,bolts:[],rings:[],flash:0,shake:0,t:0,last:0,bg:null,rain:[]};{const im=new Image();im.onload=()=>{TBS.bg=im};im.src='art/t_peak.webp'}
 const tbCol=()=>trib&&trib.big?['#cfe8ff','#cfe8ff','#c9a8ff','#c9a8ff','#ffe08a','#ffe08a','#ff7a7a'][Math.min(6,Math.floor(P.r/4))]:'#ff9ac0';
-function tb3Open(){if(TBS.f)return;TBS.three=0;const f=document.createElement('iframe');f.src='rift3d.html?v=180';f.id='rf3t';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:14;pointer-events:none;background:#04050c';document.body.append(f);TBS.f=f;TBS.to=setTimeout(()=>{if(!TBS.three)tb3Close()},12000)}
+function tb3Open(){if(TBS.f)return;TBS.three=0;const f=document.createElement('iframe');f.src='rift3d.html?v=181';f.id='rf3t';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:14;pointer-events:none;background:#04050c';document.body.append(f);TBS.f=f;TBS.to=setTimeout(()=>{if(!TBS.three)tb3Close()},12000)}
 function tb3Close(){clearTimeout(TBS.to);if(TBS.f){TBS.f.remove();TBS.f=null}TBS.three=0;$('tbPg').style.background=''}
 function tb3Res(ok){if(TBS.three&&TBS.f)TBS.f.contentWindow.postMessage({t:'res',ok:ok?1:0},'*')}
 addEventListener('message',e=>{const m=e.data;if(!TBS.f||!m||e.source!==TBS.f.contentWindow)return;if(m.t==='ready'){const st=stats();TBS.f.contentWindow.postMessage({t:'init',cfg:{trib:1,s:me.s,g:me.g,r:Math.min(6,Math.floor(P.r/4)),name:'你',hp:st.hp,atk:1,crit:0,cm:150,dt:0,ty:[0,0,0,0],tu:0,rl:null,sm:0,war:null}},'*');setTimeout(()=>{if(TBS.f){TBS.three=1;$('tbPg').style.background='transparent'}},1200)}else if(m.t==='nogl')tb3Close()});
@@ -3958,7 +3958,7 @@ function ycUI(p,E){const Y=ycNorm(),big=Math.floor(P.r/4),done=()=>{dirty=true;u
 
 /* ---------- 天道裂痕 3D（內嵌頁 rift3d.html，以訊息往來） ---------- */
 let RF3=null;const riftStart0=sw=>{riftStart.old=1;try{riftStart(sw)}finally{riftStart.old=0}};
-function rift3d(sw,opt){const st=stats(),f=document.createElement('iframe');f.src='rift3d.html?v=180';f.id='rf3';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:900;background:#0b0716';document.body.append(f);ldPar(f);
+function rift3d(sw,opt){const st=stats(),f=document.createElement('iframe');f.src='rift3d.html?v=181';f.id='rf3';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:900;background:#0b0716';document.body.append(f);ldPar(f);
  RF={three:1,t:0,x:0,z:0,y:60,yaw:0,hp:st.hp,ult:Math.min(100,ult),atk:0,cd:[1,2.5,4,6,8],mobs:[],bots:[],gems:[],fx:[],fts:[],zap:[],carry:{},kills:0,pk:0,xp:0,st:0,pose:0,pt:0,shake:0,idol:0,jx:0,jy:0,dir:1,resp:[],msg:'',mt:0,big:0,warn:0,pals:[],sw:sw||null};
  RF3={f,sw:sw||null,opt:opt||null,ok:false,to:setTimeout(()=>{if(RF3&&!RF3.ok)rift3dFail()},12000)};if(sw)RF3.cw=setInterval(()=>smp('sfx_w_crowd',.22),2100);smpPre();setMusic(sw?'sw':'rift')}
 function rift3dClose(){if(RF3){clearTimeout(RF3.to);clearInterval(RF3.cw);RF3.f.remove();RF3=null}}
@@ -5562,13 +5562,13 @@ function wrTimed(){const d=wrTw(),wd=d.getUTCDay(),m=wrMin(),L=[];const at=(days
  {const r=at([0,2,4],0,1440);L.push(['宗門禁地','items_9',r[0]?'今日開放':r[1],r[0],()=>{if(P.gd)openPg('gdj');else toast('加入宗門後開放')}])}
  return L}
 /* 島上的入口 */
-const WRB=[['tower','鎮妖塔',20,24,'feat1_9','act'],['boss','世界王',86,27,'feat1_11','act'],['dun','禁地探索',91,56,'items_9','dun'],['rift','天道裂痕',66,11,'feat1_12',null],['jt','境界試煉',36,33,'feat2_1','act'],['lj','論劍天梯',56,49,'faction_1',null],['gw','仙盟官階',40,72,'feat2_5',null],['zy','陣營戰',47,62,'faction_2',null],['lc','靈潮獸襲',30,58,'feat1_10',null]];
+const WRB=[['tower','鎮妖塔',20,24,'feat1_9','act'],['boss','世界王',86,27,'feat1_11','act'],['dun','禁地探索',91,56,'items_9','dun'],['rift','天道裂痕',66,6,'../e_core',null],['jt','境界試煉',36,33,'feat2_1','act'],['lj','論劍天梯',56,49,'faction_1',null],['gw','仙盟官階',40,72,'feat2_5',null],['zy','陣營戰',47,62,'faction_2',null],['lc','靈潮獸襲',30,58,'feat1_10',null]];
 const WRGO={tower:()=>towerStart(),boss:()=>toDp('boss'),dun:()=>openPg('dun'),rift:()=>openPg('rift'),jt:()=>openPg('jt'),lj:()=>openPg('lj'),gw:()=>openPg('gw'),sx:()=>openPg('zx','sx'),daily:()=>toDp('daily'),zy:()=>openSp('soc','war'),lc:()=>lcBattle()};
 function wrSub(k){try{if(k==='tower')return`已達 ${P.tw|0} 層`;if(k==='lj'){ljNorm();return ljTier(P.lj.pt).n}if(k==='gw'){gwNorm();return GWR[P.gw.r][0]}if(k==='jt'){const t=jtCount();return`${t[0]}/${t[1]} 已完成`}if(k==='daily')return`活躍 ${actPts()}`;}catch(e){}return''}
 function wrDot(k){try{if(k==='lj'){ljNorm();return P.lj.f>0||ljClaimable()}if(k==='gw')return gwCan();if(k==='jt')return jtCan()}catch(e){}return false}
 let wrSX=null;
 window.wrScene=function(bd){const sc=EL('div','gsSc'),wd=EL('div','gsW wrW');sc.append(wd);bd.append(sc);const H=Math.round(bd.clientHeight||760),W=Math.round(H*1.0);wd.style.cssText=`width:${W}px;height:${H}px`;
- for(const[k,n,x,y,ic,lk]of WRB){const b=EL('button','gsB'),i=EL('i');i.style.backgroundImage=`url(art/ui/${ic}.webp)`;b.style.left=Math.max(6,Math.min(94,(x-10)/.8))+'%';b.style.top=y+'%';b.append(i,EL('b',null,n));const L=lk&&lockOf(lk);if(L){b.classList.add('off');b.append(EL('small',null,L))}else{const s=wrSub(k);if(s)b.append(EL('small',null,s));if(wrDot(k))b.append(EL('em','gsDot'))}const CK={boss:'wb',lj:'lj',rift:'rf',zy:'zy',lc:'lc'}[k];if(CK&&!L)b.append(cdEl(CK));b.onclick=()=>{if(lk&&lockMsg(lk))return;WRGO[k]()};wd.append(b)}
+ for(const[k,n,x,y,ic,lk]of WRB){const b=EL('button','gsB'),i=EL('i');b.dataset.k=k;i.style.backgroundImage=`url(art/ui/${ic}.webp)`;b.style.left=Math.max(6,Math.min(94,(x-10)/.8))+'%';b.style.top=y+'%';b.append(i,EL('b',null,n));const L=lk&&lockOf(lk);if(L){b.classList.add('off');b.append(EL('small',null,L))}else{const s=wrSub(k);if(s)b.append(EL('small',null,s));if(wrDot(k))b.append(EL('em','gsDot'))}const CK={boss:'wb',lj:'lj',rift:'rf',zy:'zy',lc:'lc'}[k];if(CK&&!L)b.append(cdEl(CK));b.onclick=()=>{if(lk&&lockMsg(lk))return;WRGO[k]()};wd.append(b)}
  {let dn=0,x0,y0,sl,st,mv=0;sc.addEventListener('mousedown',e=>{dn=1;mv=0;x0=e.clientX;y0=e.clientY;sl=sc.scrollLeft;st=sc.scrollTop});addEventListener('mousemove',e=>{if(!dn||!sc.isConnected)return;const dx=e.clientX-x0,dy=e.clientY-y0;if(Math.abs(dx)+Math.abs(dy)>6)mv=1;if(mv){sc.scrollLeft=sl-dx;sc.scrollTop=st-dy}});addEventListener('mouseup',()=>{if(!dn)return;dn=0;if(mv){const stop=e=>{e.stopPropagation();e.preventDefault()};sc.addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>sc.removeEventListener('click',stop,true),80)}})}
  requestAnimationFrame(()=>{if(wrSX){sc.scrollLeft=wrSX[0];sc.scrollTop=wrSX[1]}else{sc.scrollLeft=(W-sc.clientWidth)/2;sc.scrollTop=0}});sc.addEventListener('scroll',()=>{wrSX=[sc.scrollLeft,sc.scrollTop]},{passive:true});
  const hint=EL('div','gsHint','‹ 左右滑動 ›');bd.append(hint);setTimeout(()=>hint.classList.add('off'),2600);
@@ -5758,6 +5758,44 @@ huntMsg=(o=>function(m,H){if(m&&(m.t==='sweep'||m.t==='afk')){if(!qaOk(H)||HU!==
   try{sys(`【離線掛機】分身留在「${n}」繼續戰鬥，約 ${sec} 秒後自動結算，你可以先去做別的事或下線。`)}catch(_){}qaChip();return}
  return o.apply(this,arguments)})(huntMsg);
 window.qaDbg=()=>{if(QAF)QAF.end=0;if(P.qafk)P.qafk.end=0;return 'ok'};
+
+/* ---------- V1.81 左上每日／每週活動指引（捲簾） ---------- */
+const AGW={w2:()=>openPg('act'),w3:()=>toDp('boss'),w4:()=>shSet('war'),w5:()=>shSet('war')};
+const AGX={e1:()=>shSet('war'),e2:()=>openPg('rift'),e3:()=>shSet('war'),e4:()=>openPg('xjc','d')};
+function agList(t){if(!P||!P.xe)return[];try{xjRoll()}catch(e){}const E=P.xe,R=[];
+ if(t==='d'){const dk=E.d;
+  for(const[id,n,how,ok,rw,go,prog]of XDT()){const done=xjGot(dk,id),can=!done&&ok(E);R.push({n:n.replace(/（.*?）/,''),how,done,can,go,prog:prog?prog(E):'',tab:'d'})}
+  for(const[id,n,how,ok]of XEX){const done=xjGot(dk,id),can=!done&&ok(E);R.push({n,how,done,can,go:AGX[id],prog:id==='e2'?`${Math.min(3,E.D.rift||0)} / 3`:'',tab:'d'})}}
+ else{const wk=E.w,tw=twWD(),h=twH();
+  for(const[id,n,how,ok,rw,prog]of XWK()){const done=xjGot(wk,id),can=!done&&ok(E);R.push({n,how,done,can,go:AGW[id]||(()=>openPg('xjc','d')),prog:prog(E),tab:'w'})}
+  for(const[id,n,when,days,h0,h1,how,rw,go]of XWE){const done=xjGot(wk,id),part=!!E.W[id],past=days.every(d=>d<tw)||(days[days.length-1]===tw&&h>=h1);if(past&&!part&&!done)continue;R.push({n,how:when+'・'+how,done,can:!done&&part,go,prog:when,tab:'w'})}}
+ return R}
+const agPend=t=>agList(t).some(x=>!x.done);
+let agOpen=null;
+function agBuild(){let w=document.getElementById('agW');if(w)return w;w=document.createElement('div');w.id='agW';
+ for(const[t,n]of[['d','每日活動'],['w','每週活動']]){const b=document.createElement('button');b.className='agB';b.dataset.t=t;b.innerHTML=`<span>${n}</span><em class="agA">▾</em><i class="agBd"></i>`;b.onclick=e=>{e.stopPropagation();agToggle(t)};w.append(b)}
+ const pn=document.createElement('div');pn.id='agP';pn.onclick=e=>e.stopPropagation();w.append(pn);document.body.append(w);
+ document.addEventListener('click',e=>{if(agOpen&&!w.contains(e.target))agToggle(null)},true);return w}
+function agToggle(t){const w=agBuild(),pn=document.getElementById('agP');if(t===null||agOpen===t){agOpen=null;pn.classList.remove('on');w.querySelectorAll('.agB').forEach(b=>b.classList.remove('op'));return}
+ agOpen=t;w.querySelectorAll('.agB').forEach(b=>b.classList.toggle('op',b.dataset.t===t));agFill();pn.classList.remove('on');void pn.offsetWidth;pn.classList.add('on');try{sfx('click')}catch(e){}}
+function agFill(){const pn=document.getElementById('agP');if(!pn||!agOpen)return;const L=agList(agOpen);const sc=pn.scrollTop;pn.innerHTML='';
+ const ttl=document.createElement('div');ttl.className='agT';ttl.textContent=agOpen==='d'?'每日活動・05:00 重置':'每週活動・週一 05:00 換週';pn.append(ttl);
+ const box=document.createElement('div');box.className='agL';pn.append(box);
+ L.sort((a,b)=>(a.done-b.done)||(b.can-a.can));
+ for(const x of L){const r=document.createElement('button');r.className='agR'+(x.done?' done':x.can?' can':'');
+  r.innerHTML=`<b></b><small></small><span></span>`;r.children[0].textContent=x.n;r.children[1].textContent=x.how;r.children[2].textContent=x.done?'已完成':x.can?'可領取':(x.prog||'前往');
+  r.onclick=e=>{e.stopPropagation();agToggle(null);if(x.done)return;if(x.can||!x.go){openPg('xjc',x.tab);return}
+   try{const g=typeof tgWrap==='function'?tgWrap(x.go):x.go;g()}catch(err){try{x.go()}catch(_){}}};
+  box.append(r)}
+ const ft=document.createElement('button');ft.className='agF';ft.textContent='打開天道曆 »';ft.onclick=e=>{e.stopPropagation();agToggle(null);openPg('xjc',agOpen||'d')};pn.append(ft);pn.scrollTop=sc}
+function agTick(){const w=agBuild(),trk=document.getElementById('trk');let show=false;
+ try{show=!!(P&&shOn&&trk&&trk.getBoundingClientRect().width>0&&getComputedStyle(trk).display!=='none'&&!document.getElementById('pg').classList.contains('on')&&!HU&&!document.getElementById('rf3'))}catch(e){}
+ w.style.display=show?'':'none';if(!show){if(agOpen)agToggle(null);return}
+ const r=trk.getBoundingClientRect();w.style.left=r.left+'px';w.style.top=(r.bottom+6)+'px';w.style.width=Math.min(r.width,136)+'px';
+ for(const b of w.querySelectorAll('.agB'))b.classList.toggle('dot',agPend(b.dataset.t));}
+setInterval(()=>{try{agTick()}catch(e){}},1000);
+/* 征戰頁天道裂痕：今日「參與 3 次天道裂痕」沒跑完就亮提醒 */
+wrDot=(o=>function(k){if(k==='rift'){try{xjRoll();const E=P.xe;return !xjGot(E.d,'e2')&&(E.D.rift||0)<3}catch(e){return false}}return o.apply(this,arguments)})(wrDot);
 
 window.dtXfTab=function(p,E){const b=E('button','gbtn wide','五象心法（30 本）›');b.style.margin='6px 0 10px';b.onclick=()=>{$('gp').classList.remove('on');openPg('xjg','book')};p.append(b);lgUI(p,E)};
 
@@ -6284,7 +6322,7 @@ html body .dtN.lz b{position:absolute!important;right:-9px;bottom:-6px;min-width
 @keyframes lzSpin2{from{transform:rotate(180deg) scale(1.04)}to{transform:rotate(-180deg) scale(1.04)}}
 @keyframes lzFlick{0%{opacity:.35;transform:scale(.98)}100%{opacity:.7;transform:scale(1.06)}}
 @keyframes lzBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
-</style><div id="verTag" style="position:fixed;right:6px;top:2px;z-index:99999;font:600 10px/1 sans-serif;color:#e8d9a8;opacity:.75;text-shadow:0 0 3px #000;pointer-events:none">無夜仙城 V1.80</div><style>
+</style><div id="verTag" style="position:fixed;right:6px;top:2px;z-index:99999;font:600 10px/1 sans-serif;color:#e8d9a8;opacity:.75;text-shadow:0 0 3px #000;pointer-events:none">無夜仙城 V1.81</div><style>
 /* ===== V1.14 介面比照問劍長生 ===== */
 @font-face{font-family:"XianBrushW";src:url(font/brush.woff) format("woff");font-display:swap}
 body.wq .hud,body.wq .cur,body.wq .xjH{display:none!important}
@@ -7043,6 +7081,28 @@ button.exHost>.exB,.gbtn>.exB,.gbtn2>.exB,.setSw>.exB{top:-9px;right:-7px}
 @keyframes exB{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 #qaChip{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 96px);z-index:2600;display:flex;flex-direction:column;align-items:center;white-space:nowrap;padding:5px 10px;border-radius:12px;border:1px solid #8fd4ff;background:linear-gradient(180deg,rgba(20,60,90,.92),rgba(8,24,40,.92));color:#dff4ff;font:12px/1.35 sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.5);pointer-events:auto}
 #qaChip b{color:#fff;font-weight:900}#qaChip span{font-size:11px;color:#bfe6ff}
+.gsB[data-k=rift] i{width:122px!important;height:122px!important;filter:drop-shadow(0 0 14px rgba(170,90,255,.75)) drop-shadow(0 6px 10px rgba(0,0,0,.55))!important}
+#agW{position:fixed;z-index:60;display:flex;flex-direction:column;gap:5px;pointer-events:none}
+#agW>*{pointer-events:auto}
+.agB{position:relative;display:flex;align-items:center;gap:6px;height:32px;padding:0 30px 0 12px;border-radius:6px;border:1px solid #c9a55a;background:linear-gradient(90deg,rgba(14,42,58,.94),rgba(22,58,78,.86));color:#f5e6c0;font:700 15px/1 "Noto Serif TC",serif;letter-spacing:2px;text-shadow:0 1px 2px #000;box-shadow:0 2px 6px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,230,160,.18);cursor:pointer}
+.agB::before{content:"";width:4px;height:18px;border-radius:2px;background:linear-gradient(#ffe39a,#c08a2e)}
+.agB .agA{margin-left:auto;font-style:normal;font-size:11px;color:#e8c375;transition:transform .25s}
+.agB.op .agA{transform:rotate(180deg)}.agB.op{border-color:#ffe39a;background:linear-gradient(90deg,rgba(60,40,10,.95),rgba(40,28,8,.88))}
+.agB .agBd{position:absolute;right:6px;top:50%;width:18px;height:18px;margin-top:-9px;display:block}
+.agB .agBd .exB{top:-2px!important;right:-2px!important;width:20px!important;height:20px!important;font-size:13px!important;line-height:16px!important}
+#agP{position:relative;width:min(300px,78vw);max-height:0;overflow:hidden;border-radius:4px;background:linear-gradient(180deg,#f3e6c4,#e6d3a4);color:#3a2a10;box-shadow:0 8px 20px rgba(0,0,0,.55);transition:max-height .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+#agP.on{max-height:56vh;border-top:9px solid #6b4318;border-bottom:9px solid #6b4318;border-image:linear-gradient(90deg,#3f240a,#a8742e 20%,#e8c375 50%,#a8742e 80%,#3f240a) 1}
+.agT{flex:none;padding:7px 12px 5px;font:900 14px "Noto Serif TC",serif;color:#6b3f12;border-bottom:1px dashed rgba(107,63,18,.4)}
+.agL{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 8px}
+.agR{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:8px;width:100%;text-align:left;padding:7px 6px;margin:0;border:0;border-bottom:1px solid rgba(107,63,18,.18);background:none;color:inherit;cursor:pointer}
+.agR b{grid-column:1;font:900 14px "Noto Serif TC",serif;color:#3a2410}
+.agR small{grid-column:1;font-size:11px;color:#7a5f38;line-height:1.35}
+.agR span{grid-column:2;grid-row:1/3;align-self:center;min-width:54px;text-align:center;padding:4px 8px;border-radius:12px;font:700 12px sans-serif;background:#2f5d74;color:#fff}
+.agR.can span{background:linear-gradient(180deg,#f7d36a,#c58a1e);color:#3a2000;animation:agPulse 1.2s ease-in-out infinite}
+.agR.done{opacity:.5}.agR.done span{background:#8a7a5a}
+.agR:active{background:rgba(107,63,18,.12)}
+@keyframes agPulse{50%{box-shadow:0 0 10px rgba(255,200,80,.9)}}
+.agF{flex:none;margin:6px 8px 8px;padding:6px;border-radius:14px;border:1px solid #a8742e;background:#6b4318;color:#ffe9b0;font:700 13px sans-serif}
 </style><style id="v142css">
 html body .wqa-h_daily{background:url(art/w23_b_war.webp) 71.4286% 0%/800% 100% no-repeat!important;border-radius:0!important}
 
