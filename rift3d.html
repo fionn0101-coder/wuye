@@ -659,8 +659,8 @@ function begin(){if(CFG&&CFG.s>=3)document.body.classList.add('mx');BIG=!!(CFG&&
  ME=mk('p',0,{n:CFG&&CFG.name||'你',lv:RN[me.r]+'初期',rl:me.r,cls:me.s,key:(CFG&&(CFG.trib||CFG.cine)?'ap':'bk')+me.s+me.g,hp:st.hp,atk:st.atk,spd:22,range:36,by:7});if(CFG&&CFG.np)ME.np=CFG.np;
  if(DOME){domeInit()}else if(!(CFG&&(CFG.hunt||CFG.trib))){for(let i=0;i<0;i++){const s=fac*3+Math.floor(R()*3),r=rr();mk('b',0,{n:NA[i*2%NA.length],lv:RN[r]+QI[i%3],rl:r,cls:s,key:'ap'+s+(i%2),hp:(8000+R()*2000)*KH,atk:(300+R()*80)*KA,ag:70,by:5+R()*10})}
  for(let i=0;i<0;i++){const s=(1-fac)*3+Math.floor(R()*3),r=rr();mk('b',1,{n:NB[i%NB.length],lv:RN[r]+QI[i%3],rl:r,cls:s,key:'ap'+s+(i%2),hp:(7000+R()*4000)*KA*(CFG?2.5:1),atk:(260+R()*120)*KH,by:5+R()*24})}
- {const N=(WAR?18:BIG?252:16)*MOBX,one=i=>{const b=i%6;mk('m',2,{n:MN[b],band:b,lv:'',cls:-1,key:'ma'+b+'0',hp:(3500+b*900)*KA,atk:(120+b*30)*KH,size:5+b*.5,range:14,spd:11,ag:26,by:4+R()*5})},el=()=>{const b=Math.floor(R()*6);mk('m',2,{n:'裂隙守將',band:b,lv:'妖將',cls:-1,key:'ma'+b+'0',hp:(3500+b*900)*KA*8,atk:(120+b*30)*KH*2,size:(5+b*.5)*1.9,range:18,spd:10,ag:34,by:5+R()*5,elite:1})};
- let i=0;for(;i<Math.min(N,200);i++)one(i);const chunk=()=>{if(OVER)return;for(let j=0;j<60&&i<N;j++,i++)one(i);if(i<N)setTimeout(chunk,120)};if(i<N)setTimeout(chunk,300);if(!WAR)for(let j=0;j<ELN;j++)el()}
+ {const N=WAR?180:BIG?Math.round(300*GQ):160,one=i=>{const b=i%6;mk('m',2,{n:MN[b],band:b,lv:'',cls:-1,key:'ma'+b+'0',hp:(3500+b*900)*KA,atk:(120+b*30)*KH,size:5+b*.5,range:14,spd:11,ag:26,by:4+R()*5})},el=()=>{const b=Math.floor(R()*6);mk('m',2,{n:'裂隙守將',band:b,lv:'妖將',cls:-1,key:'ma'+b+'0',hp:(3500+b*900)*KA*8,atk:(120+b*30)*KH*2,size:(5+b*.5)*1.9,range:18,spd:10,ag:34,by:5+R()*5,elite:1})};
+ let i=0;for(;i<Math.min(N,200);i++)one(i);const chunk=()=>{if(OVER)return;for(let j=0;j<60&&i<N;j++,i++)one(i);if(i<N)setTimeout(chunk,120)};if(i<N)setTimeout(chunk,300);if(!WAR)for(let j=0;j<Math.round(8*GQ);j++)el()}
  if(!WAR)mk('m',2,{n:'裂痕古凶',band:5,lv:'妖皇',cls:-1,key:'ma53',hp:60000*KA,atk:520*KH,size:15,range:24,spd:8,ag:40,by:9,elite:1}).pos.set(0,9,-30);}else if(CFG.hunt)huntInit();else tribInit();
  if(CFG.cine&&!DOME)cineInit();
  $('#meN').textContent='你 · '+CLS[me.s].t+' · '+RN[me.r]+'初期';
@@ -1538,7 +1538,7 @@ function ult(u,nm,p,r,c1,c2,s){const g=p.clone().setY(.4),near=()=>u===ME||d2(u,
 const CDS=[3,4.5,6,8,10,12,24],cdL=[0,0,0,0,0,0,0];let BF={crit:0,atk:1,t:0},CURF=null;let autoT=0;
 function useSkill(i){if(i===5||!ME||ME.dead||OVER||cdL[i]>0)return false;if(!ME.tgt||ME.tgt.dead)pickAuto(true);if(skill(ME,i)){cdL[i]=CDS[i];return true}toast('沒有目標');return false}
 for(let i=0;i<7;i++)$('#k'+i).addEventListener('pointerdown',e=>{e.preventDefault();useSkill(i)});
-function pickAuto(force){let b=null,bd=force?90:(BIG&&AUTO?150:62);for(const o of U)if(hostile(ME,o)){let d=d2(ME,o)-(o.rx||0);if(o.kind==='m')d+=14;if(d<bd){bd=d;b=o}}ME.tgt=b;return b}
+function pickAuto(force){let b=null,bd=force?90:(BIG&&AUTO?150:HM.on&&!CFG.hunt.duel?240:62);for(const o of U)if(hostile(ME,o)){let d=d2(ME,o)-(o.rx||0);if(o.kind==='m')d+=14;if(d<bd){bd=d;b=o}}ME.tgt=b;return b}
 function think(u){if(u===ME){if(SEL&&!SEL.dead)u.tgt=SEL;else if(AUTO&&(!u.tgt||u.tgt.dead||d2(u,u.tgt)-(u.tgt.rx||0)>(BIG?200:80)))pickAuto();else if(u.tgt&&u.tgt.dead)u.tgt=null;return}
  if(u.side===0&&FOCUS&&!FOCUS.dead){u.tgt=FOCUS;return}
  if(u.tgt&&(u.tgt.dead||d2(u,u.tgt)>u.ag*1.6))u.tgt=null;
@@ -1702,18 +1702,18 @@ let hT=0,lastTg=null;
 /* ---------- 獵妖模式：秘境、鎮妖塔、禁地、世界王 ---------- */
 const MOBX=10,ELN=20;const HM={on:0,k:0,boss:null,sp:0,tl:0,bd:0};
 function huntCap(){const H=CFG.hunt;return (H.wild?96:H.need>0?Math.min(96,H.need*3):0)*MOBX}
-function huntInit(){const H=CFG.hunt;HM.on=1;HM.tl=H.time||0;HM.q=[];ME.rs=1e9;if(H.fw){fwInit(H);return}if(H.duel){const D=H.duel,s=Math.max(0,Math.min(5,D.s|0)),u=mk('b',1,{n:D.n,lv:D.lv||'',rl:D.rl|0,cls:s,key:'ap'+s+(D.g?1:0),hp:D.hp,atk:D.atk,ag:999,by:7,spd:22,range:36,boss:1,rs:1e9});u.pos.set(0,u.by,-60);u.wp.copy(u.pos);u.home=u.pos.clone();HM.duel=u;if(H.duel.spar){sparOpened=T;sparFX.open(CFG.playerName||ME.n,u.n);sparSound('open',.76)}toast(/切磋/.test(H.title||'')?'切磋開始：'+D.n:'諸仙之戰：'+D.n);return}const cp=huntCap(),n0=Math.min(cp,150);for(let i=0;i<n0;i++)huntMob(0);for(let i=n0;i<cp;i++)HM.q.push(T+.5+(i-n0)*.03);for(let j=0;j<Math.min(ELN,H.wild?12:6);j++)huntMob(0,1);if(!H.wild&&!(H.need>0))huntMob(1)}
+function huntInit(){const H=CFG.hunt;HM.on=1;HM.tl=H.time||0;HM.q=[];ME.rs=1e9;if(H.fw){fwInit(H);return}if(H.duel){const D=H.duel,s=Math.max(0,Math.min(5,D.s|0)),u=mk('b',1,{n:D.n,lv:D.lv||'',rl:D.rl|0,cls:s,key:'ap'+s+(D.g?1:0),hp:D.hp,atk:D.atk,ag:999,by:7,spd:22,range:36,boss:1,rs:1e9});u.pos.set(0,u.by,-60);u.wp.copy(u.pos);u.home=u.pos.clone();HM.duel=u;if(H.duel.spar){sparOpened=T;sparFX.open(CFG.playerName||ME.n,u.n);sparSound('open',.76)}toast(/切磋/.test(H.title||'')?'切磋開始：'+D.n:'諸仙之戰：'+D.n);return}const cp=huntCap(),n0=Math.min(cp,150);for(let i=0;i<n0;i++)huntMob(0);for(let i=n0;i<cp;i++)HM.q.push(T+.5+(i-n0)*.03);for(let j=0;j<capOf(H)[1];j++)huntMob(0,1);if(!H.wild&&!(H.need>0))huntMob(1)}
 function huntMob(boss,eli){const H=CFG.hunt,i=H.i,k=boss?3:Math.floor(R()*3),n=boss?(H.bn||H.nm[3]):eli&&H.nm[4]?H.nm[4]:H.nm[k];
  const u=mk('m',2,eli?{n,band:i,lv:'妖將',cls:-1,key:'ma'+i+k,hp:H.nhp*8,atk:H.nat*2*(H.ak||.6),size:(6+i*.5)*1.9,range:18,spd:10,ag:34,by:5+R()*5,elite:1}:{n,band:i,lv:boss?(H.hg?'妖皇':'妖王'):'',cls:-1,key:'ma'+i+k,hp:boss?H.bhp:H.nhp,atk:(boss?H.bat:H.nat)*(H.ak||.6),size:boss?15:6+i*.5,range:boss?24:14,spd:boss?8:11,ag:boss?40:26,by:boss?9:4+R()*5,elite:boss?1:0});
- const a=R()*PI*2;if(H.time>0&&ME){const d=boss?u.size*.9+40+R()*40:25+R()*60;u.pos.set(ME.pos.x+Math.cos(a)*d,u.by,ME.pos.z+Math.sin(a)*d);const r=Math.hypot(u.pos.x,u.pos.z),lim=(WR||125)-15;if(r>lim){u.pos.x*=lim/r;u.pos.z*=lim/r}}else{const d=boss?Math.min(200+R()*600,(WR||125)*.7):70+Math.sqrt(R())*(WR-150);u.pos.set(Math.cos(a)*d,u.by,Math.sin(a)*d)}u.wp.copy(u.pos);u.home=u.pos.clone();u.rs=1e9;if(boss){HM.boss=u;HM.bw=0;toast((H.hg?'妖皇':'妖王')+'現身：'+n)}return u}
+ const a=R()*PI*2;if((H.time>0||!boss)&&ME){const d=boss?u.size*.9+40+R()*40:25+R()*Math.min(110,(WR||125)*.35);u.pos.set(ME.pos.x+Math.cos(a)*d,u.by,ME.pos.z+Math.sin(a)*d);const r=Math.hypot(u.pos.x,u.pos.z),lim=(WR||125)-15;if(r>lim){u.pos.x*=lim/r;u.pos.z*=lim/r}}else{const d=boss?Math.min(200+R()*600,(WR||125)*.7):70+Math.sqrt(R())*(WR-150);u.pos.set(Math.cos(a)*d,u.by,Math.sin(a)*d)}u.wp.copy(u.pos);u.home=u.pos.clone();u.rs=1e9;if(boss){HM.boss=u;HM.bw=0;toast((H.hg?'妖皇':'妖王')+'現身：'+n)}return u}
 function huntTick(dt){if(!HM.on||OVER)return;const H=CFG.hunt;if(H.fw){fwTick(dt);return}HM.sp-=dt;if(H.duel){const u=HM.duel;if(u&&u.dead&&!HM.bw){HM.bw=1;OVER=true;setTimeout(()=>post({t:'win'}),1200)}if(H.time>0){HM.tl-=dt;if(HM.tl<=0&&!OVER){OVER=true;post({t:'time'})}}hT2-=dt;if(hT2<=0&&u){hT2=.2;qPanel(H);$('#warL').textContent=`${H.title||'諸仙之戰'}　對手 ${u.n}　氣血 ${Math.max(0,Math.round(u.hp/u.mhp*100))}%${H.time>0?'　剩 '+Math.max(0,Math.ceil(HM.tl))+' 秒':''}`}return}
  let alive=0;for(const u of U)if(u.kind==='m'&&!u.dead&&u!==HM.boss&&!u.elite)alive++;
  if(!HM.boss&&(H.need<=0||K>=H.need)&&!H.wild){huntMob(1)}
- if(H.wild&&!HM.boss&&K>0&&K%20===0&&HM.bd!==K){HM.bd=K;huntMob(1)}
+ if(H.wild&&!HM.boss&&K>0&&K%30===0&&HM.bd!==K){HM.bd=K;huntMob(1)}
  if(HM.boss&&HM.boss.dead&&!HM.bw){HM.bw=1;if(!H.wild){OVER=true;setTimeout(()=>post({t:'win'}),1200)}else HM.boss=null}
- while(HM.q.length&&HM.q[0]<=T&&alive<huntCap()){HM.q.shift();huntMob(0);alive++}
+ while(HM.q.length&&HM.q[0]<=T&&alive<huntCap()&&monRefill(alive)){HM.q.shift();huntMob(0);alive++}
  if(H.time>0){HM.tl-=dt;if(HM.tl<=0&&!OVER){OVER=true;post({t:'time'})}}
- for(let j=U.length-1;j>=0;j--){const u=U[j];if(u.kind==='m'&&u.dead>1.2&&u.rs>1e8){scene.remove(u.sp);scene.remove(u.sh);U.splice(j,1);if(u!==HM.boss)HM.q.push(T+20)}}
+ for(let j=U.length-1;j>=0;j--){const u=U[j];if(u.kind==='m'&&u.dead>1.2&&u.rs>1e8){scene.remove(u.sp);scene.remove(u.sh);U.splice(j,1);if(u!==HM.boss)HM.q.push(T+monRsp())}}
  hT2-=dt;if(hT2<=0){hT2=.2;qPanel(H);const need=H.wild?'':'/'+(H.need||0);$('#warL').textContent=`${H.title||'獵妖'}　擊殺 ${K}${need}${H.time>0?'　剩 '+Math.max(0,Math.ceil(HM.tl))+' 秒':''}${HM.boss&&!HM.boss.dead?'　'+(CFG.hunt.hg?'妖皇':'妖王')+'在場':''}`}}
 let hT2=0,qTg=null,qTT=0;function qTarget(H){if(H.duel)return HM.duel&&!HM.duel.dead?HM.duel:null;if(!H.wild&&K>=(H.need||0))return HM.boss&&!HM.boss.dead?HM.boss:null;let b=null,bd=1e9;for(const u of U){if(u.dead||u.kind!=='m'||u===HM.boss)continue;const d=d2(ME,u);if(d<bd){bd=d;b=u}}return b}
 function qArrow(dt){const e=document.getElementById('qArr');if(!e)return;const H=CFG&&CFG.hunt;if(!H||!HM.on||OVER||!ME||ME.dead){e.classList.remove('on');return}if((qTT-=dt)<=0||!qTg||qTg.dead){qTT=.5;qTg=qTarget(H)}const t=qTg;if(!t||d2(ME,t)<30){e.classList.remove('on');return}const a=scr(ME.pos,ME.size*.5),v=t.pos.clone().project(cam),b=[(v.x+1)/2*W,(1-v.y)/2*H2()];if(!a){e.classList.remove('on');return}let dx=b[0]-a[0],dy=b[1]-a[1];if(v.z>1){dx=-dx;dy=-dy}const L=Math.hypot(dx,dy)||1,R0=64;e.style.transform=`translate(${a[0]+dx/L*R0}px,${a[1]+dy/L*R0}px) rotate(${Math.atan2(dy,dx)}rad)`;e.classList.add('on')}
@@ -1923,5 +1923,20 @@ function styReg(){const s=STY[styKey()];if(s)return s.bt>0?s.bt-1:-1;return CFG&
 function styPost(){const k=styKey(),s=STY[k];if(!s)return;try{if(GB&&GB.uniforms.tn){GB.uniforms.tn.value.setRGB(s.g[0],s.g[1],s.g[2]);GB.uniforms.sat.value=s.s==null?1:s.s}if(GB&&GB.uniforms.fc)GB.uniforms.fc.value.setHex(s.f);if(GB2)GB2.color.setRGB(Math.min(1,s.g[0]),Math.min(1,s.g[1]),Math.min(1,s.g[2]));scene.fog.color.setHex(s.f)}catch(e){}}
 window.monDbg=()=>{try{const B=U.filter(u=>u.tier&&u.tier!=='wu'&&!u.dead).map(u=>[u.n,u.tier,Math.round(u.size),Math.round(d2(ME,u)),Math.round(u.hp)]);return JSON.stringify({me:[Math.round(ME.pos.x),Math.round(ME.pos.z),Math.round(ME.by),ME.tgt?ME.tgt.n:null,Math.round(ME.hp)],cam:+MONCAM.toFixed(2),WR,n:U.length,B:B.slice(0,6),ar:CFG.hunt&&CFG.hunt.ar,env:CFG.hunt&&CFG.hunt.env,K})}catch(e){return 'err '+e.message}};
 window.monTp=(k)=>{try{const b=U.filter(u=>u.tier===(k||'huang')&&!u.dead)[0]||U.filter(u=>u.tier==='wang'&&!u.dead)[0];if(!b)return'none';ME.pos.set(b.pos.x+b.size*.45,ME.by,b.pos.z+b.size*.2);ME.tgt=b;return b.n+' '+Math.round(b.size)}catch(e){return e.message}};
+
+/* V1.68 同場數量上限（不 lag），打掉就在身邊補，不缺怪 */
+var GQ=(()=>{try{const v=+localStorage.getItem('wuye.gq');return v>0?v:1}catch(e){return 1}})();
+function capOf(H){const a=H.ar||125;let m,e;
+ if(H.wild){m=40;e=4}else if(H.lc){m=40;e=2}else if(H.hg&&!(H.need>0)){if(a>=1250){m=15;e=4}else{m=10;e=3}}else if(a>=625){m=30;e=3}else{m=20;e=2}
+ return[Math.max(4,Math.round(m*GQ)),Math.max(1,Math.round(e*GQ))]}
+huntCap=function(){return capOf(CFG.hunt)[0]};
+function monRsp(){const H=CFG.hunt;return H.lc?0:(H.ar||125)<=215?2:3}
+function monRefill(alive){const H=CFG.hunt;if(H.wild)return true;if(H.lc){if(HM.boss)return false;if(alive===0&&!HM.wo){HM.wo=1;HM.wv=(HM.wv||1)+1;banner('第 '+HM.wv+' 波 · 萬妖湧至');for(let j=0;j<capOf(H)[1];j++)huntMob(0,1)}if(alive>=huntCap())HM.wo=0;return!!HM.wo}
+ if(HM.boss&&!HM.boss.dead&&!H.hg)return false;return true}
+{let et=0,cl=0;setInterval(()=>{try{if(!ME||OVER)return;const H=CFG&&CFG.hunt;
+ if(H&&HM.on&&!H.duel&&!H.fw&&!H.lc){et++;if(et%8===0&&monRefill(0)){let n=0;for(const u of U)if(u.elite&&!u.dead&&u!==HM.boss&&u.kind==='m')n++;if(n<capOf(H)[1])huntMob(0,1)}}
+ if(BIG){for(const u of U)if(u.kind==='m'&&!u.dead){const v=d2(ME,u)<720;u.sp.visible=v;u.sh.visible=v}}}catch(e){}},1000)}
+window.monCnt=()=>{const c={wu:0,jiang:0,wang:0,huang:0,near:0};for(const u of U)if(u.kind==='m'&&!u.dead&&u.tier){c[u.tier]++;if(d2(ME,u)<300)c.near++}return JSON.stringify(Object.assign(c,{K,q:(HM.q||[]).length,n:U.length}))};
+window.monKill=()=>{let n=0;for(const u of U)if(u.tier==='wu'&&!u.dead){u.hp=0;u.dead=.001;u.rs=1e9;n++}return n};
 </script>
 </body></html>
