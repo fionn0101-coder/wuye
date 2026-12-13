@@ -142,7 +142,7 @@ body:has(#pg.on) .xjH,body:has(#sp.on) .xjH,body:has(#gp.on) .xjH,body:has(#dp.o
 .chHd .xaTt,.chHd .xaCw{font-size:10px;padding:0 4px;margin-right:3px;max-width:6em}.chHd .xaBd{margin-right:3px}
 .chHd b.xaNp{padding:0 6px;border-radius:8px;border:1px solid var(--q);background:rgba(10,16,30,.85)!important;text-shadow:0 1px 2px #000}
 </style>
-<script src="web.js?v=170"></script>
+<script src="web.js?v=171"></script>
 <script>
 /* V1.30：秘境、御劍獵妖、世界王卡片一打開就停在自己能打的最高那張 */
 setInterval(()=>{try{const L=[];const pg=document.getElementById('pg'),dp=document.getElementById('dp');
@@ -3095,7 +3095,7 @@ function batStart2D(cfg){if(trib||HU)return;const i=cfg.i;closePg();if(curReg!==
 function ldPar(f){const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:901;background:#0b0716 url(art/ld'+(1+Math.floor(Math.random()*4))+'.webp) center top/cover no-repeat;transition:opacity .6s';o.innerHTML='<div style="position:absolute;inset:0;background:linear-gradient(transparent 66%,rgba(5,3,14,.88))"></div><div style="position:absolute;left:0;right:0;bottom:calc(max(36px,env(safe-area-inset-bottom)) + 52px);text-align:center;font:700 30px \'Ma Shan Zheng\',\'LXGW WenKai TC\',\'Noto Serif TC\',serif;letter-spacing:.3em;color:#ffe9b0;text-shadow:0 2px 10px #000,0 0 14px rgba(255,200,90,.6)">進入戰場中</div><div style="position:absolute;left:12%;right:12%;bottom:calc(max(36px,env(safe-area-inset-bottom)) + 24px);height:8px;border-radius:6px;background:rgba(0,0,0,.55);border:1px solid rgba(232,195,117,.7);overflow:hidden"><i style="display:block;height:100%;width:4%;background:linear-gradient(90deg,#b8791a,#ffd36b,#fff3c4);transition:width .25s"></i></div>';document.body.append(o);const bar=o.querySelector('i');let gone=0;const off=()=>{if(gone)return;gone=1;removeEventListener('message',h);clearInterval(iv);o.style.opacity=0;setTimeout(()=>o.remove(),650)};const h=e=>{const m=e.data;if(!m||e.source!==f.contentWindow)return;if(m.t==='ldP')bar.style.width=Math.max(4,Math.round(m.f*100))+'%';else if(m.t==='ldDone')off()};addEventListener('message',h);const iv=setInterval(()=>{if(!f.isConnected)off()},500);setTimeout(off,25000)}
 function batStart(cfg){if(trib||HU||RF||RF3)return;const i=cfg.i;closePg();if(curReg!=='city')teleport('city');const st=stats();
  HU={cfg,i,t:0,kills:0,need:cfg.need!=null?cfg.need:20,tl:cfg.time||0,boss:0,done:0,hp:st.hp,ult:Math.min(100,ult),fts:[],vs:[],loot:{xp:0,st:0},rec:cfg.rec||basePow(SLV[i]+1)*.9,msg:'',mt:0,three:1};
- const f=document.createElement('iframe');f.src='rift3d.html?v=170';f.id='rf3';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:900;background:#0b0716';document.body.append(f);ldPar(f);
+ const f=document.createElement('iframe');f.src='rift3d.html?v=171';f.id='rf3';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:900;background:#0b0716';document.body.append(f);ldPar(f);
  RF3={f,sw:null,opt:{hunt:1},hunt:HU,ok:false,to:setTimeout(()=>{if(RF3&&!RF3.ok)rift3dFail()},12000)};smpPre();setMusic('tower')}
 function huntCfg(H){const C=H.cfg,i=H.i,lv=C.lv!=null?C.lv:Math.min(MAXR,SLV[i]),blv=C.blv!=null?C.blv:lv,k=RMK;
  return{i,need:H.need,time:H.tl,wild:C.wild?1:0,duel:C.duel||null,fw:C.fw||null,tw:C.tw?1:0,qt:C.main?(()=>{try{return '主線：'+qText()}catch(e){return ''}})():'',title:C.name||HST[i][0],nm:C.nm||HST[i][2],bn:C.bn||(C.nm?C.nm[3]:HST[i][2][3]),nhp:Math.round(MHP*Math.pow(1.35,lv)*k(lv)*1.1),nat:MATK*Math.pow(1.3,lv)*k(lv),bhp:Math.round(MHP*Math.pow(1.35,blv)*k(blv)*(C.bhp||5)),bat:MATK*Math.pow(1.3,blv)*k(blv)*(C.batk||1.5),ak:.6,lv}}
@@ -3804,7 +3804,7 @@ function ultText(g,msg,x,y,Hh,k,col,a){const cs=[...msg],n=cs.length,fs=Math.min
 /* ---------- 渡劫場景 ---------- */
 const TBS={on:0,bolts:[],rings:[],flash:0,shake:0,t:0,last:0,bg:null,rain:[]};{const im=new Image();im.onload=()=>{TBS.bg=im};im.src='art/t_peak.webp'}
 const tbCol=()=>trib&&trib.big?['#cfe8ff','#cfe8ff','#c9a8ff','#c9a8ff','#ffe08a','#ffe08a','#ff7a7a'][Math.min(6,Math.floor(P.r/4))]:'#ff9ac0';
-function tb3Open(){if(TBS.f)return;TBS.three=0;const f=document.createElement('iframe');f.src='rift3d.html?v=170';f.id='rf3t';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:14;pointer-events:none;background:#04050c';document.body.append(f);TBS.f=f;TBS.to=setTimeout(()=>{if(!TBS.three)tb3Close()},12000)}
+function tb3Open(){if(TBS.f)return;TBS.three=0;const f=document.createElement('iframe');f.src='rift3d.html?v=171';f.id='rf3t';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:14;pointer-events:none;background:#04050c';document.body.append(f);TBS.f=f;TBS.to=setTimeout(()=>{if(!TBS.three)tb3Close()},12000)}
 function tb3Close(){clearTimeout(TBS.to);if(TBS.f){TBS.f.remove();TBS.f=null}TBS.three=0;$('tbPg').style.background=''}
 function tb3Res(ok){if(TBS.three&&TBS.f)TBS.f.contentWindow.postMessage({t:'res',ok:ok?1:0},'*')}
 addEventListener('message',e=>{const m=e.data;if(!TBS.f||!m||e.source!==TBS.f.contentWindow)return;if(m.t==='ready'){const st=stats();TBS.f.contentWindow.postMessage({t:'init',cfg:{trib:1,s:me.s,g:me.g,r:Math.min(6,Math.floor(P.r/4)),name:'你',hp:st.hp,atk:1,crit:0,cm:150,dt:0,ty:[0,0,0,0],tu:0,rl:null,sm:0,war:null}},'*');setTimeout(()=>{if(TBS.f){TBS.three=1;$('tbPg').style.background='transparent'}},1200)}else if(m.t==='nogl')tb3Close()});
@@ -3958,7 +3958,7 @@ function ycUI(p,E){const Y=ycNorm(),big=Math.floor(P.r/4),done=()=>{dirty=true;u
 
 /* ---------- 天道裂痕 3D（內嵌頁 rift3d.html，以訊息往來） ---------- */
 let RF3=null;const riftStart0=sw=>{riftStart.old=1;try{riftStart(sw)}finally{riftStart.old=0}};
-function rift3d(sw,opt){const st=stats(),f=document.createElement('iframe');f.src='rift3d.html?v=170';f.id='rf3';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:900;background:#0b0716';document.body.append(f);ldPar(f);
+function rift3d(sw,opt){const st=stats(),f=document.createElement('iframe');f.src='rift3d.html?v=171';f.id='rf3';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:900;background:#0b0716';document.body.append(f);ldPar(f);
  RF={three:1,t:0,x:0,z:0,y:60,yaw:0,hp:st.hp,ult:Math.min(100,ult),atk:0,cd:[1,2.5,4,6,8],mobs:[],bots:[],gems:[],fx:[],fts:[],zap:[],carry:{},kills:0,pk:0,xp:0,st:0,pose:0,pt:0,shake:0,idol:0,jx:0,jy:0,dir:1,resp:[],msg:'',mt:0,big:0,warn:0,pals:[],sw:sw||null};
  RF3={f,sw:sw||null,opt:opt||null,ok:false,to:setTimeout(()=>{if(RF3&&!RF3.ok)rift3dFail()},12000)};if(sw)RF3.cw=setInterval(()=>smp('sfx_w_crowd',.22),2100);smpPre();setMusic(sw?'sw':'rift')}
 function rift3dClose(){if(RF3){clearTimeout(RF3.to);clearInterval(RF3.cw);RF3.f.remove();RF3=null}}
@@ -5391,9 +5391,9 @@ function gdLuSlot(){const d=gdTw(),m=d.getUTCHours()*60+d.getUTCMinutes();for(co
 const gdJdOn=()=>[0,2,4].includes(gdTw().getUTCDay());
 function gdSub(k){const g=gdG();if(!g)return'';gdNorm();
  if(k==='gdh')return`${g.lv} 級`;if(k==='gdl'){const s=gdLuSlot();return s.on?`開爐中 · 剩 ${s.left} 分`:s.nx+' 開爐'}
- if(k==='gdt'){const n=P.gdT.L.filter(t=>!t.got).length;return n?`今日剩 ${n} 張`:'今日已完成'}if(k==='gdj'){if(!gdJdOn())return'週二、四、日開放';const j=g.jd;return j&&j.k===gdWk()?`妖王 ${Math.max(0,Math.ceil(j.hp/j.mx*100))}%`:'妖王未現身'}
+ if(k==='gdt'){const n=P.gdT.L.filter(t=>!t.got).length;return n?`今日剩 ${n} 張`:'今日已完成'}if(k==='gdj'){if(!gdJdOn())return'週二、四、日開放';const j=g.jd;return j&&j.k===gdWk()?`妖皇 ${Math.max(0,Math.ceil(j.hp/j.mx*100))}%`:'妖皇未現身'}
  if(k==='gdb')return`戰堂 ${g.bl.w} · 丹堂 ${g.bl.d}`;if(k==='gdk')return`貢獻 ${gdCt()}`;if(k==='gdy')return`陣紋玉 ${g.jw|0}`;if(k==='gdz'){let c='';try{swNorm();c=` · 今日 ${Math.max(0,SWMAX-P.sw.c)}/${SWMAX}`}catch(e){}return'戰舟 '+g.bl.zz+' 級'+c};return''}
-function gdDot(k){const g=gdG();if(!g)return false;gdNorm();if(k==='gdh')return P.gdS!==today();if(k==='gdt')return P.gdT.L.some(t=>!t.got&&gdTDone(t));if(k==='gdl'){const s=gdLuSlot();return s.on&&P.gx>0||gdLuClaimable()}if(k==='gdj')return gdJdOn()&&P.gdJ.n<3;return false}
+function gdDot(k){const g=gdG();if(!g)return false;gdNorm();if(k==='gdh')return P.gdS!==today();if(k==='gdt')return P.gdT.L.some(t=>!t.got&&gdTCan(t));if(k==='gdl'){const s=gdLuSlot();return s.on&&P.gx>0||gdLuClaimable()}if(k==='gdj')return gdJdOn()&&P.gdJ.n<3;return false}
 window.gdShScene=function(bd){gdNorm();const g=gdG();const sc=EL('div','gsSc'),wd=EL('div','gsW gdS');sc.append(wd);bd.append(sc);
  const H=Math.round(bd.clientHeight||760),W=Math.round(H*1.0);wd.style.cssText=`width:${W}px;height:${H}px`;
  for(const[k,n,x,y]of GSB){const b=EL('button','gsB gdP'+(g||k==='gdz'?'':' off')),i=EL('i','ga-b_'+k);b.style.left=Math.max(6,Math.min(94,(x-10)/.8))+'%';b.style.top=y+'%';b.append(i,EL('b',null,n));const s=gdSub(k);if(s)b.append(EL('small',null,s));if(g&&gdDot(k))b.append(EL('em','gsDot'));{const CK={gdl:'dl',gdj:'gj',gdz:'gz'}[k];if(CK)b.append(cdEl(CK))}b.onclick=()=>{if(k==='gdz'){openPg('swmap');return}if(!gdG()){gdJoinUI();return}openPg(k)};wd.append(b)}
@@ -5458,6 +5458,7 @@ PG.gdl={t:'宗門丹爐',help:'宗門丹爐每天 12:30–12:50、19:30–19:50 
 function gdLuRw(st,my){st=Math.max(1,st);const b=P.gdBL||{lu:1,d:1},mul=1+.08*((b.lu||1)-1)+gdHallD(b.d||1).lu/100;const m=[],d=['d1','d2','d3','d4','d5'];const n=Math.max(1,Math.round(st*mul));for(let i=0;i<n;i++){const k=d[Math.floor(Math.random()*5)];const e=m.find(x=>x[0]===k);if(e)e[1]++;else m.push([k,1])}if(st>=2)m.push(['zt',st-1]);const ct=[20,35,50][st-1]+3*my,pill=st>=3&&Math.random()<.25+gdHallD(b.d||1).ok/100?1:0;
  return{m,ct,pill,txt:`${m.map(([k,v])=>gdX(k)+' ×'+v).join('、')}、貢獻 +${ct}${pill?'、突破丹 ×1':''}`}}
 /* ---------- ④ 宗門任務 ---------- */
+function gdTCan(t){const d=GDTK.find(x=>x[0]===t.k),need=d[4][t.q];if(t.k==='pay')return P.st>=need;if(t.k==='mat')return((P.xjm||{})[t.m]|0)>=need;return d[3](need)>=need}
 function gdTDone(t){const d=GDTK.find(x=>x[0]===t.k),need=d[4][t.q];if(t.k==='pay'||t.k==='mat')return true;return d[3](need)>=need}
 PG.gdt={t:'宗門任務',help:'每天 5 張宗門任務，品質分凡、靈、仙、天，品質越高獎勵越好。上繳類任務按「繳納」直接完成。可以花 200 靈石刷新一張還沒完成的任務。每天 05:00 重置。',r(p){if(gdNeed(p))return;gdNorm();const T=P.gdT;gdCur(p);
  for(let i=0;i<T.L.length;i++){const t=T.L[i],d=GDTK.find(x=>x[0]===t.k),q=GDTQ[t.q],need=d[4][t.q],rw=gdTRw(t);const c=EL('div','gdTk q'+t.q+(t.got?' got':''));c.style.setProperty('--qc',q[2]);
@@ -5635,8 +5636,11 @@ function wrHof(box){const h=EL('div','hof');h.append(EL('h4',null,'名人堂'));
 try{Object.assign(TGT,{act:['war','境界試煉'],jt:['war','境界試煉'],lj:['war','論劍天梯'],gw:['war','仙盟官階'],})}catch(e){}
 
 /* 主頁籤提醒：限時活動進行中，在征戰／宗門頁籤亮紅點 */
-function wrNavDot(){try{const nav=$('shNav');if(!nav)return;const L=wrTimed(),war=L.some(x=>x[3]&&!['天道裂痕','宗門禁地'].includes(x[0])),sect=!!(P&&P.gd&&gdJdOn()&&(P.gdJ?P.gdJ.d!==today()||P.gdJ.n<3:1))||(P&&P.gd&&gdLuSlot().on);const c=nav.children;if(c[4])c[4].classList.toggle('ndot',war);if(c[5])c[5].classList.toggle('ndot',!!sect)}catch(e){}}
-setInterval(wrNavDot,20000);setTimeout(wrNavDot,3000);
+function wrNavDot(){try{const nav=$('shNav');if(!nav||!P)return;const L=wrTimed(),wl=L.filter(x=>x[3]&&!['天道裂痕','宗門禁地'].includes(x[0])).map(x=>x[0]);
+ const wk=wl.length?today()+':'+wrTw().getUTCHours()+':'+wl.join(','):'';let sk='';try{if(P.gd&&gdG())sk=['gdh','gdt','gdl','gdj'].filter(k=>gdDot(k)).join(',')}catch(e){}if(sk)sk=today()+':'+sk;
+ P.ndS=P.ndS||{};if(typeof shTab!=='undefined'&&shOn){if(shTab==='war'&&wk)P.ndS.war=wk;if(shTab==='sect'&&sk)P.ndS.sect=sk}
+ const c=nav.children;if(c[4])c[4].classList.toggle('ndot',!!wk&&P.ndS.war!==wk);if(c[5])c[5].classList.toggle('ndot',!!sk&&P.ndS.sect!==sk)}catch(e){}}
+setInterval(wrNavDot,4000);setTimeout(wrNavDot,1500);{const o=shSet;shSet=function(t){const r=o.apply(this,arguments);setTimeout(()=>{try{wrNavDot()}catch(e){}},50);return r}}
 /* V1.66 主頁籤入口排版：全部排在畫面安全區（避開上方圖示、左右側欄、下方按鈕），左右交錯兩排、等距 */
 function pinLayout(){const root=document.getElementById('shBody');if(!root)return;const wd=root.querySelector('.gsW,.shWide');if(!wd)return;
  const pins=[...wd.children].filter(e=>e.classList&&(e.classList.contains('gsB')||e.classList.contains('shpin')));if(pins.length<2)return;
@@ -5700,6 +5704,15 @@ function cdTick(){for(const s of document.querySelectorAll('[data-cd]')){const t
 setInterval(()=>{try{cdTick()}catch(e){}},1000);
 /* 主畫面上方「升仙殿」 */
 setInterval(()=>{try{const b=document.querySelector('#wqHub .wqA[data-k="x"]');if(b&&!b.querySelector('.cdT'))b.append(cdEl('zx'))}catch(e){}},1500);
+
+/* ---------- V1.71 升級／煉製時畫面不晃：重繪前記住捲動位置，重繪後立刻排好再還原 ---------- */
+function stSnap(b){const L=[b,...b.querySelectorAll('.u2g,.chbox,.shScroll,.cpBody')];return L.map(e=>[e.className,e.scrollTop,e.scrollLeft])}
+function stBack(b,S){const L=[b,...b.querySelectorAll('.u2g,.chbox,.shScroll,.cpBody')];const used=new Set();
+ for(const[c,t,l]of S){const e=L.find(x=>!used.has(x)&&x.className===c);if(!e)continue;used.add(e);const sb=e.style.scrollBehavior;e.style.scrollBehavior='auto';if(l)e.scrollLeft=l;if(t)e.scrollTop=t;e.style.scrollBehavior=sb}}
+function stMk(o,id){return function(){const b=document.getElementById(id);const S=b&&b.isConnected?stSnap(b):null;const r=o.apply(this,arguments);if(b&&S){try{window.u2Run&&window.u2Run()}catch(e){}try{wq17Panels()}catch(e){}try{stMark(b)}catch(e){}try{stBack(b,S)}catch(e){}}return r}}
+renderSp=stMk(renderSp,'spBody');renderPg=stMk(renderPg,'pgBody');renderPanel=stMk(renderPanel,'cpBody');renderGong=stMk(renderGong,'gpBody');renderDaily=stMk(renderDaily,'dpBody');
+/* 頁內能按的領取／點卯按鈕也標金嘆號，點進來一眼看到要按哪裡 */
+function stMark(b){for(const x of b.querySelectorAll('button')){const t=x.textContent.trim();if(/^(領取|一鍵領取|點卯|簽到|全部領取|領取獎勵)$/.test(t)&&!x.disabled&&!x.classList.contains('off'))x.classList.add('dot','dotIn')}}
 
 window.dtXfTab=function(p,E){const b=E('button','gbtn wide','五象心法（30 本）›');b.style.margin='6px 0 10px';b.onclick=()=>{$('gp').classList.remove('on');openPg('xjg','book')};p.append(b);lgUI(p,E)};
 
@@ -5815,9 +5828,9 @@ function wqTick(){if(!P||!shOn)return;document.body.classList.add('wq');
   const f=v=>wSafe(()=>fmtN(v||0))||String(v|0);
   document.getElementById('wqSt').textContent=f(P.st);document.getElementById('wqY').textContent=f(P.xjy);document.getElementById('wqB').textContent=f(P.xjb);
   for(const b of h.querySelectorAll('.wqR')){b.querySelector('small').textContent=wSafe(b._sf)||'';const lk={'宗門宣戰':'soc','禁地探索':'dun'}[(b.querySelector('b')||{}).textContent];b.style.display=lk&&wSafe(()=>lockOf(lk))?'none':''}
-  const dots={x:!!wSafe(()=>zxDot()),m:Array.isArray(P.mail)&&P.mail.some(m=>!m.got),g:!!wSafe(()=>xjGrowDot()),a:!!wSafe(()=>P.xpk||xjBoxCalc().h>=xjOffCap()),s:!!wSafe(()=>dailyDot())};
+  const dots={x:!!wSafe(()=>zxDot()),m:Array.isArray(P.mail)&&P.mail.some(m=>!m.got),g:!!wSafe(()=>xjGrowDot()),a:!!wSafe(()=>P.xpk||xjBoxCalc().h>=xjOffCap()),s:!!wSafe(()=>P.sign.last!==today()&&P.sign.n<7)};
   for(const b of h.querySelectorAll('.wqA'))b.classList.toggle('dot',!!dots[b.dataset.k]);
-  const cb=h.querySelector('.wqR');if(cb)cb.nextSibling.classList.toggle('dot',!!wSafe(()=>xjCalDot()));
+  const cb=h.querySelector('.wqR');if(cb)cb.nextSibling.classList.toggle('dot',!!wSafe(()=>xjCalDot()));{const dr=h.querySelectorAll('.wqR')[2];if(dr)dr.classList.toggle('dot',!!wSafe(()=>{dlInit();return DAILY.some(q=>P.dl[q.k]>=q.goal&&!P.dl.got.includes(q.k))||CHEST.some((c,i)=>actPts()>=c.a&&!P.dl.chest.includes(i))}))}
   {const big=h.querySelector('.wqB b');if(big){const full=(P.xp||0)>=nd;big.textContent=full?'突破':'修煉';big.parentNode.classList.toggle('glow',full);const ic=big.parentNode.querySelector('.wqI');if(ic)ic.className='wqI wqa-'+(full?'b_break':'b_cult')}}}
 function wqMarkX(){for(const id of['spTabs','gpTabs','dpTabs','cpTabs']){const c=document.getElementById(id);if(!c)continue;for(const b of c.children)if(b.tagName==='BUTTON'&&(b.id.endsWith('Close')||/^\s*(✕|×|關閉)\s*$/.test(b.textContent))&&!b.classList.contains('wqX')){b.classList.add('wqX');b.setAttribute('aria-label','返回')}}}
 setInterval(()=>{wqTick();wqMarkX()},400);
@@ -5833,7 +5846,7 @@ function wq17Tidy(root,G){if(!root)return;if(G&&G._h0==null)G._h0=G.help||'';con
 {const _r=renderPg;renderPg=function(){_r();try{const pg=$('pg');pg.dataset.grp=wq17Grp(pgCur);pg.classList.toggle('wqMulti',pgCur==='home');wq17Tidy($('pgBody'),PG[pgCur])}catch(e){}}}
 /* 面板（仙城／宗門／功法／日常／戰力）：說明長文收進右上「?」，畫面只留圖與數值 */
 function wq17Panels(){for(const id of['sp','gp','dp','cp']){const pn=$(id),bd=$(id+'Body');if(!pn||!bd||!pn.classList.contains('on'))continue;
-  bd.querySelectorAll('.sm:not(.wqHid)').forEach(e=>{if(e.closest('.u2g,.swCard,.swDock,.xjBuy,button'))return;if(e.querySelector('button,input,select,canvas,img'))return;if(e.textContent.trim().length>30)e.classList.add('wqHid')});
+  bd.querySelectorAll('.sm:not(.wqHid)').forEach(e=>{if(e.closest('.u2g,.swCard,.swDock,.xjBuy,button'))return;if(e.querySelector('button,input,select,canvas,img'))return;if(e.textContent.trim().length>30&&!/ · /.test(e.textContent))e.classList.add('wqHid')});
   let q=pn.querySelector(':scope>.wqQ');const has=bd.querySelector('.wqHid');if(!q&&has){q=EL('button','wqQ wqk-help','?');q.onclick=()=>{const t=[...new Set([...pn.querySelectorAll('.wqHid')].map(e=>e.textContent.trim()))].join('\n\n');const h=bd.querySelector('.rl');showPop(h?h.textContent.trim():'說明',t||'這裡沒有額外說明。')};pn.append(q)}if(q)q.style.display=has?'':'none'}}
 setInterval(()=>{try{wq17Panels()}catch(e){}},400);
 /* 功法・神通：圓盤節點改用招式圖示（與功法主畫面同一套圖） */
@@ -6077,7 +6090,7 @@ function run(){if(busy)return;busy=true;try{
     let run=[];const flush=()=>{if(!run.length)return;const g=document.createElement('div');g.className='u2g'+(run.length<=3?' one':'');run[0].before(g);run.forEach(x=>{card(x);g.appendChild(x)});run=[]};
     [...p.children].forEach(c=>{if(c.classList&&(c.classList.contains('upr')||c.classList.contains('xjItem'))&&!c.classList.contains('min')&&!c.dataset.u2)run.push(c);else{if(c.classList&&c.classList.contains('u2g'))return;flush()}});flush()});
 }finally{busy=false}}
-function boot(){new MutationObserver(()=>{requestAnimationFrame(run)}).observe(document.body,{childList:true,subtree:true});run()}
+window.u2Run=run;function boot(){new MutationObserver(()=>{requestAnimationFrame(run)}).observe(document.body,{childList:true,subtree:true});run()}
 if(document.body)boot();else addEventListener('DOMContentLoaded',boot)})();
 /* 洞天寶典等級表 → 等級卡片，左右滑動 */
 (function(){let b=0;function run(){if(b)return;b=1;try{document.querySelectorAll('.chbox .bpr:not(.hd):not([data-u2])').forEach(r=>{const p=r.parentElement;let g=p.querySelector(':scope>.u2g.lv');if(!g){g=document.createElement('div');g.className='u2g lv';r.before(g)}r.dataset.u2=1;const s=r.children;const c=document.createElement('div');c.className='lvc'+(r.classList.contains('ok')?' ok':'');c.innerHTML='<i class="lvn"></i><div class="lvr"></div><div class="lvh"></div>';c.querySelector('.lvn').textContent=s[0].textContent;c.querySelector('.lvr').textContent=s[1].textContent;c.querySelector('.lvh').textContent=s[2].textContent;g.appendChild(c)});document.querySelectorAll('.chbox .bpr.hd:not([data-u2])').forEach(h=>{h.dataset.u2=1;h.style.display='none'})}finally{b=0}}
@@ -6201,7 +6214,7 @@ const boot=()=>{new MutationObserver(()=>requestAnimationFrame(run)).observe(doc
 .gIc.ga-c0,.gIc.ga-c1,.gIc.ga-c2,.gIc.ga-c3,.gIc.ga-c4,.gIc.ga-c5,.gIc.ga-c6,.gIc.ga-c7,.gIc.ga-c8,.gIc.ga-w0,.gIc.ga-w1,.gIc.ga-w2,.gIc.ga-w3,.gIc.ga-w4,.gIc.ga-w5,.gIc.ga-w6,.gIc.ga-w7,.gIc.ga-e0,.gIc.ga-e1,.gIc.ga-e2,.gIc.ga-e3,.u2i.ga-e0,.u2i.ga-e1,.u2i.ga-e2,.u2i.ga-e3,.u2i.ga-w5{background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;background-color:transparent!important;box-shadow:none!important;border-radius:0!important}
 .ltSc.ga-lt_bg,.xwSc.ga-xw_bg{background-size:cover!important;background-position:center!important}
 .ltSc.ga-lt_bg .ltP{background:rgba(30,20,8,.42)}.ltSc.ga-lt_bg .ltP:not(.var){border-color:rgba(255,230,160,.55)}.xwSc.ga-xw_bg .xwB{background:rgba(14,10,36,.45)}
-</style><div id="verTag" style="position:fixed;right:6px;top:2px;z-index:99999;font:600 10px/1 sans-serif;color:#e8d9a8;opacity:.75;text-shadow:0 0 3px #000;pointer-events:none">無夜仙城 V1.70</div><style>
+</style><div id="verTag" style="position:fixed;right:6px;top:2px;z-index:99999;font:600 10px/1 sans-serif;color:#e8d9a8;opacity:.75;text-shadow:0 0 3px #000;pointer-events:none">無夜仙城 V1.71</div><style>
 /* ===== V1.14 介面比照問劍長生 ===== */
 @font-face{font-family:"XianBrushW";src:url(font/brush.woff) format("woff");font-display:swap}
 body.wq .hud,body.wq .cur,body.wq .xjH{display:none!important}
@@ -6939,6 +6952,16 @@ html body .wqB b{font-size:15px!important;padding:0 8px!important;margin-top:2px
 @keyframes cdP{50%{box-shadow:0 0 8px #ff5a3a}}
 .wqA .cdT{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:1px;font-size:9.5px;padding:0 4px}
 .wqA{position:relative}
+
+/* V1.71 提醒改成金色嘆號 */
+html body .dot::after,html body .dot.dot::after,html body #shNav>*.ndot::after,html body .gsDot::after{content:"!"!important;width:auto!important;height:auto!important;min-width:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;
+ font:900 23px/1 Georgia,"Noto Serif TC",serif!important;color:#ffd84a!important;-webkit-text-stroke:1px #6a3200;text-shadow:0 0 2px #4a2000,0 2px 0 #3a1800,0 0 10px rgba(255,205,70,1)!important;animation:dotEx 1.4s ease-in-out infinite!important;pointer-events:none;z-index:3}
+html body .gsDot{background:none!important;box-shadow:none!important;border:0!important;width:auto!important;height:auto!important;top:2px!important;right:16px!important}
+html body .gsDot::after{position:static!important;display:block}
+html body #shNav>*.ndot::after{top:0!important;right:12px!important;font-size:24px!important}
+html body button.dotIn{position:relative;overflow:visible!important}
+html body button.dotIn::after{top:-12px!important;right:-4px!important;font-size:22px!important}
+@keyframes dotEx{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) scale(1.12)}}
 </style><style id="v142css">
 html body .wqa-h_daily{background:url(art/w23_b_war.webp) 71.4286% 0%/800% 100% no-repeat!important;border-radius:0!important}
 
