@@ -759,7 +759,7 @@ function cvGhost(u,op){if(u.m3||u.mat.map!==u.tex)return;if(!u.ghp){u.ghp=[];for
 function cvGhostU(u,dt){if(!u.ghp)return;for(const g of u.ghp)if(g.life>0){g.life-=dt;g.s.material.opacity=Math.max(0,g.life/.3)*g.op;if(g.life<=0||u.dead)g.s.visible=false}}
 function cvStreak(u,dir){return;wispSpawn(u,0);const w=WSP[WSP.length-1];if(w){w.vx=w.vz=0;w.vy=dir*u.size*3.2;w.sp.position.y=u.pos.y+u.size*(dir<0?.15:.9)}}
 /* ===== V2.11 真 3D 角色（Meshy 模型，12 職業男女） ===== */
-const M3={tpl:{},pend:{},ok:true,ids:{'00':'d5ada95755a60e6f87c6cda1c51dc5ec','01':'58d678487c92fa22a205c4240effcf42','10':'e868b1a524b8b6667e6fef817c0feb2f','11':'808d3c5abab791589c2e4a62642edf93','20':'e5ec58f31cbfe92819ef6e1b692058f0','21':'f94128c31ee5dadf241e9534836a837c','30':'7c936c94156b5e36c59baf1a35de0c62','31':'6fbdb35e158209701e66099e13a5c329','40':'63c56b95cc8e7a8a5868a88a2e76f78f','41':'7053ac2ebc5e344ca14c670f204a39a9','50':'60d320ec37c88962f656b83b44ec54a5','51':'d89d882669eb15790427010379b4741e'}};
+const M3={tpl:{},pend:{},ok:true,ids:{'00':'2e9f158db8cb616f8a5064249593a3e1','01':'92dde9733e520cc33f04899d8d9e35c5','10':'63d5b6fc67ccfb9b630db2b04854c4e8','11':'8e0ea1b27be73369f86603041f2a3d45','20':'5591068916703bbb1420f3074f4f2782','21':'66a1bdefce7a1238d7624219f17c16be','30':'4f75ad6e1e01d768c71940d145458315','31':'6e6004a99b76f298d28c4d440906aa81','40':'61baef9a3794cc54b91656a3d6536607','41':'87008fafd97c33273ccdfa682dc10ab1','50':'9c44befd482dbf01ef344742de281516','51':'9f97517bc6732f0d060a00cdf4c57831'}};
 function m3Parse(ab){const dv=new DataView(ab);let o=12,J=null,B=0;while(o<ab.byteLength){const l=dv.getUint32(o,true),t=dv.getUint32(o+4,true);if(t===0x4E4F534A)J=JSON.parse(new TextDecoder().decode(new Uint8Array(ab,o+8,l)));else if(t===0x004E4942)B=o+8;o+=8+l}
  const CT={5120:Int8Array,5121:Uint8Array,5122:Int16Array,5123:Uint16Array,5125:Uint32Array,5126:Float32Array},NC={SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT4:16};
  const acc=i=>{const a=J.accessors[i],bv=J.bufferViews[a.bufferView],C=CT[a.componentType],n=NC[a.type],E=C.BYTES_PER_ELEMENT,st=bv.byteStride||n*E,s0=B+(bv.byteOffset||0)+(a.byteOffset||0),out=new C(a.count*n),u8=new Uint8Array(out.buffer),src=new Uint8Array(ab);
@@ -785,20 +785,24 @@ async function m3Get(ck){for(const u of['/_blob/'+M3.ids[ck],'art/m3/c'+ck+'.glb
 function m3Tpl(ck){if(M3.tpl[ck]||M3.pend[ck]||!M3.ids[ck])return M3.tpl[ck];M3.pend[ck]=1;m3Get(ck).then(ab=>{if(ab)try{M3.tpl[ck]=m3Parse(ab)}catch(e){console.warn('m3',ck,e)}});return null}
 const M3A={idle:'Combat_Stance',walk:'Walking',run:'Running',slash:'Right_Hand_Sword_Slash',cast:'mage_soell_cast',ult:'Charged_Spell_Cast',hit:'Hit_Reaction',dead:'Dead'};
 const M3ONE={slash:1,cast:1,ult:1,hit:1,dead:1};
+const M3SK={0:['wy_s0c','wy_s0a','wy_s0b','wy_s0a','wy_seal'],1:['wy_s1a','wy_s1c','wy_seal','wy_s1b','wy_push'],2:['wy_s2a','wy_push','wy_s2b','wy_s2c','wy_seal'],3:['wy_s3b','wy_s3a','wy_seal','wy_push','wy_s3c'],4:['wy_s4a','wy_s4b','wy_seal','wy_s4c','wy_push'],5:['wy_s5a','wy_s5b','wy_push','wy_seal','wy_s5c']};
 function m3U(u,dt,mv){if(!u.cv||!u.ck)return;
  if(!u.m3){const tp=m3Tpl(u.ck);if(!tp)return;const mk3=tp.make(),o=mk3.root;mk3.sm.material=tp.mat.clone();const mats=[mk3.sm.material];scene.add(o);
   u.m3={o,mats,mx:new THREE.AnimationMixer(o),cl:tp.cl,cur:null,st:''};u.mat.visible=false;if(u.ghp)for(const g of u.ghp)g.s.visible=false}
  const M=u.m3,show=(u.sp.visible&&!u.lod&&!u.dead)||(u.dead>0&&u.dead<1.8&&!u.lod);M.o.visible=show;u.mat.visible=false;if(u.fc)u.fc.visible=false;if(u.gh)u.gh.visible=false;if(!show)return;
- let st='idle';const A=u.act;
- if(u.dead)st='dead';else if(A&&T-A.t0<A.tot){const k=A.k;st=k===6?'ult':k===-1?((((u.cls|0)%6+6)%6)%3===0?'slash':'cast'):(k%2?'cast':'slash')}
- else if(u.hit>.05)st='hit';else if(mv)st=(u.fl||0)>.5?'fly':'run';
- const key=st==='fly'?'idle':st;const seq=A&&st!=='hit'&&st!=='dead'?A.t0:0;
- if(M.st!==st||M.seq!==seq){const c=M.cl[M3A[key]];if(c){const a=M.mx.clipAction(c);a.reset();a.setLoop(M3ONE[key]?THREE.LoopOnce:THREE.LoopRepeat,Infinity);a.clampWhenFinished=!!M3ONE[key];
-   a.timeScale=key==='dead'?1.2:(A&&M3ONE[key]&&key!=='hit')?cl(c.duration/Math.max(.35,A.tot),1,2.6):key==='hit'?1.6:1;
-   if(M.cur&&M.cur!==a)a.crossFadeFrom(M.cur,.12,false);a.play();M.cur=a}M.st=st;M.seq=seq}
+ const A=u.act,c0=+String(u.ck)[0]||0;let clip='Combat_Stance',once=false,ts=1,isSk=false,st='idle';
+ if(u.dead){st='dead';clip='Dead';once=true;ts=1.2}
+ else if(A&&T-A.t0<A.tot&&M.seq!==A.t0&&!(A.k===-1&&M.hold&&T<M.hold)){const k=A.k;clip=k===6?'wy_charge':k===-1?(c0===0||c0===3?'Right_Hand_Sword_Slash':'mage_soell_cast'):((M3SK[c0]||[])[k]||'mage_soell_cast');if(!M.cl[clip])clip=k===6?'Charged_Spell_Cast':'mage_soell_cast';
+  const cc=M.cl[clip];ts=cc?(A.k===-1?cl(cc.duration/Math.max(.35,A.tot),1,2.6):cl(cc.duration/1.25,1.1,2.8)):1;once=true;isSk=true;st='sk'+A.t0;M.seq=A.t0;M.hold=T+(cc?cc.duration/ts:0)-.15}
+ else if(M.hold&&T<M.hold&&!(u.hit>.05&&!A)){st=M.st}
+ else if(u.hit>.05){st='hit';clip='Hit_Reaction';once=true;ts=1.6}
+ else if(mv){if((u._al||0)<-.35&&(u.fl||0)>.2||((u._al||0)<-.35&&u.pos.y>12)){st='back';clip='wy_hover'}else if((u.fl||0)>.5){st='fly';clip='wy_fly'}else{st='run';clip='Running'}}
+ if(!isSk&&st!==M.st&&!(M.hold&&T<M.hold&&st===M.st)){if(!M.cl[clip])clip=st==='fly'||st==='back'?'Combat_Stance':clip;}
+ if(st!==M.st){const c=M.cl[clip];if(c){const a=M.mx.clipAction(c);a.reset();a.setLoop(once?THREE.LoopOnce:THREE.LoopRepeat,Infinity);a.clampWhenFinished=once;a.timeScale=ts;
+   if(M.cur&&M.cur!==a)a.crossFadeFrom(M.cur,isSk?.08:.15,false);a.play();M.cur=a}M.st=st;if(!isSk&&st!=='hit')M.hold=0}
  M.mx.update(dt);
  const s=u.size*1.05/1.9;M.o.scale.setScalar(s);M.o.position.copy(u.sp.position);
- M.o.rotation.set(st==='fly'?.35:0,u.yaw!=null?u.yaw:0,0,'YXZ');
+ M.bank=(M.bank||0)+((M.st==='fly'||M.st==='back'?-(u.lean||0)*.55:0)-(M.bank||0))*Math.min(1,dt*6);M.o.rotation.set(M.st==='back'?-.28:0,u.yaw!=null?u.yaw:0,M.bank,'YXZ');
  const hc=u.hit>0&&!u.dead?2:1,op=u.dead>1.2?Math.max(0,1-(u.dead-1.2)/.6):(u.mat.opacity!=null&&!u.dead?u.mat.opacity:1);for(const m of M.mats){m.color.setScalar(hc);if(u.mat.color&&hc===1&&!u.dead)m.color.copy(u.mat.color);m.opacity=op}}
 
 function cvU(u,dt,mv,mx,mz,t){const k=u.size/6;
@@ -807,7 +811,7 @@ function cvU(u,dt,mv,mx,mz,t){const k=u.size/6;
  if(want!=null){let d=want-u.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));u.yaw+=d*Math.min(1,dt*(u.act?14:8))}
  const fx=Math.sin(u.yaw),fz=Math.cos(u.yaw);let v=cvView(u);
  const vy=(u.pos.y-(u.py0==null?u.pos.y:u.py0))/Math.max(dt,1e-3);u.py0=u.pos.y;u.vys=(u.vys||0)+(cl(vy,-30,30)-(u.vys||0))*Math.min(1,dt*6);
- const l=Math.hypot(mx,mz)||1,al=mv?(mx*fx+mz*fz)/l:0,lat=mv?(mx*CR.x+mz*CR.z)/l:0;
+ const l=Math.hypot(mx,mz)||1,al=mv?(mx*fx+mz*fz)/l:0,lat=mv?(mx*CR.x+mz*CR.z)/l:0;u._al=al;
  let row=0,col=v,flip=false,rot=0,sx=1,sy=1,op=1,ox=0,oy=0,oz=0;u.mat.map=u.tex;cvGhostU(u,dt);
  const A=u.act;
  if(A&&T-A.t0<A.tot){const e=T-A.t0;let i=0,acc=0;while(i<A.sg.length-1&&e>=acc+A.sg[i].d){acc+=A.sg[i].d;i++}
