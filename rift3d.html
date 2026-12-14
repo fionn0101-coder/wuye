@@ -2020,6 +2020,11 @@ window.mzDbg=()=>JSON.stringify({art:Object.keys((CFG&&CFG.mz)||{}).length,used:
   if(u.sh){u.sh.scale.setScalar(h*.42);if(u.sh.material){u.sh.material.opacity=.55;u.sh.material.transparent=true}}
   if(!u._rim&&u.sp.parent&&u.sp.material){const m=u.sp.material.clone();m.color&&m.color.set(0xa8dcff);m.blending=THREE.AdditiveBlending;m.opacity=.32;m.depthWrite=false;m.fog=false;u._rim=new THREE.Sprite(m);u._rim.renderOrder=(u.sp.renderOrder||0)-1;u.sp.parent.add(u._rim)}
   if(u._rim){u._rim.visible=!u.dead&&u.sp.visible;u._rim.position.copy(u.sp.position);u._rim.scale.set(u.sp.scale.x*1.07,u.sp.scale.y*1.05,1);u._rim.material.map=u.sp.material.map;u._rim.material.rotation=u.sp.material.rotation;if(u.sp.center)u._rim.center.copy(u.sp.center)}}}catch(e){}}requestAnimationFrame(lp)})();
+/* V2.02 畫面固定：禁止雙指縮放、雙擊放大 */
+(function(){const st=document.createElement('style');st.textContent='html,body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%}';document.head.appendChild(st);
+ for(const ev of['gesturestart','gesturechange','gestureend'])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
+ document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+ document.addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false})})();
 
 /* ===== V1.91 場景新美術（11 種戰場：天空遠景、地面、場景物件）＋ 3D 大地圖 ===== */
 const SCNL=new THREE.TextureLoader();let SCNSKY=null,SCNK='';
