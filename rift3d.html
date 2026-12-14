@@ -676,7 +676,7 @@ function addm(c,op=1){return{color:c,transparent:true,opacity:op,blending:THREE.
 function flash(p,c,s,T=.35){if(VOFF.has(c))return;const o=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,...addm(c)}));o.position.copy(p);fx(o,T,k=>{o.scale.setScalar(s*(.35+k*.9));o.material.opacity=1-k})}
 function ringFx(p,c,r,T=.5){if(VOFF.has(c))return;const o=new THREE.Mesh(RG,new THREE.MeshBasicMaterial({...addm(c),side:THREE.DoubleSide}));o.position.copy(p);o.rotation.x=-PI/2;fx(o,T,k=>{const e=1-(1-k)*(1-k);o.scale.setScalar(r*(.15+e*.85));o.material.opacity=1-k})}
 function pillar(p,c,r,h,T=.6){if(VOFF.has(c))return;const o=new THREE.Mesh(PG,new THREE.MeshBasicMaterial({...addm(c,.45),side:THREE.DoubleSide}));o.position.set(p.x,h/2,p.z);fx(o,T,k=>{o.scale.set(r*(1-k*.6),h,r*(1-k*.6));o.material.opacity=.45*(1-k)})}
-function shot(a,b,c,s,cb){if(VOFF.has(c)){setTimeout(()=>{if(cb)cb()},240);return}const o=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,...addm(c)})),p0=a.pos.clone();p0.y+=a.size*.55;o.scale.setScalar(s);
+function shot(a,b,c,s,cb){if(VOFF.has(c)){setTimeout(()=>{if(cb)cb()},240);return}const o=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,...addm(c)})),h0=m3Hand(a),p0=h0||a.pos.clone();if(!h0)p0.y+=a.size*.55;o.scale.setScalar(s);
  fx(o,.24,k=>{const q=b.pos;o.position.set(lerp(p0.x,q.x,k),lerp(p0.y,q.y+b.size*.5,k)+Math.sin(k*PI)*2,lerp(p0.z,q.z,k));if(k>=1&&cb)cb()})}
 /* ---------- 畫面文字 ---------- */
 const NUM=[],TXT=[],ZHAN=[];
@@ -730,7 +730,7 @@ function hurt(a,b,mul,dotV){if(b.dead||b.inv>0)return;const my=a===ME&&CFG&&dotV
   if(b===SEL)SEL=null;if(b===FOCUS){FOCUS=null;toast('集火目標已斬')}}}
 const KR={1:[4],4:[2],2:[3],3:[0],0:[5],5:[1]},elOf=u=>u.cls>=0?u.cls%6:(u.band!=null?u.band%6:-1);function kz(a,b){const x=elOf(a),y=elOf(b);return x>=0&&y>=0&&KR[x].includes(y)?1.15:1}
 function emb(a,b){if(!EMB||!CFG)return;if(a===ME)post({t:'kill',k:b.kind==='m'?'m':'b',el:!!b.elite,bo:/^妖[王皇]$/.test(b.lv)||b===HM.boss?1:0,b:b.band|0,n:b.n,low:b.kind==='b'&&b.rl<me.r-1?1:0});else if(a.side===0&&b.side===1)SA++;if(b.side===0&&b!==ME&&a.side===1)SB++;if(b===ME&&a.side===1)SB++;if(CFG.war)post({t:'score',a:SA,b:SB});if(b===ME&&!CFG.war&&!(CFG.hunt&&CFG.hunt.fw)&&!OVER){OVER=true;setTimeout(()=>post({t:'dead',by:a.kind==='b'?a.n:null,hi:a.rl>me.r?1:0}),1500)}}
-function pose(u,p,t){u.pose=p;u.pt=t;if(u.cv)cvAct(u,u._sk==null?-1:u._sk);u._sk=null}
+function pose(u,p,t){u.pose=p;u.pt=t;if(u.cv&&!u._noAct)cvAct(u,u._sk==null?-1:u._sk);u._sk=null}
 
 /* ===== 8 方向 3D 角色（cv 圖集：列0 飛行、列1 攻擊、列2 施法、列3 招式動作；每列 8 格）=====
    角色依「面向」與「鏡頭」換算出 8 個視角，360 度轉身；五神通＋大招各有一段動作時間軸 */
@@ -775,25 +775,34 @@ function m3Parse(ab){const dv=new DataView(ab);let o=12,J=null,B=0;while(o<ab.by
   const ti=acc(sp.input).arr,vo=acc(sp.output).arr,nm='n'+ch.target.node+'.'+p,C=p==='quaternion'?THREE.QuaternionKeyframeTrack:THREE.VectorKeyframeTrack,t=new C(nm,ti,vo);if(sp.interpolation==='STEP')t.setInterpolation(THREE.InterpolateDiscrete);tr.push(t)}
   return new THREE.AnimationClip(an.name,-1,tr)});
  const mat=new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide,fog:true,transparent:true,alphaTest:.3});
- const make=()=>{const js=new Set(sk.joints),obj=J.nodes.map((nd,i)=>{let o;if(nd.mesh!=null){o=new THREE.SkinnedMesh(g,mat);o.frustumCulled=false}else o=js.has(i)?new THREE.Bone():new THREE.Object3D();o.name='n'+i;
+ const make=()=>{const js=new Set(sk.joints),obj=J.nodes.map((nd,i)=>{let o;if(nd.mesh!=null){o=new THREE.SkinnedMesh(g,mat);o.frustumCulled=false}else o=js.has(i)?new THREE.Bone():new THREE.Object3D();o.name='n'+i;o.userData.nm=nd.name||'';
    if(nd.matrix)new THREE.Matrix4().fromArray(nd.matrix).decompose(o.position,o.quaternion,o.scale);else{if(nd.translation)o.position.fromArray(nd.translation);if(nd.rotation)o.quaternion.fromArray(nd.rotation);if(nd.scale)o.scale.fromArray(nd.scale)}return o});
   J.nodes.forEach((nd,i)=>{if(nd.children)for(const c of nd.children)obj[i].add(obj[c])});
   const root=new THREE.Group();for(const i of J.scenes[J.scene||0].nodes)root.add(obj[i]);root.updateMatrixWorld(true);
-  const sm=obj.find(o=>o.isSkinnedMesh);sm.bind(new THREE.Skeleton(sk.joints.map(j=>obj[j]),inv),sm.matrixWorld);return {root,sm}};
+  const sm=obj.find(o=>o.isSkinnedMesh);sm.bind(new THREE.Skeleton(sk.joints.map(j=>obj[j]),inv),sm.matrixWorld);return {root,sm,hand:obj.find(o=>/RightHand$/.test(o.userData.nm||''))}};
  return {make,cl:Object.fromEntries(clips.map(c=>[c.name,c])),mat}}
 async function m3Get(ck){for(const u of['/_blob/'+M3.ids[ck],'art/m3/c'+ck+'.glb']){try{const r=await fetch(u);if(r.ok){const b=await r.arrayBuffer();if(b.byteLength>12&&new Uint32Array(b,0,1)[0]===0x46546C67)return b}}catch(e){}}return null}
 function m3Tpl(ck){if(M3.tpl[ck]||M3.pend[ck]||!M3.ids[ck])return M3.tpl[ck];M3.pend[ck]=1;m3Get(ck).then(ab=>{if(ab)try{M3.tpl[ck]=m3Parse(ab)}catch(e){console.warn('m3',ck,e)}});return null}
 const M3A={idle:'Combat_Stance',walk:'Walking',run:'Running',slash:'Right_Hand_Sword_Slash',cast:'mage_soell_cast',ult:'Charged_Spell_Cast',hit:'Hit_Reaction',dead:'Dead'};
 const M3ONE={slash:1,cast:1,ult:1,hit:1,dead:1};
 const M3SK={0:['wy_s0c','wy_s0a','wy_s0b','wy_s0a','wy_seal'],1:['wy_s1a','wy_s1c','wy_seal','wy_s1b','wy_push'],2:['wy_s2a','wy_push','wy_s2b','wy_s2c','wy_seal'],3:['wy_s3b','wy_s3a','wy_seal','wy_push','wy_s3c'],4:['wy_s4a','wy_s4b','wy_seal','wy_s4c','wy_push'],5:['wy_s5a','wy_s5b','wy_push','wy_seal','wy_s5c']};
+/* V2.13 招式特效對準手與出招時間 */
+const M3HIT={Right_Hand_Sword_Slash:.35,mage_soell_cast:.3,Charged_Spell_Cast:.6,wy_charge:.85,wy_seal:.5,wy_push:.78,wy_s0a:.25,wy_s0b:.22,wy_s0c:.6,wy_s1a:.18,wy_s1b:.45,wy_s1c:.6,wy_s2a:.33,wy_s2b:.25,wy_s2c:.75,wy_s3a:.25,wy_s3b:.22,wy_s3c:.38,wy_s4a:.45,wy_s4b:.85,wy_s4c:.4,wy_s5a:.27,wy_s5b:.6,wy_s5c:.18};
+function m3Clip(u,k){const c0=+String(u.ck)[0]||0,M=u.m3;let n=k===6?'wy_charge':k===-1?(c0===0||c0===3?'Right_Hand_Sword_Slash':'mage_soell_cast'):((M3SK[c0]||[])[k]||'mage_soell_cast');if(M&&!M.cl[n])n=k===6?'Charged_Spell_Cast':'mage_soell_cast';return n}
+function m3TS(c,k,tot){return k===-1?cl(c.duration/Math.max(.35,tot||.4),1,2.6):cl(c.duration/1.25,1.1,2.8)}
+function m3On(u){return !!(u&&u.m3&&u.m3.o.visible&&!u.lod)}
+function m3Hand(u){if(!m3On(u)||!u.m3.hand)return null;u.m3.o.updateMatrixWorld(true);return u.m3.hand.getWorldPosition(new THREE.Vector3())}
+function m3Delay(u,k){if(!m3On(u))return 0;const n=m3Clip(u,k),c=u.m3.cl[n];if(!c)return 0;const L=c.duration/m3TS(c,k,u.act&&u.act.tot);return Math.min(1.15,(M3HIT[n]??.3)*L)}
+function m3Release(u){const h=m3Hand(u);if(!h)return;try{const c=(ELC[u.cls]||['#ffffff'])[0];flash(h,c,u.size*.9,.22);ringFx(h,c,u.size*.6,.25)}catch(e){}}
+
 function m3U(u,dt,mv){if(!u.cv||!u.ck)return;
  if(!u.m3){const tp=m3Tpl(u.ck);if(!tp)return;const mk3=tp.make(),o=mk3.root;mk3.sm.material=tp.mat.clone();const mats=[mk3.sm.material];scene.add(o);
-  u.m3={o,mats,mx:new THREE.AnimationMixer(o),cl:tp.cl,cur:null,st:''};u.mat.visible=false;if(u.ghp)for(const g of u.ghp)g.s.visible=false}
+  u.m3={o,mats,mx:new THREE.AnimationMixer(o),cl:tp.cl,cur:null,st:'',hand:mk3.hand};u.mat.visible=false;if(u.ghp)for(const g of u.ghp)g.s.visible=false}
  const M=u.m3,show=(u.sp.visible&&!u.lod&&!u.dead)||(u.dead>0&&u.dead<1.8&&!u.lod);M.o.visible=show;u.mat.visible=false;if(u.fc)u.fc.visible=false;if(u.gh)u.gh.visible=false;if(!show)return;
- const A=u.act,c0=+String(u.ck)[0]||0;let clip='Combat_Stance',once=false,ts=1,isSk=false,st='idle';
+ const A=u.act;let clip='Combat_Stance',once=false,ts=1,isSk=false,st='idle';
  if(u.dead){st='dead';clip='Dead';once=true;ts=1.2}
- else if(A&&T-A.t0<A.tot&&M.seq!==A.t0&&!(A.k===-1&&M.hold&&T<M.hold)){const k=A.k;clip=k===6?'wy_charge':k===-1?(c0===0||c0===3?'Right_Hand_Sword_Slash':'mage_soell_cast'):((M3SK[c0]||[])[k]||'mage_soell_cast');if(!M.cl[clip])clip=k===6?'Charged_Spell_Cast':'mage_soell_cast';
-  const cc=M.cl[clip];ts=cc?(A.k===-1?cl(cc.duration/Math.max(.35,A.tot),1,2.6):cl(cc.duration/1.25,1.1,2.8)):1;once=true;isSk=true;st='sk'+A.t0;M.seq=A.t0;M.hold=T+(cc?cc.duration/ts:0)-.15}
+ else if(A&&T-A.t0<A.tot&&M.seq!==A.t0&&!(A.k===-1&&M.hold&&T<M.hold)){const k=A.k;clip=m3Clip(u,k);
+  const cc=M.cl[clip];ts=cc?m3TS(cc,A.k,A.tot):1;once=true;isSk=true;st='sk'+A.t0;M.seq=A.t0;M.hold=T+(cc?cc.duration/ts:0)-.15}
  else if(M.hold&&T<M.hold&&!(u.hit>.05&&!A)){st=M.st}
  else if(u.hit>.05){st='hit';clip='Hit_Reaction';once=true;ts=1.6}
  else if(mv){if((u._al||0)<-.35&&(u.fl||0)>.2||((u._al||0)<-.35&&u.pos.y>12)){st='back';clip='wy_hover'}else if((u.fl||0)>.5){st='fly';clip='wy_fly'}else{st='run';clip='Running'}}
@@ -1559,7 +1568,7 @@ function beam(a,b,c,r,T=.35){if(VOFF.has(c))return;const d=b.clone().sub(a),l=d.
 /* 神通：八種形態（擊、貫、爆、雨、散、環、鏈、域），依職業與境界排出不同的六招組合，顏色、範圍、層數隨境界變化 */
 const STEP=[1,3,5,7],kindOf=(c,r,i)=>((c*3+r*5)+i*STEP[(c+r)%4])%8;
 function skill(u,i){if(u.st&&T<u.st.stun)return false;u._sk=i;if(i>=5)u.fxb=T+1.8;if(u===ME){LSK=i;LSKT=T}const r=u.rl,nm=MV[u.cls][r][i],t=u.tgt&&!u.tgt.dead?u.tgt:null,E=ELC[u.cls],c1=E[(i+r)%3],c2=r>=4&&i%2?'#ffe9a8':E[(i+r+1)%3],s=1+r*.1,pw=1+r*.06;
- const ya=u===ME?yaw:u.ph,fw=new THREE.Vector3(Math.sin(ya),0,Math.cos(ya)),p=t?mid(t):mid(u).addScaledVector(fw,18),m0=mid(u),ok=()=>!u.dead;
+ const ya=u===ME?yaw:u.ph,fw=new THREE.Vector3(Math.sin(ya),0,Math.cos(ya)),p=t?mid(t):mid(u).addScaledVector(fw,18),m0=m3Hand(u)||mid(u),ok=()=>!u.dead;
  if(i===6){if(u===ME&&CFG&&CFG.ul)CURF={f:CFG.ul,u:T+2.5};fxArt(u,i,p,r,1);return ult(u,nm,p,r,c1,c2,s)}
  if(u===ME&&CFG&&CFG.sk&&i<5&&CFG.sk[i].t){const f=CFG.sk[i].f||{};say(u,nm);pose(u,3,.6);fxArt(u,i,mid(u),r,1);ringFx(mid(u),c1,12*s);ringFx(mid(u),c2,8*s,.3);if(f.heal){ME.hp=Math.min(ME.mhp,ME.hp+ME.mhp*f.heal);num(ME,Math.round(ME.mhp*f.heal),0,3)}if(f.shield)ME.shd=(ME.shd>0?ME.shd:0)+ME.mhp*f.shield;if(f.bf){const[q,v,d]=f.bf;BF.t=T+d;if(q==='crit')BF.crit=v;else if(q==='atk')BF.atk=1+v/100;else if(q==='skd')BF.atk=1+v/200;else if(q==='dodge')BF.atk=Math.max(BF.atk,1.1)}toast(nm);return true}
  if(u===ME&&CFG&&CFG.sk&&i<5)CURF={f:CFG.sk[i].f,u:T+1.3};
@@ -1583,6 +1592,14 @@ function ult(u,nm,p,r,c1,c2,s){const g=p.clone().setY(.4),near=()=>u===ME||d2(u,
  else for(let j=0;j<3;j++)setTimeout(()=>{if(u.dead)return;const c=mid(u);ringFx(c,j%2?c2:c1,(20+j*8)*s,.7);ringFx(c.clone().setY(.4),c1,(18+j*8)*s,.7);flash(c,c1,24*s,.5);aoe(u,c,(20+j*8)*s,1.7*pw);if(near())shake=.4},450+j*330);
  return true}
 const CDS=[3,4.5,6,8,10,12,24],cdL=[0,0,0,0,0,0,0];let BF={crit:0,atk:1,t:0},CURF=null;let autoT=0;
+
+const skill0=skill;skill=function(u,i){if(u._dfr||!m3On(u)||(u.st&&T<u.st.stun))return skill0(u,i);
+ const r=u.rl,t=u.tgt&&!u.tgt.dead?u.tgt:null,txt=u===ME&&CFG&&CFG.sk&&i<5&&CFG.sk[i]&&CFG.sk[i].t;
+ if(i<5&&!txt){const k=kindOf(u.cls,r,i);if(!t&&(k===0||k===1||k===4||k===6))return false}
+ const kk=i===6?6:i;cvAct(u,kk);const D=m3Delay(u,kk);if(u===ME){LSK=i;LSKT=T}
+ setTimeout(()=>{if(u.dead)return;m3Release(u);u._dfr=1;u._noAct=1;try{skill0(u,i)}catch(e){console.warn(e)}u._dfr=0;u._noAct=0},D*1000);return true};
+const basic0=basic;basic=function(u){if(u._dfr||!m3On(u))return basic0(u);const t=u.tgt;u.cd=u.kind==='m'?1.5:1.05;cvAct(u,-1);const D=m3Delay(u,-1);
+ setTimeout(()=>{if(u.dead||!t||t.dead)return;u._dfr=1;u._noAct=1;try{basic0(u)}catch(e){console.warn(e)}u._dfr=0;u._noAct=0},D*1000)};
 function useSkill(i){if(i===5||!ME||ME.dead||OVER||cdL[i]>0)return false;if(!ME.tgt||ME.tgt.dead)pickAuto(true);if(skill(ME,i)){cdL[i]=CDS[i];return true}toast('沒有目標');return false}
 for(let i=0;i<7;i++)$('#k'+i).addEventListener('pointerdown',e=>{e.preventDefault();useSkill(i)});
 function pickAuto(force){let b=null,bd=force?90:(BIG&&AUTO?150:HM.on&&!CFG.hunt.duel?240:62);for(const o of U)if(hostile(ME,o)){let d=d2(ME,o)-(o.rx||0);if(o.kind==='m')d+=14;if(d<bd){bd=d;b=o}}ME.tgt=b;return b}
