@@ -2079,5 +2079,43 @@ huntCap=function(){return capOf(CFG.hunt)[0]};
 window.mapDbg=()=>JSON.stringify({n:MAPI.length,near:MAPN&&MAPN.n,me:ME?[Math.round(ME.pos.x),Math.round(ME.pos.z)]:0,bld:BLD.length,k:SCNK,sky:!!SCNSKY});
 window.mapTp=(n)=>{const o=MAPI.find(q=>q.n.startsWith(n))||MAPI[0];if(o&&ME){ME.pos.set(o.x,ME.pos.y,o.z+o.r*.7);if(ME.wp)ME.wp.copy(ME.pos)}return o?o.n:'none'};
 window.scnDbg=()=>JSON.stringify({k:SCNK,sky:!!SCNSKY,bld:BLD.length,fog:scene.fog&&scene.fog.color.getHexString()});
+
+/* ---------- V2.03 近處 2D 建築換成真 3D 小物件、遠處保留；大地圖專屬玩法 ---------- */
+let S3L=0;const S3M={};
+function s3Light(){if(S3L)return;S3L=1;scene.add(new THREE.HemisphereLight(0xe6efff,0x4a3a2a,1));const d=new THREE.DirectionalLight(0xfff1d6,.85);d.position.set(220,420,140);scene.add(d)}
+function s3Mat(c,e){const k=c+'|'+(e||0);return S3M[k]||(S3M[k]=new THREE.MeshLambertMaterial({color:c,emissive:e||0,flatShading:true,fog:true}))}
+function s3Sh(g,r){const m=new THREE.Mesh(new THREE.CircleGeometry(r,20),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.32,depthWrite:false,fog:true}));m.rotation.x=-Math.PI/2;m.position.y=.4;g.add(m)}
+function s3Prop(k,x,z,w,rot){s3Light();const g=new THREE.Group(),M=(geo,c,e,px,py,pz)=>{const m=new THREE.Mesh(geo,s3Mat(c,e));m.position.set(px||0,py||0,pz||0);g.add(m);return m};
+ if(k==='rock'){const m=M(new THREE.DodecahedronGeometry(w*.32,0),0x8a8f9e,0,0,w*.18);m.scale.set(1,.7,1.1);M(new THREE.DodecahedronGeometry(w*.16,0),0x767b8a,0,w*.3,w*.08,w*.12)}
+ else if(k==='pillar'){M(new THREE.CylinderGeometry(w*.09,w*.11,w*.95,7),0xb9b2a0,0,0,w*.47);M(new THREE.BoxGeometry(w*.3,w*.07,w*.3),0x9c9480,0,0,w*.97);M(new THREE.BoxGeometry(w*.32,w*.06,w*.32),0x8d8572,0,0,w*.03)}
+ else if(k==='lantern'){M(new THREE.CylinderGeometry(w*.03,w*.04,w*.7,6),0x5a3a20,0,0,w*.35);M(new THREE.BoxGeometry(w*.16,w*.2,w*.16),0xffb347,0xaa5a10,0,w*.78);M(new THREE.ConeGeometry(w*.14,w*.1,4),0x7a2a1a,0,0,w*.93).rotation.y=Math.PI/4}
+ else if(k==='tree'){M(new THREE.CylinderGeometry(w*.05,w*.07,w*.45,6),0x6b4a2a,0,0,w*.22);M(new THREE.ConeGeometry(w*.3,w*.5,7),0x3f8a55,0,0,w*.6);M(new THREE.ConeGeometry(w*.22,w*.4,7),0x4fa565,0,0,w*.88)}
+ else if(k==='pav'){M(new THREE.BoxGeometry(w*.8,w*.08,w*.8),0xcab88f,0,0,w*.04);for(const[a,b]of[[1,1],[1,-1],[-1,1],[-1,-1]])M(new THREE.CylinderGeometry(w*.04,w*.04,w*.5,6),0xa8322a,0,a*w*.3,w*.33,b*w*.3);const r=M(new THREE.ConeGeometry(w*.66,w*.32,4),0xd9a73a,0,0,w*.74);r.rotation.y=Math.PI/4;M(new THREE.SphereGeometry(w*.05,6,4),0xffe28a,0x664400,0,w*.94)}
+ else if(k==='portal'){const t=M(new THREE.TorusGeometry(w*.32,w*.05,8,24),0x7fd8ff,0x2a6aaa,0,w*.4);M(new THREE.CylinderGeometry(w*.4,w*.45,w*.06,16),0x8a8fa8,0,0,w*.03);g.userData.spin=t}
+ s3Sh(g,w*.4);g.position.set(x,0,z);g.rotation.y=rot||0;scene.add(g);return g}
+function s3Swap(){let sd=23;const sr=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296},K=['rock','pillar','lantern','tree','rock','tree'];
+ for(const b of BLD){if(!b.s||!b.s.isSprite||b.s3||!b.s.visible)continue;b.s3=1;const w=Math.min(90,b.s.scale.x*.55);
+  if(b.town){const mi=MAPI.find(m=>Math.abs(m.x-b.x)<1&&Math.abs(m.z-b.z)<1);b.s.visible=false;b.g=s3Prop(mi&&(mi.a==='reg'||mi.a==='wild')?'portal':'pav',b.x,b.z,Math.max(70,b.s.scale.x*.7),sr()*6)}
+  else{b.s.visible=false;b.g=s3Prop(K[Math.floor(sr()*K.length)],b.x,b.z,w,sr()*6)}}}
+{const a=scnApply;scnApply=function(){a.apply(this,arguments);try{s3Swap()}catch(e){console.warn(e)}}}
+{const a=mapInit;mapInit=function(){a.apply(this,arguments);try{s3Swap();s3Map()}catch(e){console.warn(e)}}}
+/* 大地圖：採集點、隱藏寶箱、奇遇、世界王、秘境入口、其他修士 */
+const S3X=[];
+function s3Mark(k,x,z,n,a,i){let g;const G=new THREE.Group();const M=(geo,c,e,y)=>{const m=new THREE.Mesh(geo,s3Mat(c,e));m.position.y=y;G.add(m);return m};
+ if(k==='cj')g=M(new THREE.OctahedronGeometry(9,0),0x7ff6ff,0x2299aa,14);else if(k==='bx'){M(new THREE.BoxGeometry(18,11,12),0x8a5a2a,0,6);g=M(new THREE.BoxGeometry(19,5,13),0xe8c060,0x553300,14)}
+ else if(k==='qy')g=M(new THREE.TorusGeometry(12,2.5,8,20),0xc07bff,0x6020a0,16);else if(k==='wb'){g=M(new THREE.CylinderGeometry(6,10,160,10,1,true),0xff5a4a,0xaa2010,80);g.material=g.material.clone();g.material.transparent=true;g.material.opacity=.55}
+ else if(k==='mj'){g=M(new THREE.TorusGeometry(22,5,8,24,Math.PI),0x3a2a5a,0x401a80,0);g.rotation.z=0}
+ s3Sh(G,14);G.position.set(x,0,z);scene.add(G);if(n){const l=mapLabel(n,k==='wb'?'#ff9a8a':'#ffe9b0');l.scale.set(80,20,1);l.position.set(x,k==='wb'?150:42,z);scene.add(l);G.userData.l=l}
+ const it={x,z,r:34,n,a,i,g:G,spin:g,k};MAPI.push(it);S3X.push(it);return it}
+function s3Map(){let sd=Date.now()%9973;const sr=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296},pos=(r0,r1)=>{const a=sr()*Math.PI*2,r=r0+sr()*(r1-r0);return[Math.cos(a)*r,Math.sin(a)*r]};
+ for(let j=0;j<6;j++){const[x,z]=pos(260,640);s3Mark('cj',x,z,'靈草礦脈','cj',j)}
+ for(let j=0;j<3;j++){const[x,z]=pos(420,700);s3Mark('bx',x,z,'','bx',j)}
+ for(let j=0;j<2;j++){const[x,z]=pos(300,620);s3Mark('qy',x,z,'奇遇','qy',j)}
+ s3Mark('wb',0,-820,'世界王','wb',0);{const[x,z]=pos(680,760);s3Mark('mj',x,z,'秘境入口','mj',0)}
+ const NM=['軒轅燃魂','墨離恨','雲中鶴','葉孤寒','蘇青璃','白無塵'];for(let j=0;j<6;j++){let[x,z]=pos(220,560);if(Math.hypot(x,z-140)<180){x*=1.6;z*=1.6}const G=new THREE.Group();const c=[0x5a8bd8,0xd85a5a,0x5ad88b,0xd8b45a,0xa85ad8,0x5ad8d0][j];
+  const b=new THREE.Mesh(new THREE.CylinderGeometry(4,6,18,8),s3Mat(c));b.position.y=9;const h=new THREE.Mesh(new THREE.SphereGeometry(4.5,8,6),s3Mat(0xf0d0b0));h.position.y=22;G.add(b,h);s3Sh(G,7);const l=mapLabel(NM[j],'#bfe6ff');l.scale.set(30,7.5,1);l.position.y=32;G.add(l);G.position.set(x,0,z);scene.add(G);S3X.push({k:'npc',g:G,tx:x,tz:z})}
+ MAPB&&MAPB.addEventListener('click',()=>{const it=MAPN;if(!it||!it.g||!['cj','bx','qy'].includes(it.a))return;scene.remove(it.g);if(it.g.userData.l)scene.remove(it.g.userData.l);const k=MAPI.indexOf(it);if(k>=0)MAPI.splice(k,1);MAPN=null;MAPB.style.display='none'})}
+(function s3Tick(){requestAnimationFrame(s3Tick);const t=performance.now()/1000;for(const it of S3X){if(it.k==='npc'){const g=it.g;const dx=it.tx-g.position.x,dz=it.tz-g.position.z;if(Math.hypot(dx,dz)<4){it.tx=g.position.x+(Math.random()-.5)*160;it.tz=g.position.z+(Math.random()-.5)*160;const r=Math.hypot(it.tx,it.tz);if(r>600){it.tx*=600/r;it.tz*=600/r}if(Math.hypot(it.tx-ME.pos.x,it.tz-ME.pos.z)<60){it.tx+=120;it.tz+=120}}else{g.position.x+=dx*.006;g.position.z+=dz*.006}}else if(it.spin){it.spin.rotation.y=t*1.5;if(it.k==='qy')it.spin.rotation.x=t}}
+ scene&&scene.traverse&&0})();
 </script>
 </body></html>
