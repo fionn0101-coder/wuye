@@ -212,7 +212,6 @@ body.mx .kb::after{filter:none!important}
   <button id="go" disabled>載入中</button>
   <div id="how">左下搖桿移動　拖曳畫面轉視角<br>右側升降鈕點一下飛一段　雙指開合或滾輪縮放<br>點敵人鎖定　自動開著會自己放神通</div>
 </div>
-<script src="art/scn.js?v=191"></script>
 <script type="module">
 import * as THREE from './three.module.min.js';
 /* V1.63 切磋特效 */
@@ -2005,11 +2004,12 @@ window.shipDbg2=()=>{if(!SHIP)return'none';const v=new THREE.Vector3();cam.getWo
 
 /* V1.85 妖獸新美術：同名妖獸換成八格動作圖（待機、走動×2、兩招起手／出手、受擊） */
 const MZB={},MZW=[];
-function mzBase(n){if(MZB[n])return MZB[n];const im=new Image(),t=new THREE.Texture(im);t.colorSpace=THREE.SRGBColorSpace||t.colorSpace;MZB[n]={t,im,ok:0,cl:[]};im.onload=()=>{MZB[n].ok=1;t.needsUpdate=true;for(const c of MZB[n].cl)c.needsUpdate=true};im.src=((CFG&&CFG.mz)||window.MONART)[n];return MZB[n]}
-function mzApply(u){const A=(CFG&&CFG.mz)||window.MONART;if(!A||u.kind!=='m'||!u.n)return;const n=String(u.n).replace(/・.*$/,'');if(!A[n])return;const B=mzBase(n),t=B.t.clone();t.repeat.set(1/8,1);if(B.ok)t.needsUpdate=true;else B.cl.push(t);
- u.tex=t;u.mat.map=t;u.mat.needsUpdate=true;u.mz=1;u.sp.onBeforeRender=()=>{if(u.mat.map!==u.tex)return;let fr=0;
+function mzBase(n){if(MZB[n])return MZB[n];const im=new Image(),t=new THREE.Texture(im);t.colorSpace=THREE.SRGBColorSpace||t.colorSpace;MZB[n]={t,im,ok:0,cl:[],all:[]};im.onload=()=>{MZB[n].ok=1;t.needsUpdate=true;for(const c of MZB[n].cl)c.needsUpdate=true;for(const c of MZB[n].all)c.needsUpdate=true};im.src=((CFG&&CFG.mz)||window.MONART)[n];return MZB[n]}
+function mzApply(u){const A=(CFG&&CFG.mz)||window.MONART;if(!A||u.kind!=='m'||!u.n)return;const n=String(u.n).replace(/・.*$/,'');if(!A[n])return;const B=mzBase(n),t=B.t.clone();t.repeat.set(1/8,1);if(B.ok)t.needsUpdate=true;else B.cl.push(t);B.all.push(t);
+ u.tex=t;u.mat.map=t;u.mat.needsUpdate=true;u.mz=1;u.sp.onBeforeRender=()=>{if(u.mat.map!==u.tex)return;if(!u._nf&&(u.tier==='wang'||u.tier==='huang')){u._nf=1;u.mat.fog=false;u.mat.needsUpdate=true;mzHQ(n)}let fr=0;
   if(u.hit>.05)fr=7;else if(u.pt>0){const e=T-(u.akT||T),w=u.ak===2?5:3;fr=w+(e>.32?1:0)}else{const mv=Math.abs(u.pos.x-(u._px??u.pos.x))+Math.abs(u.pos.z-(u._pz??u.pos.z))>.02;fr=mv?(Math.floor(T*6+u.ph)%2?2:1):0}
   u._px=u.pos.x;u._pz=u.pos.z;const f=u.face||1;u.tex.repeat.x=f/8;u.tex.offset.x=(f>0?fr:fr+1)/8}}
+const MZHD={};function mzHQ(n){try{if(MZHD[n])return;MZHD[n]=1;const H=CFG&&CFG.mz&&CFG.mz.__h;const src=H&&H[n];if(!src)return;const B=MZB[n];if(!B)return;const im=new Image();im.onload=()=>{B.im.src=src};im.src=src}catch(e){}}
 {const _mk2=mk;mk=function(k,s,o){const u=_mk2(k,s,o);try{mzApply(u)}catch(e){console.warn('mz',e)}return u}}
 window.mzDbg=()=>JSON.stringify({art:Object.keys((CFG&&CFG.mz)||{}).length,used:U.filter(u=>u.mz).map(u=>u.n).slice(0,12)});
 
@@ -2021,7 +2021,7 @@ function scnTop(img){try{const c=document.createElement('canvas');c.width=16;c.h
 function scnSky(src){const R=1500,Hc=Math.PI*R/3,ta=scnTex(src.a,t=>{const c=scnTop(t.image);if(c){scene.background=c}});ta.wrapS=THREE.RepeatWrapping;ta.repeat.set(2,1);
  const m=new THREE.Mesh(new THREE.CylinderGeometry(R,R,Hc,64,1,true),new THREE.MeshBasicMaterial({map:ta,side:THREE.BackSide,fog:false,depthWrite:false}));m.renderOrder=-10;m.position.y=-560+Hc/2;m.frustumCulled=false;scene.add(m);SCNSKY=m;
  if(SKYM)SKYM.visible=false;for(const b of BANDS)b.visible=false;try{cam.far=Math.max(cam.far,3400);cam.updateProjectionMatrix()}catch(e){}}
-function scnApply(){const S=window.SCN;if(!S||!CFG)return;const H=CFG.hunt;if(H&&(H.duel||H.fw))return;const k=H&&H.map?'cloud':styKey(),A=S[k];if(!A||SCNK)return;SCNK=k;
+function scnApply(){const S=(CFG&&CFG.mz&&CFG.mz.__scn)||window.SCN;if(!S||!CFG)return;const H=CFG.hunt;if(H&&(H.duel||H.fw))return;const k=H&&H.map?'cloud':styKey(),A=S[k];if(!A||SCNK)return;SCNK=k;
  try{scnSky(H&&H.map?S.map:A)}catch(e){console.warn(e)}
  const fc=new THREE.Color(H&&H.map?S.map.fc:A.fc);try{scene.fog.color.copy(fc)}catch(e){}
  if(!(H&&H.tw)){let gr=null;scene.traverse(o=>{if(!gr&&o.isMesh&&GB&&o.material===GB)gr=o;if(!gr&&o.isMesh&&GB2&&o.material===GB2)gr=o});
@@ -2042,7 +2042,7 @@ const MAPI=[];let MAPB=null,MAPN=null;
 function mapLabel(txt,col){const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d');g.font='700 60px "Noto Serif TC",serif';g.textAlign='center';g.textBaseline='middle';
  const w=Math.min(500,g.measureText(txt).width+60);g.fillStyle='rgba(10,14,34,.78)';g.strokeStyle='#e8c375';g.lineWidth=4;g.beginPath();g.roundRect?g.roundRect(256-w/2,24,w,80,40):g.rect(256-w/2,24,w,80);g.fill();g.stroke();g.fillStyle=col||'#ffe9b0';g.fillText(txt,256,66);
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,fog:false}));s.renderOrder=5;return s}
-function mapInit(){const S=window.SCN&&window.SCN.map,H=CFG.hunt;if(!S)return;
+function mapInit(){const S0=(CFG&&CFG.mz&&CFG.mz.__scn)||window.SCN,S=S0&&S0.map,H=CFG.hunt;if(!S)return;
  for(let j=BLD.length-1;j>=0;j--){const b=BLD[j];if(Math.hypot(b.x,b.z)<1050){b.s.visible=false;if(b.s.parent)b.s.parent.remove(b.s);BLD.splice(j,1)}}
  const T1=scnTex(S.t1),T2=scnTex(S.t2);
  const put=(sh,i,name,act,x,z,w,ai,col)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:scnCell(sh===1?T1:T2,i,4,2),alphaTest:.3,fog:true}));const m=(sh===1?S.t1m:S.t2m)[i]||[1,1];s.center.set(.5,.02);s.scale.set(w,w,1);s.position.set(x,0,z);scene.add(s);
