@@ -2025,6 +2025,13 @@ window.mzDbg=()=>JSON.stringify({art:Object.keys((CFG&&CFG.mz)||{}).length,used:
  for(const ev of['gesturestart','gesturechange','gestureend'])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
  document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
  document.addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false})})();
+/* V2.07 天材地寶：數量 1/20、縮小到玩家高度、漂浮半空有光束、自動戰鬥不能吸收 */
+setInterval(()=>{try{parent.__rfAuto=(typeof AUTO!=='undefined'&&AUTO)?1:0}catch(e){}},500);
+(function(){if(typeof treasure!=='function')return;const T0=treasure;treasure=function(i){const lim=(typeof BIG!=='undefined'&&BIG)?3:(typeof VB!=='undefined'&&VB)?2:1;if(i>=lim)return;T0(i);const o=TRS[TRS.length-1];if(!o||o.fy)return;o.fy=1;const h=((typeof ME!=='undefined'&&ME&&ME.size)||7)*1.05;o.s.scale.set(h*.8,h,1);if(o.b){o.b.scale.set(h*.7,h*7,1);o.b.material.opacity=.55}};
+ ground3=function(dt){if(!GDN)groundInit();towerTick();if(!ME||ME.dead)return;for(const o of TRS){if(o.cd>0){o.cd-=dt;if(o.cd<=0){o.s.visible=true;if(o.b)o.b.visible=true}continue}
+  const fh=o.fy?(ME.size||7)*1.3:0;o.s.position.y=Math.sin(T*2+o.ph)*.8+.6+fh;const dx=ME.pos.x-o.x,dz=ME.pos.z-o.z,d2=dx*dx+dz*dz;
+  if(d2<70*70&&ME.by>6&&!(ME.tgt&&!ME.tgt.dead)){byTo=4;flyHold=T+3}
+  if(d2<240&&ME.pos.y<30){if(AUTO){if(!o.tw){o.tw=1;say(ME,'自動戰鬥中無法吸收天材地寶',1)}continue}o.cd=99999;o.s.visible=false;if(o.b)o.b.visible=false;ME.hp=Math.min(ME.mhp,ME.hp+ME.mhp*.18);ME.hit=0;sfxP('kill',.5);try{post({t:'trs'})}catch(e){}say(ME,'天材地寶 ×20！',1)}}}})();
 
 /* ===== V1.91 場景新美術（11 種戰場：天空遠景、地面、場景物件）＋ 3D 大地圖 ===== */
 const SCNL=new THREE.TextureLoader();let SCNSKY=null,SCNK='';
