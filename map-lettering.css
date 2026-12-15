@@ -1,7 +1,7 @@
 /* 地圖地名沿用征戰的書法字體，活動時間與數值使用較清楚的小字。 */
 :root{
-  --map-brush:WarBrush,"Kaiti TC",KaiTi,"Noto Serif TC",serif;
-  --map-data:"Noto Sans TC","Microsoft JhengHei",sans-serif;
+  --map-brush:var(--game-display,serif);
+  --map-data:var(--game-reading,sans-serif);
 }
 html body .dfL b,html body #dfSheet .dfO b{
   font:400 clamp(16px,4.6vw,25px)/1.12 var(--map-brush);

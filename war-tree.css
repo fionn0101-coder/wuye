@@ -28,11 +28,11 @@
 .war-tree .war-tree-node:hover{color:#ffe9a9}
 html body .war-tree .war-tree-node b{
   margin:0;padding:0!important;border:0;background:none;color:inherit;white-space:nowrap;
-  font:400 clamp(14px,4.4cqw,24px)/1.12 WarBrush,"Noto Serif TC","Microsoft JhengHei",serif!important;
+  font:400 clamp(14px,4.4cqw,24px)/1.12 var(--game-display,serif)!important;
 }
 html body .war-tree .war-tree-node small,.war-tree .war-tree-node .cdT{
   color:#ede4cb;border:0;background:none;padding:0 2px;margin:0;
-  max-width:100%;width:auto;white-space:normal;font:600 clamp(9px,2.6cqw,12px)/1.2 "Microsoft JhengHei",sans-serif;
+  max-width:100%;width:auto;white-space:normal;font:600 clamp(9px,2.6cqw,12px)/1.2 var(--game-reading,sans-serif);
 }
 html body .war-tree .war-tree-node.lk{color:#d2d0d7}
 html body .war-tree .war-tree-node.lk::before,html body .war-tree .war-tree-node.lk::after{content:none}
@@ -41,7 +41,7 @@ html body .war-tree .gsDot{display:block!important;top:0;right:0;width:7px;heigh
 #wqHub{position:fixed;bottom:calc(106px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:5}
 .war-tree-more summary{
   position:relative;list-style:none;white-space:nowrap;cursor:pointer;padding:7px 21px;border:1px solid #a38b66;
-  border-radius:20px;background:#242239;color:#ffeaca;font:700 14px "Noto Serif TC","Microsoft JhengHei",serif;
+  border-radius:20px;background:#242239;color:#ffeaca;font:700 14px var(--game-reading,sans-serif);
 }
 .war-tree-more summary::-webkit-details-marker{display:none}
 .war-tree-more summary:focus-visible{outline:2px solid #f3d089;outline-offset:2px}

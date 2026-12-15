@@ -1,6 +1,7 @@
+@font-face{font-family:"Wuye Display";src:url(font/wuye-display.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap}
 /* 書法用於名稱與標題，正文與即時資訊維持清楚的繁體中文無襯線。 */
 :root{
-  --game-display:XianBrush,"Kaiti TC","STKaiti",KaiTi,"Noto Serif TC",serif;
+  --game-display:"Wuye Display","LXGW WenKai TC","Kaiti TC",KaiTi,serif;
   --game-reading:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
   --game-title-color:#ffe3a6;
   --game-title-shadow:0 1px 2px #160f1c,0 0 7px #0b0d1b;
@@ -81,4 +82,111 @@ html body :is(#dfSheet .dfO,.war-tree-node,.gdLandmark) :is(cite,small,.cdT){
 @media(max-width:360px){
   html body :is(#shNav button b,#nav .nv b){font-size:13px!important;letter-spacing:0}
   html body :is(#pgTabs button,.cphead > button){letter-spacing:0}
+}
+
+/* 登入、選角、創角 */
+html body :is(#acct .ab,#create .card){line-height:1.38}
+html body :is(#acct h2,.create .tap,.create .srv,#acct .tb button,#acct .gb,#card #enter){
+  font-family:var(--game-display)!important;
+}
+html body :is(#acct .sb,#acct label,#acct .ms,#acct .uid,#acct .kv,#card label,#card .note,.adv){
+  line-height:1.48;
+}
+html body :is(#acct .tb button,#card .gender button){letter-spacing:.035em}
+
+/* 人物、功法、歷練、洞府、征戰、宗門、仙城 */
+html body :is(#shNav b,#nav .nv b,.wqNm > b,.wqRk,.wqSmall b,.wqRi b,.wqCorner b,
+  .shSk b,.shSk span,.shTabB,.wjTop button,.shpin b,.shRb b,.gsRail .gsR b,.gsB > b,
+  .war-tree-more summary,.dfBar button,.dfL b,.gdLandmarkLabel > b,.wqA b,.wqR b,.wqB b){
+  font-family:var(--game-display)!important;
+  font-weight:400!important;
+}
+html body :is(.shpin b,.war-tree .war-tree-node b,.gdLandmarkLabel > b,.dfL b){text-wrap:balance}
+html body :is(.gsRail .gsR b,.wqA b,.wqR b,.wqRi b,.wqCorner b){line-height:1.2}
+html body :is(.shHint,.gsHint,.gsNt,.gsFlag small,.wqInf .wqPw b,.wqR small){
+  font-family:var(--game-reading)!important;
+  letter-spacing:0;
+}
+html body :is(.wqCur b,.wqRpc,.wqPw b,#tgH,.cur,.cdT,.gsB small,.gdLandmark small,.dfL small){
+  font-variant-numeric:tabular-nums;
+}
+
+/* 每一層共用的內頁標題、分頁、操作列與獨立小窗 */
+html body :is(#pgBody,.cpBody,.icb,.pmBody,#pmBody,#dfSheet .dfS,.wjDlg,.gdSheet,.tzW){
+  font-family:var(--game-reading);
+  overflow-wrap:anywhere;
+}
+html body :is(#pgBody,.cpBody,.gdSheet,.wjDlg,.tzW) :is(h2,h3,h4,.ath,.rl,.gdHt,.wjHt,.gdHd,.tpLr > b){
+  font-family:var(--game-display)!important;
+  font-weight:400!important;
+  letter-spacing:.035em;
+  line-height:1.25;
+}
+html body :is(#pgBody,.cpBody) .upr > div{min-inline-size:0}
+html body :is(#pgBody,.cpBody) .upr > div > b{
+  font-family:var(--game-display)!important;
+  font-weight:400!important;
+  line-height:1.22;
+}
+html body :is(#pgBody,.cpBody,.gdSheet,.wjDlg) :is(.sm,.upr small,p,.tips,.kv,.gdCur){
+  font-family:var(--game-reading)!important;
+  line-height:1.5;
+}
+html body :is(#pgTabs,#spTabs,#cpTabs,#gpTabs,#dpTabs) > button{
+  font-family:var(--game-display)!important;
+  font-size:clamp(12px,3.7vw,16px)!important;
+  letter-spacing:0!important;
+  line-height:1.12!important;
+}
+html body :is(#pgTabs,#spTabs,#cpTabs,#gpTabs,#dpTabs) > button :is(b,span){
+  display:block;
+  max-inline-size:100%;
+  font:inherit!important;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  text-align:center;
+}
+html body :is(#gpClose,#spClose,#cpClose,#dpClose,#pgBack,#pgQ,#chClose){
+  font-family:var(--game-reading)!important;
+}
+html body :is(.pop,.wyBook,.wyBlk,.wjDlg,.gdSheet,.tzW) :is(h2,h3,.wyHt,.wjHt,.gdHd){
+  font-family:var(--game-display)!important;
+  font-weight:400!important;
+}
+html body :is(#askP,#pmI,#popP,#icB,#rsB,.wyBook p,.wyTip p,.sgCard p,.dlg p){
+  font-family:var(--game-reading)!important;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+html body :is(.dlg,.sgCard,.wyTip,.wyBook,.pop,.gdSheet,.wjDlg) p{letter-spacing:.02em}
+
+/* 聊天、公告與戰場資料 */
+html body :is(#chatPg,#log,.chat,.gsNt,#panel,#feed,#me,#tg,#sc,#toast){
+  font-family:var(--game-reading);
+}
+html body :is(#chTitle,#chRail button b,#qT,#tabs button,#start h1,#go,#wjUltName,#wjUltTop){
+  font-family:var(--game-display)!important;
+  font-weight:400!important;
+}
+html body :is(#chList,#log,#feed){line-height:1.4}
+html body :is(#chList,#feed) > div{overflow-wrap:anywhere}
+html body :is(#sc,#tgI,#me,#qK,#qM,#warL,#panel small,.kb b){
+  font-variant-numeric:tabular-nums;
+}
+
+/* 手機窄螢幕的四、五分頁：留足文字寬度，保留原分頁順序。 */
+@media(max-width:440px){
+  html body #pg #pgTabs:has(> button:nth-child(4)) > button,
+  html body :is(#sp,#cp,#dp,#gp) .cphead:has(> button:nth-child(5)) > button:not([id$="Close"]){
+    border-inline-width:6px!important;
+    border-image-width:0 6px!important;
+    padding-inline:2px!important;
+  }
+}
+
+/* 聊天室名稱使用與其他獨立彈窗相同的抬頭字形。 */
+html body #chatPg #chTitle{
+  font-family:var(--game-display)!important;
+  font-weight:400!important;
+  letter-spacing:.055em;
 }

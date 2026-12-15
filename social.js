@@ -76,7 +76,7 @@ function pvpKill(o,z){if(!P)return;const enemy=P.fac&&o.f&&o.f!==facN(P.fac),jus
 $('tgtX').addEventListener('click',()=>{tgtP=null;socHud()});
 function charX(p,sx,sy,top){if(p.h<100){const w=40;cx.fillStyle='rgba(10,8,30,.8)';cx.fillRect(sx-w/2,top-24,w,4);cx.fillStyle='#ff6b81';cx.fillRect(sx-w/2,top-24,w*p.h/100,4)}
   if(tgtP&&peers.get(tgtP)===p){cx.strokeStyle='rgba(255,90,106,.95)';cx.lineWidth=2;cx.beginPath();cx.ellipse(sx,sy,22,9,0,0,7);cx.stroke()}
-  const tag=(myPt&&p.pt===myPt?'隊':'')+(P&&P.dao&&p.u===P.dao.u?'侶':'');if(p.gd||tag||p.f){cx.font='500 11px "Noto Sans TC",sans-serif';const t2=`${p.f?FACS[p.f]+' ':''}${p.gd?'〈'+p.gd+'〉':''}${tag?' '+tag:''}`;cx.lineWidth=3;cx.strokeStyle='rgba(10,8,30,.9)';cx.strokeText(t2,sx,top-28-(p.h<100?4:0)+8);cx.fillStyle=p.f===2?'#d9a0ff':'#bfe9ff';cx.fillText(t2,sx,top-28-(p.h<100?4:0)+8)}}
+  const tag=(myPt&&p.pt===myPt?'隊':'')+(P&&P.dao&&p.u===P.dao.u?'侶':'');if(p.gd||tag||p.f){cx.font='500 11px "PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif';const t2=`${p.f?FACS[p.f]+' ':''}${p.gd?'〈'+p.gd+'〉':''}${tag?' '+tag:''}`;cx.lineWidth=3;cx.strokeStyle='rgba(10,8,30,.9)';cx.strokeText(t2,sx,top-28-(p.h<100?4:0)+8);cx.fillStyle=p.f===2?'#d9a0ff':'#bfe9ff';cx.fillText(t2,sx,top-28-(p.h<100?4:0)+8)}}
 function drawPhantom(sx,sy,t){if(!P||!(P.fx>0))return;const k=(performance.now()-phantomT)/2400;if(k<0||k>1)return;const a=Math.sin(k*Math.PI)*.5,sc=2.6+P.fx*.02;glow(sx,sy-130,170,`rgba(242,207,116,${a*.4})`);cx.save();cx.globalAlpha=a;cx.translate(sx,sy-8);cx.scale(sc,sc);drawHero(cx,me,0,0,t,1);cx.restore()}
 
 /* 組隊、道侶、加成 */
