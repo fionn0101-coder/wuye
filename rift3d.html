@@ -1792,7 +1792,7 @@ function mapDraw(dt){if(!mapOn)return;mapT-=dt;if(mapT>0)return;mapT=.2;const cv
  g.clearRect(0,0,S,S);g.fillStyle='rgba(6,28,18,.96)';g.fillRect(0,0,S,S);g.strokeStyle='rgba(80,255,140,.22)';g.lineWidth=1;for(let i=1;i<=4;i++){g.beginPath();g.arc(c,c,(c-6)*i/4,0,7);g.stroke()}g.beginPath();g.moveTo(c,0);g.lineTo(c,S);g.moveTo(0,c);g.lineTo(S,c);g.stroke();
  const P=(x,z)=>[c+(x*ca-z*sa)*sc,c+(x*sa+z*ca)*sc];let nb=0,nm=0;const bs=[];
  for(const u of U){if(u.dead||u.kind!=='m')continue;const isB=u===HM.boss||/^妖[王皇]$/.test(u.lv);const[px,py]=P(u.pos.x,u.pos.z);if(isB){nb++;bs.push([px,py,u.n]);continue}nm++;const el=u.elite;g.fillStyle='#ffd24a';g.globalAlpha=el?1:.85;const z=el?5:2.6;g.fillRect(px-z/2,py-z/2,z,z);if(el){g.strokeStyle='#7a5a00';g.lineWidth=1;g.strokeRect(px-z/2,py-z/2,z,z)}}
- g.globalAlpha=1;const fl=.6+.4*Math.abs(Math.sin(T*5));for(const[px,py,bn]of bs){g.save();g.font='900 17px "Noto Serif TC",serif';g.textAlign='center';g.lineWidth=4;g.strokeStyle='rgba(0,0,0,.85)';g.strokeText(bn||'妖王',px,py-14);g.fillStyle='#ff5a5a';g.fillText(bn||'妖王',px,py-14);g.globalAlpha=fl;g.fillStyle='#ff2a2a';g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.arc(px,py,7,0,7);g.fill();g.stroke();g.globalAlpha=1;g.strokeStyle='rgba(255,42,42,.5)';g.beginPath();g.arc(px,py,7+((T*14)%12),0,7);g.stroke();g.restore()}
+ g.globalAlpha=1;const fl=.6+.4*Math.abs(Math.sin(T*5));for(const[px,py,bn]of bs){g.save();g.font='400 17px "XianBrush","Kaiti TC","Noto Serif TC",serif';g.textAlign='center';g.lineWidth=4;g.strokeStyle='rgba(0,0,0,.85)';g.strokeText(bn||'妖王',px,py-14);g.fillStyle='#ff5a5a';g.fillText(bn||'妖王',px,py-14);g.globalAlpha=fl;g.fillStyle='#ff2a2a';g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.arc(px,py,7,0,7);g.fill();g.stroke();g.globalAlpha=1;g.strokeStyle='rgba(255,42,42,.5)';g.beginPath();g.arc(px,py,7+((T*14)%12),0,7);g.stroke();g.restore()}
  if(GOTO){const[gx,gy]=P(GOTO.x,GOTO.z);g.strokeStyle='#7dff9a';g.lineWidth=2;g.beginPath();g.arc(gx,gy,6+((T*10)%6),0,7);g.stroke();g.beginPath();g.moveTo(gx-5,gy);g.lineTo(gx+5,gy);g.moveTo(gx,gy-5);g.lineTo(gx,gy+5);g.stroke()}
  if(ME){const[mx,my]=P(ME.pos.x,ME.pos.z);g.fillStyle='#5fe3ff';g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.arc(mx,my,5,0,7);g.fill();g.stroke()}
  $('#mpB').textContent=nb;$('#mpM').textContent=nm}
@@ -2185,7 +2185,7 @@ function scnProps(A){if(!A.c||(CFG.hunt&&(CFG.hunt.map||CFG.hunt.tw)))return;con
 
 /* ---------- 3D 大地圖 ---------- */
 const MAPI=[];let MAPB=null,MAPN=null;
-function mapLabel(txt,col){const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d');g.font='700 60px "Noto Serif TC",serif';g.textAlign='center';g.textBaseline='middle';
+function mapLabel(txt,col){const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d');g.font='400 60px "XianBrush","Kaiti TC","Noto Serif TC",serif';g.textAlign='center';g.textBaseline='middle';
  const w=Math.min(500,g.measureText(txt).width+60);g.fillStyle='rgba(10,14,34,.78)';g.strokeStyle='#e8c375';g.lineWidth=4;g.beginPath();g.roundRect?g.roundRect(256-w/2,24,w,80,40):g.rect(256-w/2,24,w,80);g.fill();g.stroke();g.fillStyle=col||'#ffe9b0';g.fillText(txt,256,66);
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,fog:false}));s.renderOrder=5;return s}
 function mapInit(){const S0=(CFG&&CFG.mz&&CFG.mz.__scn)||window.SCN,S=S0&&S0.map,H=CFG.hunt;if(!S)return;
@@ -2681,4 +2681,5 @@ WFX.scr=(()=>{const d=document.createElement('div');d.style.cssText='position:fi
  return()=>{d.animate([{opacity:.75},{opacity:0}],{duration:200,easing:'ease-out'})}})();
 
 </script>
+<link rel="stylesheet" href="game-typography.css">
 </body></html>

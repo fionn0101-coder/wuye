@@ -1,0 +1,84 @@
+/* 書法用於名稱與標題，正文與即時資訊維持清楚的繁體中文無襯線。 */
+:root{
+  --game-display:XianBrush,"Kaiti TC","STKaiti",KaiTi,"Noto Serif TC",serif;
+  --game-reading:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+  --game-title-color:#ffe3a6;
+  --game-title-shadow:0 1px 2px #160f1c,0 0 7px #0b0d1b;
+}
+html body{font-family:var(--game-reading)}
+html body :is(button,input,textarea,select,option,label,p,small,dt,dd,caption,th,td,.sm,.ms,.help,.cdT){
+  font-family:var(--game-reading);
+}
+html body :is(#acct input,#acct label,#acct .sb,#acct .ms,#acct .uid,#acct .kv,
+  #card label,#card input,#card .note,.adv,#ldTxt,.wqCur b,.wqRpc,.wqRn,.cur,.rk,
+  #log,#log b,#log em,#chatBtn,#chList,#chList b,#chTitle,#chRail button,#chForm button,#chInp,
+  .gdLandmark small,.war-tree .cdT,#pg .sm,#pg small,.pgBody p,.cpBody p,.pop .panel p,
+  .dlg p,.wyTip p,.sgCard p,.wyCard p,#qM,#tgT,#warL,#feed,#feed em,.hbar,.hpw small){
+  font-family:var(--game-reading)!important;
+}
+html body :is(.pgBody p,.cpBody p,.pop .panel p,.dlg p,.wyTip p,.sgCard p,.wyCard p){
+  line-height:1.58;
+  overflow-wrap:anywhere;
+}
+html body :is(#acct input,#card input,#chInp){font-size:16px}
+html body :is(.wqCur b,.wqRpc,#ldTxt,.cdT,.gdLandmark small,.dfL small,.war-tree small,#sc,#me,#tgI,.rk,.cur){
+  font-variant-numeric:tabular-nums;
+}
+
+/* 封面、功能抬頭、故事章名與戰鬥標題。封面標誌沿用遊戲美術。 */
+html body :is(#acct h2,#start h1,#pgH,#rsH,#huN,#popH,#askH,#pmH,#map h3,#bpTitle,
+  .rfTop h3,.dlg b,.wyBook h2,.wyBook h3,.wyTip h3,.sgCard h3,.wjParch h2,.wjParch h3,
+  .cpBody > h2,.cpBody > h3,.pgBody > h2,.pgBody > h3,.pgBody .chbox > h3,
+  .gdHd > b,.gdH2t > b,.shPlate > b,#wjUltName,#wjUltTop){
+  font-family:var(--game-display)!important;
+  font-weight:400!important;
+  letter-spacing:.065em;
+}
+html body :is(#pgH,#rsH,#huN,#popH,#askH,#pmH,#map h3,#bpTitle,.rfTop h3,.gdHd > b,.dlg b){
+  color:var(--game-title-color);
+  text-shadow:var(--game-title-shadow);
+  line-height:1.2;
+}
+html body #pgH{
+  min-width:0;
+  font-size:clamp(21px,6vw,31px)!important;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+html body #acct h2{letter-spacing:.09em}
+html body :is(.create .tap,.create .srv,#acct .tb button,#acct .gb,#card #enter,.ldT,#go){
+  font-family:var(--game-display)!important;
+  font-weight:400!important;
+  letter-spacing:.075em;
+}
+
+/* 地名、主要頁籤與次頁籤。 */
+html body :is(#shNav button b,#nav .nv b,#pgTabs button,#pgTabs button b,.cphead > button,.shTabB,
+  .dfL b,.dfBar button,#dfSheet h3,#dfSheet .dfO b,.war-tree-root,.war-tree .war-tree-node b,
+  .gdLandmarkLabel > b,.gsFlag > b,.shpin > b,.shRb > b,.wqA > b,.wqR > b,.wqB > b,#tabs button){
+  font-family:var(--game-display)!important;
+  font-weight:400!important;
+  letter-spacing:.055em;
+}
+html body :is(#shNav button b,#nav .nv b,#pgTabs button b,.gdLandmarkLabel > b,.shpin > b){
+  text-shadow:var(--game-title-shadow);
+}
+html body :is(#shNav button b,#nav .nv b){
+  line-height:1.12!important;
+  margin-top:3px!important;
+  white-space:nowrap;
+}
+html body :is(#pgTabs button,.cphead > button){
+  min-width:0;
+  line-height:1.2;
+}
+html body :is(#gpClose,#spClose,#cpClose,#dpClose,#pgBack,#pgQ,#chClose){
+  font-family:var(--game-reading)!important;
+}
+html body :is(#dfSheet .dfO,.war-tree-node,.gdLandmark) :is(cite,small,.cdT){
+  font-family:var(--game-reading)!important;
+}
+@media(max-width:360px){
+  html body :is(#shNav button b,#nav .nv b){font-size:13px!important;letter-spacing:0}
+  html body :is(#pgTabs button,.cphead > button){letter-spacing:0}
+}
