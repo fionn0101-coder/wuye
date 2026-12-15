@@ -1,22 +1,18 @@
 @font-face{font-family:WarBrush;src:url(font/brush.woff) format("woff");font-display:swap}
 .war-tree-scroll{
-  position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;
-  background:#101527;
-  padding:calc(57px + env(safe-area-inset-top,0px)) clamp(8px,3vw,20px) calc(150px + env(safe-area-inset-bottom,0px));
-  box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#d0a35c #111628;color:#ffedc3;
+  position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;
+  background:#101527;box-sizing:border-box;scrollbar-width:none;color:#ffedc3;
 }
-.war-tree{max-width:510px;margin:0 auto;text-align:center;container-type:inline-size}
-.war-tree-root{
-  margin:0 auto 12px;padding:0 12px;width:max-content;
-  font:400 clamp(31px,10vw,50px)/1.2 WarBrush,"Noto Serif TC",serif;letter-spacing:.12em;
-  color:#ffe198;-webkit-text-stroke:1px #3a220d;
-  text-shadow:0 2px #9b5a21,0 4px 0 #190f19,0 0 24px #cb91488c;
+.war-tree-scroll::-webkit-scrollbar{display:none}
+.war-tree{width:max(142%,112vh);width:max(142%,112dvh);
+  padding-bottom:calc(142px + env(safe-area-inset-bottom,0px));
+  text-align:center;container-type:inline-size;user-select:none;
 }
 .war-puzzle-board{
   position:relative;isolation:isolate;width:100%;aspect-ratio:1;
-  background:#151822;border-radius:10px;overflow:hidden;cursor:pointer;touch-action:pan-y;
-  box-shadow:0 0 0 1px #8d6f4a,0 11px 34px #080b1dba;
+  background:#151822;overflow:hidden;cursor:grab;touch-action:pan-x pan-y;
 }
+.war-map-dragging,.war-map-dragging :is(.war-puzzle-board,.war-tree-node){cursor:grabbing}
 .war-region-art{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
 .war-region-gray{filter:grayscale(1) brightness(.58) contrast(1.08)}
 .war-region-color{mask-size:100% 100%;mask-repeat:no-repeat}

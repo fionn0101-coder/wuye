@@ -68,11 +68,44 @@
     layer.style.webkitMaskImage=layer.style.maskImage='url('+mask+')';
   }
 
+  // Touch uses native two-axis scrolling; desktop also supports grabbing the map.
+  function bindMousePan(scroll){
+    let drag=null,suppressClick=false;
+    scroll.addEventListener('pointerdown',e=>{
+      drag=null;suppressClick=false;
+      if(e.pointerType!=='mouse'||e.button!==0)return;
+      drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:scroll.scrollLeft,top:scroll.scrollTop};
+    });
+    scroll.addEventListener('pointermove',e=>{
+      if(drag?.id!==e.pointerId||!(e.buttons&1))return;
+      const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+      if(!suppressClick){
+        if(Math.hypot(dx,dy)<=8)return;
+        suppressClick=true;
+        scroll.setPointerCapture(e.pointerId);
+        scroll.classList.add('war-map-dragging');
+      }
+      scroll.scrollLeft=drag.left-dx;scroll.scrollTop=drag.top-dy;
+    });
+    const end=e=>{
+      if(drag?.id!==e.pointerId)return;
+      drag=null;scroll.classList.remove('war-map-dragging');
+    };
+    scroll.addEventListener('pointerup',end);
+    scroll.addEventListener('pointercancel',end);
+    scroll.addEventListener('lostpointercapture',end);
+    scroll.addEventListener('click',e=>{
+      if(!suppressClick||e.detail===0)return;
+      suppressClick=false;e.preventDefault();e.stopImmediatePropagation();
+    },true);
+  }
+
   window.renderWarTree=function(host,configureNode){
     const scroll=element('section','war-tree-scroll');
     scroll.setAttribute('aria-label','征戰');
     const tree=element('div','war-tree'),board=element('div','war-puzzle-board');
-    tree.append(element('h2','war-tree-root','征戰'),board);
+    scroll.dataset.noswipe='';
+    tree.append(board);
     scroll.append(tree);host.append(scroll);
     const gray=artLayer('war-region-gray'),color=artLayer('war-region-color');
     board.append(gray,color);
@@ -87,6 +120,7 @@
       return button;
     });
     regions.bindClicks(board,scroll,labels);
+    bindMousePan(scroll);
     const open=labels.map(button=>!button.classList.contains('lk'));
     const fresh=open.map((unlocked,index)=>unlocked&&previous&&!previous[index]);
     const shown=open.map((unlocked,index)=>unlocked&&!fresh[index]);
